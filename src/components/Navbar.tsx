@@ -126,6 +126,9 @@ const Navbar = () => {
               <a href="#arrivals" className="hidden md:block text-[#7E1E1E]/80 hover:text-[#7E1E1E] transition-colors font-medium">
                 Shop
               </a>
+              <a href="/blog" className="hidden md:block text-[#7E1E1E]/80 hover:text-[#7E1E1E] transition-colors font-medium">
+                Blog
+              </a>
 
               {/* User / Login */}
               {isAuthenticated ? (

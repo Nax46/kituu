@@ -26,7 +26,7 @@ router.post('/signup', async (req: Request, res: Response) => {
     if (!db) {
       return res.status(503).json({ 
         success: false, 
-        message: "Database connection unavailable. Please check your MONGO_URI configuration." 
+        message: "Database connection unavailable. Please check your MONGO_URI in server/.env." 
       });
     }
     let { name, mobileNumber, password, email } = req.body;
@@ -92,7 +92,7 @@ router.post('/login', async (req: Request, res: Response) => {
     if (!db) {
       return res.status(503).json({ 
         success: false, 
-        message: "Database connection unavailable. Please ensure your MongoDB Atlas IP whitelist allows Vercel (0.0.0.0/0)." 
+        message: "Database connection unavailable. Please check your MONGO_URI in server/.env." 
       });
     }
     
@@ -108,12 +108,12 @@ router.post('/login', async (req: Request, res: Response) => {
       ? await User.findOne({ email: loginIdentifier.toLowerCase() }).select('+password')
       : await User.findOne({ mobileNumber: loginIdentifier.replace(/\D/g, '').slice(-10) }).select('+password');
     if (!user) {
-      return res.status(401).json({ success: false, message: "Invalid mobile or password" });
+      return res.status(401).json({ success: false, message: "Invalid credentials" });
     }
 
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
-      return res.status(401).json({ success: false, message: "Invalid mobile or password" });
+      return res.status(401).json({ success: false, message: "Invalid credentials" });
     }
 
     // Migrate legacy plain-text password to bcrypt hash
@@ -157,6 +157,13 @@ const formatUserResponse = (user: any) => {
 // @route GET /api/auth/me
 router.get('/me', verifyToken, async (req: AuthRequest, res: Response) => {
   try {
+    const db = await connectDB();
+    if (!db) {
+      return res.status(503).json({ 
+        success: false, 
+        message: "Database connection unavailable. Please check your MONGO_URI in server/.env." 
+      });
+    }
     const userId = resolveUserId(req);
     if (!userId) {
       return res.status(401).json({ success: false, message: 'Invalid token payload' });

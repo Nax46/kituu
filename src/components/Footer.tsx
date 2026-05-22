@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+// import { MessageCircle } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-ink text-parchment pt-16 pb-8 px-4">
@@ -14,7 +14,7 @@ const Footer = () => (
           <p className="font-body text-sm text-sand/50 leading-relaxed max-w-xs mb-4">
             Precision CNC & laser-cut temples and customized interior decor items like lamps. Crafted in Bundi, Rajasthan. Delivered across India.
           </p>
-          <a
+          {/* <a
             href="https://wa.me/919413087970"
             target="_blank"
             rel="noopener noreferrer"
@@ -22,7 +22,7 @@ const Footer = () => (
           >
             <MessageCircle className="w-4 h-4" />
             Chat on WhatsApp
-          </a>
+          </a> */}
         </div>
 
         {/* Links */}

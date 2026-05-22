@@ -5,6 +5,10 @@ import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { products, type Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+const VISIBLE_AT_ONCE = 5;
+const SLIDE_SIZE = `${100 / VISIBLE_AT_ONCE}%`;
 
 function getRecommendations(currentId: number): Product[] {
   const current = products.find((p) => p.id === currentId);
@@ -16,25 +20,13 @@ function getRecommendations(currentId: number): Product[] {
   return [...sameCategory, ...otherCategories];
 }
 
-const SCALE_CENTER = 1;
-const SCALE_MIN = 0.66;
-const OPACITY_CENTER = 1;
-const OPACITY_MIN = 0.42;
-
-function getTweenFromDistance(distance: number, containerWidth: number) {
-  const normalized = Math.min(distance / (containerWidth * 0.38), 1);
-  const factor = 1 - normalized ** 1.35;
-  const scale = SCALE_MIN + factor * (SCALE_CENTER - SCALE_MIN);
-  const opacity = OPACITY_MIN + factor * (OPACITY_CENTER - OPACITY_MIN);
-  return { scale, opacity, factor };
-}
-
 interface ProductRecommendationsProps {
   currentProductId: number;
 }
 
 const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProps) => {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const tweenRaf = useRef<number | null>(null);
   const recommendations = useMemo(
     () => getRecommendations(currentProductId),
@@ -47,9 +39,13 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
     containScroll: false,
     dragFree: false,
     skipSnaps: false,
+    watchDrag: (_, event) => {
+      if (event.pointerType === "touch") return true;
+      return typeof window !== "undefined" && "ontouchstart" in window;
+    },
   });
 
-  const applyCenterScale = useCallback(() => {
+  const applyCenterHighlight = useCallback(() => {
     if (!emblaApi) return;
 
     const root = emblaApi.rootNode();
@@ -62,42 +58,74 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
 
       const rect = slide.getBoundingClientRect();
       const slideCenter = rect.left + rect.width / 2;
-      const distance = Math.abs(rootCenter - slideCenter);
-      const { scale, opacity, factor } = getTweenFromDistance(distance, rootRect.width);
+      const offset = Math.abs(rootCenter - slideCenter);
+      const isCenter = offset < rootRect.width * 0.08;
 
-      inner.style.transform = `scale(${scale})`;
-      inner.style.opacity = String(opacity);
-
-      const isCenter = factor > 0.82;
+      inner.style.transform = "scale(1)";
+      inner.style.opacity = "1";
       inner.dataset.center = isCenter ? "true" : "false";
-      slide.style.zIndex = isCenter ? "20" : String(Math.round(factor * 10));
+      slide.style.zIndex = isCenter ? "20" : "10";
     });
   }, [emblaApi]);
 
   const onScroll = useCallback(() => {
     if (tweenRaf.current !== null) cancelAnimationFrame(tweenRaf.current);
     tweenRaf.current = requestAnimationFrame(() => {
-      applyCenterScale();
+      applyCenterHighlight();
       tweenRaf.current = null;
     });
-  }, [applyCenterScale]);
+  }, [applyCenterHighlight]);
 
   useEffect(() => {
     if (!emblaApi) return;
 
-    applyCenterScale();
+    applyCenterHighlight();
     emblaApi.on("scroll", onScroll);
-    emblaApi.on("reInit", applyCenterScale);
-    emblaApi.on("resize", applyCenterScale);
-    emblaApi.on("select", applyCenterScale);
+    emblaApi.on("reInit", applyCenterHighlight);
+    emblaApi.on("resize", applyCenterHighlight);
+    emblaApi.on("select", applyCenterHighlight);
 
     return () => {
       emblaApi.off("scroll", onScroll);
-      emblaApi.off("reInit", applyCenterScale);
-      emblaApi.off("resize", applyCenterScale);
-      emblaApi.off("select", applyCenterScale);
+      emblaApi.off("reInit", applyCenterHighlight);
+      emblaApi.off("resize", applyCenterHighlight);
+      emblaApi.off("select", applyCenterHighlight);
     };
-  }, [emblaApi, onScroll, applyCenterScale]);
+  }, [emblaApi, onScroll, applyCenterHighlight]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.reInit({ loop: recommendations.length > 1, align: "center" });
+    applyCenterHighlight();
+  }, [emblaApi, recommendations, currentProductId, applyCenterHighlight]);
+
+  useEffect(() => {
+    if (!emblaApi || isMobile) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        emblaApi.scrollPrev();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        emblaApi.scrollNext();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [emblaApi, isMobile]);
 
   if (recommendations.length === 0) return null;
 
@@ -122,81 +150,98 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
           You May Also Like
         </h2>
         <p className="text-sm font-body text-muted-foreground max-w-md mx-auto leading-relaxed">
-          Swipe gently — the centre piece leads the collection.
+          {isMobile
+            ? "Swipe to see more — five pieces at a time."
+            : "Five at a time — swipe, arrow keys, or buttons for the rest."}
         </p>
       </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <div
-          ref={emblaRef}
-          className="reco-viewport overflow-hidden py-6 sm:py-10"
-        >
-          <div className="flex touch-pan-y items-center">
+      <div className="relative mx-auto w-full max-w-6xl px-1 sm:px-2">
+        <div ref={emblaRef} className="reco-viewport overflow-hidden py-4 sm:py-8">
+          <div className="flex touch-pan-y items-stretch">
             {recommendations.map((item) => (
               <div
                 key={item.id}
-                className="reco-slide flex-[0_0_52%] sm:flex-[0_0_36%] md:flex-[0_0_28%] lg:flex-[0_0_22%] min-w-0 pl-3 sm:pl-4 flex justify-center items-center"
+                className="reco-slide min-w-0 px-1 sm:px-1.5 flex justify-center items-center"
+                style={{ flex: `0 0 ${SLIDE_SIZE}` }}
               >
                 <div
                   data-reco-inner
                   data-center="false"
-                  className="reco-slide-inner group w-full max-w-[220px] sm:max-w-none mx-auto will-change-transform"
+                  className="reco-slide-inner group/card relative w-full max-w-[200px] sm:max-w-none mx-auto will-change-transform"
                 >
+                  {!isMobile && (
+                    <span
+                      className={cn(
+                        "pointer-events-none absolute right-full top-1/2 z-30 -translate-y-1/2",
+                        "mr-1 max-w-[3.5rem] sm:max-w-[4rem] text-right",
+                        "font-body text-[8px] sm:text-[9px] uppercase tracking-[0.18em] leading-tight",
+                        "text-muted-foreground/80 line-clamp-3",
+                        "opacity-0 translate-x-1 transition-all duration-300 ease-out",
+                        "group-hover/card:opacity-100 group-hover/card:translate-x-0",
+                        "group-focus-within/card:opacity-100 group-focus-within/card:translate-x-0",
+                      )}
+                      aria-hidden
+                    >
+                      {item.category}
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleProductClick(item.id)}
                     className={cn(
-                      "reco-card w-full text-left",
+                      "reco-card group/btn w-full text-left",
                       "flex flex-col rounded-sm overflow-hidden",
                       "border border-border/40 bg-card",
                       "shadow-[0_4px_24px_-8px_hsl(var(--foreground)/0.08)]",
-                      "transition-[box-shadow,border-color] duration-500 ease-out",
-                      "group-data-[center=true]:border-primary/25",
-                      "group-data-[center=true]:shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.22)]",
-                      "hover:border-primary/30",
+                      "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      "group-data-[center=true]/card:border-primary/25",
+                      "group-data-[center=true]/card:shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.22)]",
+                      "hover:-translate-y-1 hover:border-primary/35",
+                      "hover:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.2)]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     )}
-                    aria-label={`View ${item.name}`}
+                    aria-label={`View ${item.name}, ${item.category}`}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F9F7F5]">
                       {item.image ? (
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="h-full w-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:scale-[1.06]"
                           loading="lazy"
                           draggable={false}
                         />
                       ) : (
                         <div
-                          className="h-full w-full"
+                          className="h-full w-full transition-opacity duration-500 group-hover/btn:opacity-70"
                           style={{ backgroundColor: item.color, opacity: 0.5 }}
                         />
                       )}
                       <div
                         className={cn(
-                          "absolute inset-0 bg-gradient-to-t from-foreground/50 via-transparent to-transparent",
+                          "absolute inset-0 bg-gradient-to-t from-foreground/45 via-transparent to-transparent",
                           "opacity-0 transition-opacity duration-500",
-                          "group-hover:opacity-100 group-data-[center=true]:opacity-0",
+                          "group-hover/btn:opacity-100",
+                          "group-data-[center=true]/card:opacity-0",
                         )}
                       />
                     </div>
 
                     <div
                       className={cn(
-                        "px-3 py-3 sm:py-3.5 text-center border-t border-border/30 bg-card/95",
+                        "px-2 py-2 sm:py-3 text-center border-t border-border/30 bg-card/95",
                         "transition-colors duration-500",
-                        "group-data-[center=true]:bg-primary/[0.04]",
-                        "group-hover:bg-primary/[0.03]",
+                        "group-data-[center=true]/card:bg-primary/[0.04]",
+                        "group-hover/btn:bg-primary/[0.06]",
                       )}
                     >
                       <h3
                         className={cn(
-                          "font-body text-[11px] sm:text-xs font-medium text-muted-foreground leading-snug",
-                          "line-clamp-2 transition-all duration-500",
-                          "group-data-[center=true]:text-sm group-data-[center=true]:sm:text-[15px]",
-                          "group-data-[center=true]:text-foreground group-data-[center=true]:font-medium",
-                          "group-hover:text-primary",
+                          "font-body text-[10px] sm:text-xs font-medium text-foreground leading-snug",
+                          "line-clamp-2 transition-all duration-300",
+                          "group-data-[center=true]/card:text-sm group-data-[center=true]/card:font-medium",
+                          "group-hover/btn:text-primary group-hover/btn:tracking-wide",
                         )}
                       >
                         {item.name}
@@ -209,43 +254,43 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
           </div>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={() => emblaApi?.scrollPrev()}
-          className={cn(
-            "absolute left-0 top-1/2 -translate-y-1/2 z-30",
-            "h-10 w-10 sm:h-11 sm:w-11 rounded-full",
-            "border-border/80 bg-background/90 backdrop-blur-sm shadow-md",
-            "hover:bg-primary hover:text-primary-foreground hover:border-primary",
-            "transition-all duration-300 hover:scale-105",
-          )}
-          aria-label="Previous products"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={() => emblaApi?.scrollNext()}
-          className={cn(
-            "absolute right-0 top-1/2 -translate-y-1/2 z-30",
-            "h-10 w-10 sm:h-11 sm:w-11 rounded-full",
-            "border-border/80 bg-background/90 backdrop-blur-sm shadow-md",
-            "hover:bg-primary hover:text-primary-foreground hover:border-primary",
-            "transition-all duration-300 hover:scale-105",
-          )}
-          aria-label="Next products"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+        {!isMobile && (
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => emblaApi?.scrollPrev()}
+              className={cn(
+                "absolute left-0 top-1/2 -translate-y-1/2 z-30",
+                "h-10 w-10 sm:h-11 sm:w-11 rounded-full",
+                "border-border/80 bg-background/90 backdrop-blur-sm shadow-md",
+                "hover:bg-primary hover:text-primary-foreground hover:border-primary",
+                "transition-all duration-300 hover:scale-105",
+              )}
+              aria-label="Previous products"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => emblaApi?.scrollNext()}
+              className={cn(
+                "absolute right-0 top-1/2 -translate-y-1/2 z-30",
+                "h-10 w-10 sm:h-11 sm:w-11 rounded-full",
+                "border-border/80 bg-background/90 backdrop-blur-sm shadow-md",
+                "hover:bg-primary hover:text-primary-foreground hover:border-primary",
+                "transition-all duration-300 hover:scale-105",
+              )}
+              aria-label="Next products"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </>
+        )}
       </div>
-
-      <p className="mt-4 text-center text-[10px] font-body uppercase tracking-[0.24em] text-muted-foreground/80">
-        Drag or tap arrows · Centre highlights the focus piece
-      </p>
     </section>
   );
 };

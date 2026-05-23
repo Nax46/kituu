@@ -40,16 +40,11 @@ const ProductGrid = ({
   products: ReturnType<typeof getFeaturedForSitePath>;
   columns?: string;
 }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    className={`grid ${columns} gap-3 sm:gap-4 md:gap-5`}
-  >
-    {products.map((product, index) => (
-      <ProductCard key={product.id} product={product} index={index} />
+  <div className={`grid ${columns} gap-3 sm:gap-4 md:gap-5`}>
+    {products.map((product) => (
+      <ProductCard key={product.id} product={product} />
     ))}
-  </motion.div>
+  </div>
 );
 
 const SiteHero = ({ config }: { config: SitePageConfig }) => (

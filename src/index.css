@@ -257,6 +257,17 @@
   to { transform: translateX(100%); }
 }
 
+@keyframes product-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Wishlist heart animations — Flipkart-style */
 @keyframes heart-pop {
   0% { transform: scale(1); }
@@ -313,11 +324,21 @@
   }
 
   .animate-slide-in-right {
-    animation: slide-in-right 0.3s ease-out forwards;
+    animation: slide-in-right 0.25s ease-out forwards;
   }
 
   .animate-slide-out-right {
-    animation: slide-out-right 0.3s ease-out forwards;
+    animation: slide-out-right 0.25s ease-out forwards;
+  }
+
+  .product-card-reveal {
+    animation: product-card-in 0.2s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card-reveal {
+      animation: none;
+    }
   }
 
   .animate-heart-pop {

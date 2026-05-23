@@ -32,8 +32,8 @@ const ProductGrid = ({
   columns?: string;
 }) => (
   <div className={`grid ${columns} gap-3 sm:gap-4 md:gap-5`}>
-    {products.map((product, index) => (
-      <ProductCard key={product.id} product={product} index={index} />
+    {products.map((product) => (
+      <ProductCard key={product.id} product={product} />
     ))}
   </div>
 );
@@ -42,7 +42,7 @@ const CategoryHero = ({ config }: { config: CategoryPageConfig }) => (
   <motion.section
     initial={{ opacity: 0, y: 16 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
+    transition={{ duration: 0.25 }}
     className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[240px] sm:min-h-[320px] mb-8 sm:mb-10"
   >
     <img
@@ -84,7 +84,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
         subtitle={`Choose a ${group.label.toLowerCase()} style — each collection is crafted in our Bundi workshop.`}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {group.children.map((child, i) => {
+        {group.children.map((child) => {
           const slug = child.path.split("/").pop() ?? "";
           const image = getSubcategoryImage(parentSlug, slug);
           const description =
@@ -92,13 +92,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
             `Handcrafted ${child.label.toLowerCase()} — premium wood finishes and precision detailing.`;
 
           return (
-            <motion.div
-              key={child.path}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-            >
+            <div key={child.path}>
               <Link
                 to={child.path}
                 className="group flex flex-col h-full rounded-2xl border border-[#7D624D]/10 bg-white overflow-hidden shadow-[0_8px_28px_rgba(125,98,77,0.08)] hover:shadow-[0_16px_44px_rgba(125,98,77,0.14)] hover:-translate-y-0.5 transition-all duration-400"
@@ -124,7 +118,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           );
         })}
       </div>
@@ -140,13 +134,9 @@ const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
       subtitle="Real stories from homes and offices that chose OnCanvas craftsmanship."
     />
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-      {config.reviews.map((t, i) => (
-        <motion.div
+      {config.reviews.map((t) => (
+        <div
           key={t.name}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.08 }}
           className="relative rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)]"
         >
           <Quote className="w-7 h-7 text-[#7D624D]/12 absolute top-5 right-5" />
@@ -165,19 +155,14 @@ const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
               <p className="text-[11px] text-[#7D624D]/50 font-body">{t.location}</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   </section>
 );
 
 const PremiumCta = ({ config }: { config: CategoryPageConfig }) => (
-  <motion.section
-    initial={{ opacity: 0, scale: 0.98 }}
-    whileInView={{ opacity: 1, scale: 1 }}
-    viewport={{ once: true }}
-    className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] flex items-center mt-8 sm:mt-10"
-  >
+  <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] flex items-center mt-8 sm:mt-10">
     <img
       src={config.hero.bannerImage}
       alt=""
@@ -197,7 +182,7 @@ const PremiumCta = ({ config }: { config: CategoryPageConfig }) => (
         <ArrowRight className="w-4 h-4" />
       </Link>
     </div>
-  </motion.section>
+  </section>
 );
 
 const CategoriesOverview = () => (
@@ -208,14 +193,10 @@ const CategoriesOverview = () => (
       subtitle="Six curated families of premium wooden decor — each with dedicated subcollections."
     />
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      {CATEGORY_GROUPS.map((group, i) => (
-        <motion.div
+      {CATEGORY_GROUPS.map((group) => (
+        <div
           key={group.path}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.06 }}
-          className="rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)] hover:shadow-[0_16px_40px_rgba(125,98,77,0.1)] transition-shadow"
+          className="rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)] hover:shadow-[0_16px_40px_rgba(125,98,77,0.1)] transition-shadow duration-200"
         >
           <Link to={group.path} className="block group">
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#7D624D] italic mb-2 group-hover:text-[#6B5342] transition-colors">
@@ -238,7 +219,7 @@ const CategoriesOverview = () => (
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       ))}
     </div>
   </section>

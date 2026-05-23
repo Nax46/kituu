@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Eye, Heart, ShoppingBag, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { MockProduct } from "@/lib/mockProducts";
@@ -10,7 +9,6 @@ import { cn } from "@/lib/utils";
 interface ProductCardProps {
   product: MockProduct;
   className?: string;
-  index?: number;
 }
 
 const badgeStyles: Record<string, string> = {
@@ -20,7 +18,7 @@ const badgeStyles: Record<string, string> = {
   "Limited Edition": "bg-[#4A2511] text-[#F9F7F5]",
 };
 
-const ProductCard = ({ product, className, index = 0 }: ProductCardProps) => {
+const ProductCard = ({ product, className }: ProductCardProps) => {
   const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { openQuickView } = useQuickView();
@@ -61,115 +59,155 @@ const ProductCard = ({ product, className, index = 0 }: ProductCardProps) => {
   };
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-24px" }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.24) }}
-      className={cn("group h-full", className)}
+    <article
+      className={cn(
+        "product-card-reveal group h-full flex flex-col",
+        className,
+      )}
     >
-      <div className="relative h-full flex flex-col rounded-xl sm:rounded-2xl border border-[#7D624D]/10 bg-white overflow-hidden shadow-[0_4px_20px_rgba(125,98,77,0.07)] hover:shadow-[0_16px_40px_rgba(125,98,77,0.14)] hover:-translate-y-0.5 transition-all duration-400">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#F3EDE8]">
-          <Link to={`/product/${product.id}`} className="block absolute inset-0" aria-label={product.name}>
+      <div className="relative h-full flex flex-col rounded-xl sm:rounded-2xl border border-[#7D624D]/10 bg-white overflow-hidden shadow-[0_4px_16px_rgba(125,98,77,0.06)] md:hover:shadow-[0_12px_32px_rgba(125,98,77,0.12)] md:hover:-translate-y-0.5 transition-[box-shadow,transform] duration-200">
+        {/* Image — actions on desktop hover only; never overlaps on mobile */}
+        <div className="relative aspect-[3/4] sm:aspect-[4/5] shrink-0 overflow-hidden bg-[#F3EDE8]">
+          <Link
+            to={`/product/${product.id}`}
+            className="block absolute inset-0"
+            aria-label={product.name}
+          >
             <img
               src={product.image}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+              className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 md:group-hover:scale-[1.03]"
               loading="lazy"
+              decoding="async"
             />
           </Link>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/45 via-transparent to-transparent pointer-events-none" />
 
-          {product.badge && (
-            <span
-              className={cn(
-                "absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-body shadow-sm",
-                badgeStyles[product.badge] ?? badgeStyles.New,
-              )}
-            >
-              {product.badge}
-            </span>
-          )}
-          {discount && (
-            <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 px-2 py-0.5 rounded-full bg-white/95 text-primary text-[9px] sm:text-[10px] font-bold font-body shadow-sm">
-              -{discount}%
-            </span>
-          )}
-
-          <button
-            type="button"
-            onClick={handleWishlist}
-            className={cn(
-              "absolute z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm",
-              discount ? "top-11 right-2.5 sm:top-12 sm:right-3" : "top-2.5 right-2.5 sm:top-3 sm:right-3",
-              wished
-                ? "bg-primary text-primary-foreground scale-105"
-                : "bg-white/95 text-primary/70 hover:text-primary active:scale-95",
+          <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-1 p-2 sm:p-2.5 pointer-events-none">
+            {product.badge ? (
+              <span
+                className={cn(
+                  "pointer-events-auto px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-body shadow-sm max-w-[55%] truncate",
+                  badgeStyles[product.badge] ?? badgeStyles.New,
+                )}
+              >
+                {product.badge}
+              </span>
+            ) : (
+              <span />
             )}
-            aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-          >
-            <Heart className={cn("w-4 h-4", wished && "fill-current")} />
-          </button>
+            <div className="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
+              {discount && (
+                <span className="px-1.5 py-0.5 rounded-full bg-white/95 text-primary text-[9px] font-bold font-body shadow-sm">
+                  -{discount}%
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleWishlist}
+                className={cn(
+                  "w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm",
+                  wished
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-white/95 text-primary/70 hover:text-primary active:scale-95",
+                )}
+                aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
+              >
+                <Heart className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4", wished && "fill-current")} />
+              </button>
+            </div>
+          </div>
 
-          {/* Overlay actions — always visible on touch, hover reveal on desktop */}
-          <div className="absolute inset-x-0 bottom-0 z-10 p-2 sm:p-2.5 flex gap-1.5 sm:gap-2 translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
+          {/* Desktop-only hover overlay */}
+          <div
+            className={cn(
+              "hidden md:flex absolute inset-x-0 bottom-0 z-10 p-2.5 gap-2",
+              "translate-y-full opacity-0",
+              "group-hover:translate-y-0 group-hover:opacity-100",
+              "transition-all duration-300 ease-out",
+            )}
+          >
             <button
               type="button"
               onClick={handleQuickView}
-              className="flex-1 flex items-center justify-center gap-1 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-white/95 backdrop-blur text-foreground text-[11px] sm:text-xs font-semibold font-body hover:bg-white active:scale-[0.98] min-h-[40px] sm:min-h-[44px]"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/95 text-foreground text-xs font-semibold font-body hover:bg-white"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Quick View</span>
+              Quick View
             </button>
             <button
               type="button"
               onClick={handleCart}
-              className="flex-1 flex items-center justify-center gap-1 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-primary text-primary-foreground text-[11px] sm:text-xs font-semibold font-body hover:bg-primary/90 active:scale-[0.98] min-h-[40px] sm:min-h-[44px]"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold font-body hover:bg-primary/90"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Add</span>
+              Add
             </button>
           </div>
         </div>
 
-        <Link to={`/product/${product.id}`} className="flex flex-col flex-1 p-3 sm:p-4">
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-primary/45 font-body mb-1 truncate">
-            {product.category}
-          </p>
-          <h3 className="font-body text-[13px] sm:text-sm font-semibold text-[#4A2511] leading-snug mb-2 line-clamp-2 min-h-[2.5rem] sm:min-h-[2.75rem] group-hover:text-primary transition-colors">
-            {product.name}
-          </h3>
+        {/* Content */}
+        <div className="flex flex-col flex-1 min-h-0 p-3 sm:p-3.5">
+          <Link to={`/product/${product.id}`} className="flex flex-col flex-1 min-h-0">
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-primary/45 font-body mb-1 truncate">
+              {product.category}
+            </p>
+            <h3 className="font-body text-[13px] sm:text-sm font-semibold text-[#4A2511] leading-snug mb-2 line-clamp-2 min-h-[2.35rem] sm:min-h-[2.5rem] group-hover:text-primary transition-colors duration-200">
+              {product.name}
+            </h3>
 
-          <div className="flex items-center gap-0.5 mb-2.5 sm:mb-3 min-h-[18px]">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                className={cn(
-                  "w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0",
-                  i < Math.floor(product.rating)
-                    ? "fill-amber-500 text-amber-500"
-                    : "fill-primary/12 text-primary/12",
-                )}
-              />
-            ))}
-            <span className="text-[10px] sm:text-[11px] text-primary/50 font-body ml-1 leading-none whitespace-nowrap">
-              {product.rating} ({product.reviewCount})
-            </span>
-          </div>
-
-          <div className="mt-auto flex items-baseline gap-2 pt-0.5">
-            <span className="font-display text-base sm:text-lg font-bold text-primary">
-              ₹{product.price.toLocaleString("en-IN")}
-            </span>
-            {product.originalPrice && (
-              <span className="text-xs sm:text-sm text-primary/40 line-through font-body">
-                ₹{product.originalPrice.toLocaleString("en-IN")}
+            <div className="flex items-center gap-0.5 mb-2 flex-wrap">
+              <div className="flex items-center gap-px shrink-0">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className={cn(
+                      "w-3 h-3 shrink-0",
+                      i < Math.floor(product.rating)
+                        ? "fill-amber-500 text-amber-500"
+                        : "fill-primary/12 text-primary/12",
+                    )}
+                  />
+                ))}
+              </div>
+              <span className="text-[10px] text-primary/50 font-body truncate">
+                {product.rating} ({product.reviewCount})
               </span>
-            )}
+            </div>
+
+            <div className="mt-auto flex items-baseline gap-1.5 flex-wrap">
+              <span className="font-display text-base font-bold text-primary leading-none">
+                ₹{product.price.toLocaleString("en-IN")}
+              </span>
+              {product.originalPrice && (
+                <span className="text-[11px] text-primary/40 line-through font-body leading-none">
+                  ₹{product.originalPrice.toLocaleString("en-IN")}
+                </span>
+              )}
+            </div>
+          </Link>
+
+          {/* Mobile / tablet tap actions — below content, no image overlap */}
+          <div className="md:hidden flex gap-2 mt-2.5 pt-2.5 border-t border-[#7D624D]/8">
+            <button
+              type="button"
+              onClick={handleQuickView}
+              className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#7D624D]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] font-semibold font-body active:bg-[#F3EDE8] min-h-[36px]"
+            >
+              <Eye className="w-3.5 h-3.5 shrink-0" />
+              View
+            </button>
+            <button
+              type="button"
+              onClick={handleCart}
+              className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg bg-primary text-primary-foreground text-[11px] font-semibold font-body active:bg-primary/90 min-h-[36px]"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              Add
+            </button>
           </div>
-        </Link>
+        </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
 

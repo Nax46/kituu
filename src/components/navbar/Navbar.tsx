@@ -130,7 +130,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden nav-icon-btn ml-0.5"
+                className="xl:hidden nav-icon-btn ml-0.5"
                 aria-label="Open menu"
                 aria-expanded={mobileMenuOpen}
               >

@@ -47,10 +47,10 @@ export default {
       },
       colors: {
         wood: {
-          light: "#F5EFE8",
-          primary: "#7D624D",
-          dark: "#4E3B31",
-          walnut: "#2A1810",
+          light: "#F9F7F5",
+          primary: "#7E1E1E",
+          dark: "#5D1616",
+          walnut: "#2C1212",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

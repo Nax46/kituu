@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --brand-primary: #7d624d;
-    --brand-primary-hover: #6b5342;
-    --brand-shadow: 125, 98, 77;
+    --brand-primary: #7e1e1e;
+    --brand-primary-hover: #5d1616;
+    --brand-shadow: 126, 30, 30;
 
-    --nav-walnut: #2a1810;
-    --nav-walnut-deep: #1f120c;
+    --nav-walnut: #2c1212;
+    --nav-walnut-deep: #1a1010;
     --nav-cream: #e8d5c4;
     --nav-cream-soft: #f9f7f5;
 
@@ -22,16 +22,16 @@
     --popover: 39 45% 92%;
     --popover-foreground: 30 10% 15%;
 
-    --primary: 27 24% 40%;
+    --primary: 0 62% 31%;
     --primary-foreground: 39 45% 92%;
 
-    --secondary: 27 24% 40%;
+    --secondary: 0 62% 31%;
     --secondary-foreground: 39 45% 92%;
 
     --muted: 36 30% 80%;
     --muted-foreground: 30 10% 40%;
 
-    --accent: 32 35% 58%;
+    --accent: 37 40% 54%;
     --accent-foreground: 30 10% 10%;
 
     --destructive: 0 84% 60%;
@@ -39,7 +39,7 @@
 
     --border: 36 25% 78%;
     --input: 36 25% 78%;
-    --ring: 27 24% 40%;
+    --ring: 0 62% 31%;
 
     --radius: 0.75rem;
 
@@ -47,10 +47,10 @@
     --olive-foreground: 39 45% 92%;
 
     --sand: 36 30% 80%;
-    --gold: 32 35% 58%;
+    --gold: 37 40% 54%;
     --parchment: 39 45% 92%;
-    --burgundy: 27 24% 40%;
-    --terracotta: 27 20% 45%;
+    --burgundy: 0 62% 31%;
+    --terracotta: 14 60% 40%;
     --ink: 30 20% 10%;
 
     --sidebar-background: 0 0% 98%;
@@ -243,14 +243,14 @@
 
 
 .announcement-bar-solid{
-  background: #2A1810 !important;
+  background: #2C1212 !important;
 
   /* optional premium wood gradient */
   background-image: linear-gradient(
     90deg,
-    #4E3B31 0%,
-    #7D624D 50%,
-    #4E3B31 100%
+    #5D1616 0%,
+    #7E1E1E 50%,
+    #5D1616 100%
   ) !important;
 
   color:#F5EDE4 !important;
@@ -282,8 +282,8 @@
 .nav-bar-solid{
     background:linear-gradient(
         180deg,
-        #4E3B31 0%,
-        #2A1810 100%
+        #5D1616 0%,
+        #2C1212 100%
     );
 
     border-bottom:1px solid rgba(232,213,196,.12);
@@ -314,10 +314,10 @@
 }
 
 .nav-link-premium:hover{
-    color:#7D624D;
+    color:#7E1E1E;
 
     text-shadow:
-    0 0 12px rgba(125,98,77,.4);
+    0 0 12px rgba(126,30,30,.4);
 
     transform:translateY(-1px);
 }
@@ -336,7 +336,7 @@
 
     border-radius:999px;
 
-    background:#7D624D;
+    background:#7E1E1E;
 
     transition:.35s;
 
@@ -352,7 +352,7 @@ left:50%;
 
 .nav-link-active{
 
-color:#7D624D;
+color:#7E1E1E;
 
 font-weight:600;
 }
@@ -375,9 +375,9 @@ transition:.3s;
 
 .nav-icon-btn:hover{
 
-background:#3D2418;
+background:#3A1111;
 
-color:#7D624D;
+color:#7E1E1E;
 
 transform:translateY(-2px);
 }
@@ -441,8 +441,8 @@ height:48px;
   /* Premium ecommerce cards */
   .premium-card {
     @apply flex flex-col h-full overflow-hidden bg-white rounded-[1.125rem];
-    border: 1px solid rgba(125, 98, 77, 0.12);
-    box-shadow: 0 4px 18px rgba(125, 98, 77, 0.07);
+    border: 1px solid rgba(126, 30, 30, 0.12);
+    box-shadow: 0 4px 18px rgba(126, 30, 30, 0.07);
     transition:
       box-shadow 0.2s ease,
       transform 0.2s ease,
@@ -450,9 +450,9 @@ height:48px;
   }
 
   .premium-card:hover {
-    box-shadow: 0 14px 36px rgba(125, 98, 77, 0.13);
+    box-shadow: 0 14px 36px rgba(126, 30, 30, 0.13);
     transform: translateY(-2px);
-    border-color: rgba(125, 98, 77, 0.22);
+    border-color: rgba(126, 30, 30, 0.22);
   }
 
   .premium-card-media {
@@ -473,15 +473,15 @@ height:48px;
 
   .premium-card-overlay {
     @apply relative block overflow-hidden rounded-[1.125rem] aspect-[4/3];
-    border: 1px solid rgba(125, 98, 77, 0.12);
-    box-shadow: 0 6px 24px rgba(125, 98, 77, 0.09);
+    border: 1px solid rgba(126, 30, 30, 0.12);
+    box-shadow: 0 6px 24px rgba(126, 30, 30, 0.09);
     transition:
       box-shadow 0.2s ease,
       transform 0.2s ease;
   }
 
   .premium-card-overlay:hover {
-    box-shadow: 0 16px 40px rgba(125, 98, 77, 0.16);
+    box-shadow: 0 16px 40px rgba(126, 30, 30, 0.16);
     transform: translateY(-2px);
   }
 

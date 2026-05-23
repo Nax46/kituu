@@ -28,25 +28,25 @@ const MegaLinkCard = ({ link, compact }: { link: NavLeaf; compact?: boolean }) =
   <Link
     to={link.path}
     className={cn(
-      "group block rounded-xl border border-[#E8D5C4]/14",
-      "bg-[#3d2418] p-3.5 sm:p-4 transition-all duration-300",
-      "hover:border-[#7D624D]/50 hover:bg-[#4a2f1f]",
-      "hover:shadow-[0_4px_20px_rgba(26,14,8,0.35)] hover:-translate-y-0.5",
+      "group block rounded-xl border border-[#7E1E1E]/10",
+      "bg-white/60 p-3.5 sm:p-4 transition-all duration-300",
+      "hover:border-[#7E1E1E]/25 hover:bg-white",
+      "hover:shadow-[0_4px_20px_rgba(126,30,30,0.08)] hover:-translate-y-0.5",
     )}
   >
     <span className="flex items-center justify-between gap-2">
       <span
         className={cn(
-          "font-body font-medium text-[#F9F7F5] group-hover:text-[#7D624D] transition-colors",
+          "font-body font-medium text-[#4A2511] group-hover:text-[#7E1E1E] transition-colors",
           compact ? "text-sm" : "text-sm sm:text-base",
         )}
       >
         {link.label}
       </span>
-      <ArrowRight className="w-3.5 h-3.5 text-[#E8D5C4]/40 group-hover:text-[#7D624D] group-hover:translate-x-0.5 transition-all shrink-0" />
+      <ArrowRight className="w-3.5 h-3.5 text-[#4A2511]/40 group-hover:text-[#7E1E1E] group-hover:translate-x-0.5 transition-all shrink-0" />
     </span>
     {link.description && !compact && (
-      <p className="mt-1.5 text-[11px] text-[#E8D5C4]/55 font-body leading-snug line-clamp-2">
+      <p className="mt-1.5 text-[11px] text-[#4A2511]/55 font-body leading-snug line-clamp-2">
         {link.description}
       </p>
     )}
@@ -57,12 +57,12 @@ const CategoryColumn = ({ group }: { group: NavGroup }) => (
   <div className="min-w-0 py-1">
     <Link
       to={group.path}
-      className="font-display text-base font-semibold text-[#E8D5C4] italic hover:text-[#7D624D] transition-colors mb-1.5 block"
+      className="font-display text-base font-semibold text-[#7E1E1E] italic hover:text-[#5D1616] transition-colors mb-1.5 block"
     >
       {group.label}
     </Link>
     {group.description && (
-      <p className="text-[10px] text-[#E8D5C4]/45 font-body mb-4 tracking-wide leading-relaxed">
+      <p className="text-[10px] text-[#4A2511]/45 font-body mb-4 tracking-wide leading-relaxed">
         {group.description}
       </p>
     )}
@@ -71,7 +71,7 @@ const CategoryColumn = ({ group }: { group: NavGroup }) => (
         <li key={child.path}>
           <Link
             to={child.path}
-            className="text-sm font-body text-[#F9F7F5]/75 hover:text-[#7D624D] hover:pl-1.5 transition-all duration-200 py-1.5 block rounded-md hover:bg-[#3d2418]"
+            className="text-sm font-body text-[#4A2511]/75 hover:text-[#7E1E1E] hover:pl-1.5 transition-all duration-200 py-1.5 block rounded-md hover:bg-[#7E1E1E]/5"
           >
             {child.label}
           </Link>
@@ -87,7 +87,7 @@ const MegaMenuPanel = ({ item }: { item: TopNavItem }) => {
       <div className="p-6 sm:p-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-body uppercase tracking-[0.2em] text-[#E8D5C4]/55 hover:text-[#E8D5C4] mb-5 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-body uppercase tracking-[0.2em] text-[#4A2511]/55 hover:text-[#8B4513] mb-5 transition-colors"
         >
           Visit Homepage <ArrowRight className="w-3.5 h-3.5" />
         </Link>
@@ -178,10 +178,10 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
             <div className="page-container pointer-events-auto">
               <div className="mega-menu-panel overflow-hidden">
                 {item.path && item.variant !== "home" && (
-                  <div className="px-6 sm:px-8 pt-5 pb-0 flex items-center border-b border-[#E8D5C4]/12">
+                  <div className="px-6 sm:px-8 pt-5 pb-0 flex items-center border-b border-[#7E1E1E]/10">
                     <Link
                       to={item.path}
-                      className="text-xs font-body uppercase tracking-[0.2em] text-[#E8D5C4]/55 hover:text-[#E8D5C4] transition-colors py-2"
+                      className="text-xs font-body uppercase tracking-[0.2em] text-[#4A2511]/55 hover:text-[#7E1E1E] transition-colors py-2"
                     >
                       View all {item.label}
                     </Link>

@@ -319,31 +319,7 @@
 }
 
 .nav-link-premium::after{
-    content:"";
-
-    position:absolute;
-
-    left:50%;
-    bottom:5px;
-
-    width:0;
-
-    height:2px;
-
-    border-radius:999px;
-
-    background:#7E1E1E;
-
-    transition:.35s;
-
-    transform:translateX(-50%);
-}
-
-.nav-link-premium:hover::after,
-.nav-link-active::after{
-
-width:80%;
-left:50%;
+    content: none;
 }
 
 .nav-link-active{
@@ -489,32 +465,24 @@ height:48px;
     transform: scale(1.04);
   }
 
-  /* Mega menu — matches navbar (solid walnut, no glass) */
+  /* Mega menu — matches navbar light theme */
   .mega-menu-panel {
     position: relative;
     border-radius: 0 0 1rem 1rem;
-    border: 1px solid rgba(232, 213, 196, 0.15);
+    border: 1px solid rgba(126, 30, 30, 0.1);
     border-top: none;
-    background-color: var(--nav-walnut);
+    background-color: #FDF9F6;
     box-shadow:
-      0 8px 32px rgba(26, 14, 8, 0.38),
-      0 24px 48px rgba(26, 14, 8, 0.28);
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      0 16px 40px rgba(126, 30, 30, 0.06);
   }
 
   .mega-menu-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0.2;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px;
-    mix-blend-mode: overlay;
+    content: none;
   }
 
   .nav-dropdown-panel {
-    background-color: var(--nav-walnut);
+    background-color: #FDF9F6;
   }
 
   /* Auth modal: scrollbar only on form area, subtle theme tint */

@@ -11,7 +11,7 @@
     --nav-walnut: #2c1212;
     --nav-walnut-deep: #1a1010;
     --nav-cream: #e8d5c4;
-    --nav-cream-soft: #f9f7f5;
+    --nav-cream-soft: #fdf9f6;
 
     --background: 39 45% 92%;
     --foreground: 30 10% 15%;
@@ -253,7 +253,7 @@
     #5D1616 100%
   ) !important;
 
-  color:#F5EDE4 !important;
+  color:#fdf9f6 !important;
 
   opacity:1 !important;
 
@@ -302,7 +302,7 @@
     display:flex;
     align-items:center;
 
-    color:#F5EDE4;
+    color:#fdf9f6;
 
     padding:12px 14px;
 
@@ -368,7 +368,7 @@ justify-content:center;
 
 border-radius:999px;
 
-color:#F5EDE4;
+color:#fdf9f6;
 
 transition:.3s;
 }

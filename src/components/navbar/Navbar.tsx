@@ -69,17 +69,17 @@ const Navbar = () => {
               />
               <div className="flex flex-col min-w-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg sm:text-2xl font-display font-bold italic leading-none text-[#F5EDE4] group-hover:text-[#E8D5C4] transition-colors duration-200">
+                  <span className="text-lg sm:text-2xl font-display font-bold italic leading-none text-[#fdf9f6] group-hover:text-[#fdf9f6]/80 transition-colors duration-200">
                     OnCanvas
                   </span>
-                  <span className="font-body text-[10px] hidden xl:inline text-[#E8D5C4]/70">
+                  <span className="font-body text-[10px] hidden xl:inline text-[#fdf9f6]/70">
                     by
                   </span>
-                  <span className="text-[10px] sm:text-sm font-body font-semibold tracking-wide hidden xl:inline text-[#E8D5C4]/90">
+                  <span className="text-[10px] sm:text-sm font-body font-semibold tracking-wide hidden xl:inline text-[#fdf9f6]/90">
                     Aryans Art
                   </span>
                 </div>
-                <p className="hidden md:block text-[10px] tracking-widest font-body uppercase text-[#E8D5C4]/55 mt-0.5">
+                <p className="hidden md:block text-[10px] tracking-widest font-body uppercase text-[#fdf9f6]/55 mt-0.5">
                   Crafting memories with precision
                 </p>
               </div>

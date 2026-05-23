@@ -60,13 +60,14 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
     >
       <button
         type="button"
-        className="absolute inset-0 bg-[#1a1010]/40 backdrop-blur-md"
+        // className="absolute inset-0 bg-[#1a1010]/40 backdrop-blur-md"
+        className="absolute inset-0 bg-[#1f120c]/85"
         onClick={onClose}
         aria-label="Close search"
       />
 
       <div className="relative w-full max-w-2xl animate-in zoom-in-95 slide-in-from-top-4 duration-300">
-        <div className="rounded-2xl border border-primary/15 bg-white/95 backdrop-blur-xl shadow-[0_24px_64px_rgba(125,98,77,0.18)] overflow-hidden">
+        <div className="rounded-2xl border border-[#7D624D]/20 bg-[#F9F7F5] shadow-[0_24px_64px_rgba(125,98,77,0.18)] overflow-hidden">
           <div className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-primary/10">
             <Search className="w-5 h-5 text-primary/50 shrink-0" />
             <input

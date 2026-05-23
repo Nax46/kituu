@@ -173,8 +173,6 @@ export const BLOG_LINKS: NavLeaf[] = [
 export const TOP_NAV: TopNavItem[] = [
   { id: "home", label: "Home", path: ROUTES.home, variant: "home", homeLinks: HOME_LINKS },
   { id: "categories", label: "Categories", path: "/categories", variant: "columns", groups: CATEGORY_GROUPS },
-  { id: "collections", label: "Collections", path: "/collections", variant: "grid", links: COLLECTION_LINKS },
-  { id: "rooms", label: "Rooms", path: "/rooms", variant: "grid", links: ROOM_LINKS },
   { id: "custom-design", label: "Custom Design", path: "/custom-design", variant: "links", links: CUSTOM_DESIGN_LINKS },
   { id: "blog", label: "Blog", path: ROUTES.blog, variant: "links", links: BLOG_LINKS },
   { id: "contact", label: "Contact", path: "/contact", variant: "links", links: CONTACT_LINKS },

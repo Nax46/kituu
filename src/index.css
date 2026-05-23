@@ -280,17 +280,13 @@
 
 
 .nav-bar-solid{
-    background:linear-gradient(
-        180deg,
-        #5D1616 0%,
-        #2C1212 100%
-    );
+    background: #FDF9F6;
 
-    border-bottom:1px solid rgba(232,213,196,.12);
+    border-bottom:1px solid rgba(126,30,30,.12);
 
     box-shadow:
-    0 6px 20px rgba(0,0,0,.18),
-    0 12px 40px rgba(26,14,8,.35);
+    0 2px 8px rgba(0,0,0,.06),
+    0 4px 16px rgba(126,30,30,.04);
 
     position:sticky;
     top:0;
@@ -302,7 +298,7 @@
     display:flex;
     align-items:center;
 
-    color:#fdf9f6;
+    color:#4A2511;
 
     padding:12px 14px;
 
@@ -317,7 +313,7 @@
     color:#7E1E1E;
 
     text-shadow:
-    0 0 12px rgba(126,30,30,.4);
+    0 0 12px rgba(126,30,30,.15);
 
     transform:translateY(-1px);
 }
@@ -368,14 +364,14 @@ justify-content:center;
 
 border-radius:999px;
 
-color:#fdf9f6;
+color:#4A2511;
 
 transition:.3s;
 }
 
 .nav-icon-btn:hover{
 
-background:#3A1111;
+background:rgba(126,30,30,.08);
 
 color:#7E1E1E;
 
@@ -415,8 +411,8 @@ height:48px;
 
 
   .nav-icon-btn:hover {
-    color: #e8d5c4;
-    background-color: #3d2418;
+    color: #7E1E1E;
+    background-color: rgba(126,30,30,.08);
   }
   .nav-icon-btn:active svg {
     @apply scale-90;

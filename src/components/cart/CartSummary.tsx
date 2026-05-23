@@ -35,11 +35,11 @@ const CartSummary = ({ showCheckout = true, onCheckout, className }: CartSummary
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#7E1E1E]/12 bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8] p-6 shadow-[0_16px_48px_rgba(62,24,24,0.08)]",
+        "rounded-2xl border border-[#7D624D]/12 bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8] p-6 shadow-[0_16px_48px_rgba(125,98,77,0.08)]",
         className,
       )}
     >
-      <h3 className="font-display text-xl font-bold text-[#7E1E1E] italic mb-5">Order Summary</h3>
+      <h3 className="font-display text-xl font-bold text-[#7D624D] italic mb-5">Order Summary</h3>
 
       <div className="space-y-3 text-sm font-body mb-5">
         <div className="flex justify-between text-[#4A2511]/80">
@@ -60,7 +60,7 @@ const CartSummary = ({ showCheckout = true, onCheckout, className }: CartSummary
             <span>-₹{promoDiscount.toLocaleString("en-IN")}</span>
           </div>
         )}
-        <div className="flex justify-between font-semibold text-[#7E1E1E] text-base pt-3 border-t border-[#7E1E1E]/10">
+        <div className="flex justify-between font-semibold text-[#7D624D] text-base pt-3 border-t border-[#7D624D]/10">
           <span>Grand total</span>
           <span>₹{grandTotal.toLocaleString("en-IN")}</span>
         </div>
@@ -68,19 +68,19 @@ const CartSummary = ({ showCheckout = true, onCheckout, className }: CartSummary
 
       <div className="flex gap-2 mb-5">
         <div className="relative flex-1">
-          <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7E1E1E]/40" />
+          <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7D624D]/40" />
           <input
             type="text"
             value={promoInput}
             onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
             placeholder="Promo code"
-            className="w-full h-11 pl-10 pr-3 rounded-xl border border-[#7E1E1E]/15 bg-white text-sm font-body focus:outline-none focus:ring-2 focus:ring-[#7E1E1E]/20"
+            className="w-full h-11 pl-10 pr-3 rounded-xl border border-[#7D624D]/15 bg-white text-sm font-body focus:outline-none focus:ring-2 focus:ring-[#7D624D]/20"
           />
         </div>
         <button
           type="button"
           onClick={handlePromo}
-          className="px-4 h-11 rounded-xl border border-[#7E1E1E]/20 text-[#7E1E1E] font-body text-sm font-semibold hover:bg-[#7E1E1E]/5"
+          className="px-4 h-11 rounded-xl border border-[#7D624D]/20 text-[#7D624D] font-body text-sm font-semibold hover:bg-[#7D624D]/5"
         >
           Apply
         </button>
@@ -90,7 +90,7 @@ const CartSummary = ({ showCheckout = true, onCheckout, className }: CartSummary
         <button
           type="button"
           onClick={onCheckout}
-          className="w-full py-3.5 rounded-xl bg-[#7E1E1E] text-white font-body font-semibold text-sm hover:bg-[#6a1a1a] transition-colors shadow-[0_8px_24px_rgba(126,30,30,0.25)]"
+          className="w-full py-3.5 rounded-xl bg-[#7D624D] text-white font-body font-semibold text-sm hover:bg-[#6B5342] transition-colors shadow-[0_8px_24px_rgba(125,98,77,0.25)]"
         >
           Proceed to Checkout
         </button>

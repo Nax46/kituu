@@ -22,7 +22,7 @@ const RouteLoadingBar = () => {
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="h-full bg-[#7E1E1E]"
+            className="h-full bg-[#7D624D]"
             initial={{ scaleX: 0, transformOrigin: "left" }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.45, ease: "easeOut" }}

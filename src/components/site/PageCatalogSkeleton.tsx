@@ -1,4 +1,4 @@
-const shimmer = "animate-pulse bg-[#7E1E1E]/8 rounded-xl";
+const shimmer = "animate-pulse bg-[#7D624D]/8 rounded-xl";
 
 const PageCatalogSkeleton = () => (
   <div className="space-y-10" aria-busy="true" aria-label="Loading page">

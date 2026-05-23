@@ -24,8 +24,8 @@ const ProductPage = () => {
         <FixedSiteHeader />
         <HeaderSpacer />
         <div className="pt-8">
-        <p className="font-display text-xl text-[#7E1E1E] mb-4">Product not found</p>
-        <Link to="/" className="text-[#7E1E1E] font-body underline">
+        <p className="font-display text-xl text-[#7D624D] mb-4">Product not found</p>
+        <Link to="/" className="text-[#7D624D] font-body underline">
           Back to home
         </Link>
         </div>
@@ -37,7 +37,7 @@ const ProductPage = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       <FixedSiteHeader />
       <HeaderSpacer />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <main className="page-container px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <ProductDetails product={product} />
       </main>
       <MarqueeStrip />

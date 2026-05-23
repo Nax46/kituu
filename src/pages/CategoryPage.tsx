@@ -39,7 +39,7 @@ const CategoryPage = () => {
       
       {/* Category Header */}
       <section className="pt-6 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="page-container">
           <nav className="flex items-center gap-2 mb-8 text-[10px] font-body tracking-[0.2em] uppercase text-muted-foreground">
             <Link to="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3" />

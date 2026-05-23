@@ -4,6 +4,10 @@
 
 @layer base {
   :root {
+    --brand-primary: #7d624d;
+    --brand-primary-hover: #6b5342;
+    --brand-shadow: 125, 98, 77;
+
     --nav-walnut: #2a1810;
     --nav-walnut-deep: #1f120c;
     --nav-cream: #e8d5c4;
@@ -18,16 +22,16 @@
     --popover: 39 45% 92%;
     --popover-foreground: 30 10% 15%;
 
-    --primary: 0 62% 31%;
+    --primary: 27 24% 40%;
     --primary-foreground: 39 45% 92%;
 
-    --secondary: 0 62% 31%;
+    --secondary: 27 24% 40%;
     --secondary-foreground: 39 45% 92%;
 
     --muted: 36 30% 80%;
     --muted-foreground: 30 10% 40%;
 
-    --accent: 37 40% 54%;
+    --accent: 32 35% 58%;
     --accent-foreground: 30 10% 10%;
 
     --destructive: 0 84% 60%;
@@ -35,7 +39,7 @@
 
     --border: 36 25% 78%;
     --input: 36 25% 78%;
-    --ring: 0 62% 31%;
+    --ring: 27 24% 40%;
 
     --radius: 0.75rem;
 
@@ -43,10 +47,10 @@
     --olive-foreground: 39 45% 92%;
 
     --sand: 36 30% 80%;
-    --gold: 37 40% 54%;
+    --gold: 32 35% 58%;
     --parchment: 39 45% 92%;
-    --burgundy: 0 62% 31%;
-    --terracotta: 14 60% 40%;
+    --burgundy: 27 24% 40%;
+    --terracotta: 27 20% 45%;
     --ink: 30 20% 10%;
 
     --sidebar-background: 0 0% 98%;
@@ -98,6 +102,29 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+
+  .page-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-container {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
 }
 
 @layer components {
@@ -113,16 +140,26 @@
   .nav-link-premium::after {
     content: "";
     @apply absolute left-1/2 bottom-0 h-[2px] w-0 transition-all duration-300 ease-out;
-    background-color: var(--nav-cream);
+    background-color: var(--brand-primary);
     transform: translateX(-50%);
   }
-  .nav-link-premium:hover::after {
+  .nav-link-premium:hover::after,
+  .nav-link-premium.nav-link-active::after {
     @apply left-0 w-full;
     transform: translateX(0);
   }
 
+  .nav-link-premium:hover,
+  .nav-link-premium.nav-link-active {
+    color: var(--brand-primary);
+  }
+
   .nav-icon-btn {
-    @apply relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#F9F7F5]/90 hover:text-[#FFFCFA] hover:bg-[#3d2418] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/25;
+    @apply relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#F9F7F5]/90 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D624D]/35;
+  }
+  .nav-icon-btn:hover {
+    color: var(--brand-primary);
+    background-color: #3d2418;
   }
   .nav-icon-btn:active svg {
     @apply scale-90;
@@ -173,7 +210,7 @@
   /* Auth modal: scrollbar only on form area, subtle theme tint */
   .auth-modal-form-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(126, 30, 30, 0.2) transparent;
+    scrollbar-color: rgba(var(--brand-shadow), 0.2) transparent;
   }
   .auth-modal-form-scroll::-webkit-scrollbar {
     width: 5px;
@@ -182,13 +219,13 @@
     background: transparent;
   }
   .auth-modal-form-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(126, 30, 30, 0.14);
+    background-color: rgba(var(--brand-shadow), 0.14);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   .auth-modal-form-scroll::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(126, 30, 30, 0.26);
+    background-color: rgba(var(--brand-shadow), 0.26);
   }
 }
 

@@ -6,15 +6,15 @@ const FeaturedProducts = () => {
   const products = getFeaturedProducts();
 
   return (
-    <section id="featured" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F9F7F5]/50">
-      <div className="max-w-7xl mx-auto">
+    <section id="featured" className="py-12 sm:py-16 bg-[#F9F7F5]/50">
+      <div className="page-container">
         <SectionHeader
           eyebrow="Curated Selection"
           title="Featured Products"
           subtitle="Twelve handcrafted wooden pieces chosen for quality, character, and timeless appeal."
           href="/home/featured-products"
         />
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}

@@ -30,20 +30,20 @@ const MegaLinkCard = ({ link, compact }: { link: NavLeaf; compact?: boolean }) =
     className={cn(
       "group block rounded-xl border border-[#E8D5C4]/14",
       "bg-[#3d2418] p-3.5 sm:p-4 transition-all duration-300",
-      "hover:border-[#C9A87C]/40 hover:bg-[#4a2f1f]",
+      "hover:border-[#7D624D]/50 hover:bg-[#4a2f1f]",
       "hover:shadow-[0_4px_20px_rgba(26,14,8,0.35)] hover:-translate-y-0.5",
     )}
   >
     <span className="flex items-center justify-between gap-2">
       <span
         className={cn(
-          "font-body font-medium text-[#F9F7F5] group-hover:text-[#E8D5C4] transition-colors",
+          "font-body font-medium text-[#F9F7F5] group-hover:text-[#7D624D] transition-colors",
           compact ? "text-sm" : "text-sm sm:text-base",
         )}
       >
         {link.label}
       </span>
-      <ArrowRight className="w-3.5 h-3.5 text-[#E8D5C4]/40 group-hover:text-[#E8D5C4] group-hover:translate-x-0.5 transition-all shrink-0" />
+      <ArrowRight className="w-3.5 h-3.5 text-[#E8D5C4]/40 group-hover:text-[#7D624D] group-hover:translate-x-0.5 transition-all shrink-0" />
     </span>
     {link.description && !compact && (
       <p className="mt-1.5 text-[11px] text-[#E8D5C4]/55 font-body leading-snug line-clamp-2">
@@ -57,7 +57,7 @@ const CategoryColumn = ({ group }: { group: NavGroup }) => (
   <div className="min-w-0 py-1">
     <Link
       to={group.path}
-      className="font-display text-base font-semibold text-[#E8D5C4] italic hover:text-[#FFFCFA] transition-colors mb-1.5 block"
+      className="font-display text-base font-semibold text-[#E8D5C4] italic hover:text-[#7D624D] transition-colors mb-1.5 block"
     >
       {group.label}
     </Link>
@@ -71,7 +71,7 @@ const CategoryColumn = ({ group }: { group: NavGroup }) => (
         <li key={child.path}>
           <Link
             to={child.path}
-            className="text-sm font-body text-[#F9F7F5]/75 hover:text-[#FFFCFA] hover:pl-1.5 transition-all duration-200 py-1.5 block rounded-md hover:bg-[#3d2418]"
+            className="text-sm font-body text-[#F9F7F5]/75 hover:text-[#7D624D] hover:pl-1.5 transition-all duration-200 py-1.5 block rounded-md hover:bg-[#3d2418]"
           >
             {child.label}
           </Link>
@@ -133,7 +133,7 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
   const linkClass = (active: boolean) =>
     cn(
       "nav-link-premium px-3 py-2 text-sm font-medium font-body transition-colors duration-300",
-      active ? "text-[#E8D5C4]" : "text-[#F9F7F5]/88 hover:text-[#FFFCFA]",
+      active ? "nav-link-active text-[#7D624D]" : "text-[#F9F7F5]/88",
     );
 
   if (!hasPanel && item.path) {
@@ -154,7 +154,7 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
         type="button"
         className={cn(
           "nav-link-premium flex items-center gap-1 px-3 py-2 text-sm font-medium font-body transition-colors duration-300 whitespace-nowrap",
-          open || isActive ? "text-[#E8D5C4]" : "text-[#F9F7F5]/88 hover:text-[#FFFCFA]",
+          open || isActive ? "nav-link-active text-[#7D624D]" : "text-[#F9F7F5]/88",
         )}
         aria-haspopup="true"
         aria-expanded={open}
@@ -175,10 +175,10 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed left-0 right-0 z-[80] px-4 sm:px-6 lg:px-8 pointer-events-none"
+            className="fixed left-0 right-0 z-[80] pointer-events-none"
             style={{ top: "var(--site-header-height, 5.5rem)" }}
           >
-            <div className="max-w-7xl mx-auto pointer-events-auto">
+            <div className="page-container pointer-events-auto">
               <div className="mega-menu-panel overflow-hidden">
                 {item.path && item.variant !== "home" && (
                   <div className="px-6 sm:px-8 pt-5 pb-0 flex items-center border-b border-[#E8D5C4]/12">

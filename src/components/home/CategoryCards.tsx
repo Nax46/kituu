@@ -42,16 +42,16 @@ const categories = [
 ];
 
 const CategoryCards = () => (
-  <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-    <div className="max-w-7xl mx-auto">
+  <section className="py-12 sm:py-16">
+    <div className="page-container">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="text-center mb-12"
       >
-        <p className="text-xs tracking-[0.3em] uppercase text-[#7E1E1E]/50 font-body mb-2">Shop by Style</p>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7E1E1E] italic">Explore Categories</h2>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#7D624D]/50 font-body mb-2">Shop by Style</p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7D624D] italic">Explore Categories</h2>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -65,12 +65,12 @@ const CategoryCards = () => (
           >
             <Link
               to={cat.path}
-              className="group block relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#7E1E1E]/10 shadow-[0_12px_40px_rgba(62,24,24,0.08)] hover:shadow-[0_24px_56px_rgba(62,24,24,0.15)] transition-all duration-500"
+              className="group block relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#7D624D]/10 shadow-[0_12px_40px_rgba(125,98,77,0.08)] hover:shadow-[0_24px_56px_rgba(125,98,77,0.15)] transition-all duration-500"
             >
               <img
                 src={cat.image}
                 alt={cat.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/90 via-[#2a1810]/30 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-end p-6">
@@ -81,7 +81,7 @@ const CategoryCards = () => (
                     </h3>
                     <p className="text-sm text-white/75 font-body line-clamp-2 max-w-[90%]">{cat.description}</p>
                   </div>
-                  <span className="w-10 h-10 rounded-full bg-white/15 backdrop-blur flex items-center justify-center text-white group-hover:bg-[#7E1E1E] group-hover:scale-110 transition-all duration-300 shrink-0">
+                  <span className="w-10 h-10 rounded-full bg-white/15 backdrop-blur flex items-center justify-center text-white group-hover:bg-[#7D624D] group-hover:scale-110 transition-all duration-300 shrink-0">
                     <ArrowUpRight className="w-5 h-5" />
                   </span>
                 </div>

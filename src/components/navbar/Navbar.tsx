@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
@@ -40,12 +41,7 @@ const Navbar = () => {
     return () => window.removeEventListener("resize", setNavHeight);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
+  useBodyScrollLock(mobileMenuOpen);
 
   return (
     <>
@@ -58,7 +54,7 @@ const Navbar = () => {
             : "shadow-[0_4px_20px_rgba(26,14,8,0.22)]",
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="page-container">
           <div className="flex items-center justify-between gap-4 h-16 sm:h-[4.25rem]">
             <button
               type="button"
@@ -73,7 +69,7 @@ const Navbar = () => {
               />
               <div className="flex flex-col min-w-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg sm:text-2xl font-display font-bold italic leading-none text-[#F9F7F5] group-hover:text-[#E8D5C4] transition-colors duration-300">
+                  <span className="text-lg sm:text-2xl font-display font-bold italic leading-none text-[#F9F7F5] group-hover:text-[#7D624D] transition-colors duration-300">
                     OnCanvas
                   </span>
                   <span className="font-body text-[10px] hidden xl:inline text-[#E8D5C4]/50">
@@ -123,7 +119,7 @@ const Navbar = () => {
               >
                 <ShoppingBag className="w-5 h-5" />
                 {count > 0 && (
-                  <span className="nav-badge bg-[#C9A87C] text-[#2a1810]">
+                  <span className="nav-badge">
                     {count > 99 ? "99+" : count}
                   </span>
                 )}

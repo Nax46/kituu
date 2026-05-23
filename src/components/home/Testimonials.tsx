@@ -37,16 +37,16 @@ const testimonials = [
 ];
 
 const Testimonials = () => (
-  <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F9F7F5]/60">
-    <div className="max-w-7xl mx-auto">
+  <section className="py-12 sm:py-16 bg-[#F9F7F5]/60">
+    <div className="page-container">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="text-center mb-12"
       >
-        <p className="text-xs tracking-[0.3em] uppercase text-[#7E1E1E]/50 font-body mb-2">Trusted by Homes Across India</p>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7E1E1E] italic">Customer Stories</h2>
+        <p className="text-xs tracking-[0.3em] uppercase text-[#7D624D]/50 font-body mb-2">Trusted by Homes Across India</p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#7D624D] italic">Customer Stories</h2>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -57,9 +57,9 @@ const Testimonials = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="relative rounded-2xl border border-[#7E1E1E]/10 bg-white p-6 sm:p-8 shadow-[0_12px_40px_rgba(62,24,24,0.06)] hover:shadow-[0_20px_50px_rgba(62,24,24,0.1)] transition-shadow duration-400"
+            className="relative rounded-2xl border border-[#7D624D]/10 bg-white p-6 sm:p-8 shadow-[0_12px_40px_rgba(125,98,77,0.06)] hover:shadow-[0_20px_50px_rgba(125,98,77,0.1)] transition-shadow duration-400"
           >
-            <Quote className="w-8 h-8 text-[#7E1E1E]/15 absolute top-6 right-6" />
+            <Quote className="w-8 h-8 text-[#7D624D]/15 absolute top-6 right-6" />
             <div className="flex gap-1 mb-4">
               {Array.from({ length: t.rating }).map((_, j) => (
                 <Star key={j} className="w-4 h-4 fill-amber-500 text-amber-500" />
@@ -67,12 +67,12 @@ const Testimonials = () => (
             </div>
             <p className="font-body text-[#4A2511]/80 leading-relaxed mb-6 text-sm sm:text-base">{t.review}</p>
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#7E1E1E] to-[#4A2511] flex items-center justify-center text-white font-display font-bold text-sm">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#7D624D] to-[#4A2511] flex items-center justify-center text-white font-display font-bold text-sm">
                 {t.initials}
               </div>
               <div>
                 <p className="font-body font-semibold text-[#4A2511]">{t.name}</p>
-                <p className="text-xs text-[#7E1E1E]/50 font-body">{t.location}</p>
+                <p className="text-xs text-[#7D624D]/50 font-body">{t.location}</p>
               </div>
             </div>
           </motion.div>

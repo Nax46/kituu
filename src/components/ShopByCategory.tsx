@@ -28,7 +28,7 @@ const ShopByCategory = () => {
 
   return (
     <section className="py-16 sm:py-24 px-4" ref={ref}>
-      <div className="max-w-7xl mx-auto">
+      <div className="page-container">
         <div className="text-center mb-12">
           <p className="text-xs font-body tracking-[0.3em] uppercase text-muted-foreground mb-2">Browse</p>
           <h2 className="text-3xl sm:text-4xl font-display font-light text-foreground">

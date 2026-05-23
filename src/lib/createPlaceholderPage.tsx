@@ -1,12 +1,23 @@
 import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import CategoryCatalogPage from "@/components/category/CategoryCatalogPage";
+import ContactCatalogPage from "@/components/contact/ContactCatalogPage";
 import SiteCatalogPage from "@/components/site/SiteCatalogPage";
 import { getPageMeta } from "@/config/pageRegistry";
 import { getCategoryPageConfig, isCategoryCatalogPath } from "@/lib/categoryCatalogData";
 import { getSitePageConfig, isSiteCatalogPath } from "@/lib/siteCatalogData";
 
+function isContactPath(path: string): boolean {
+  return path === "/contact" || path.startsWith("/contact/");
+}
+
 /** Factory for thin route page modules */
 export function createPlaceholderPage(path: string) {
+  if (isContactPath(path)) {
+    const Component = () => <ContactCatalogPage path={path} />;
+    Component.displayName = `ContactPage(${path})`;
+    return Component;
+  }
+
   if (isCategoryCatalogPath(path) && getCategoryPageConfig(path)) {
     const Component = () => <CategoryCatalogPage path={path} />;
     Component.displayName = `CategoryPage(${path})`;

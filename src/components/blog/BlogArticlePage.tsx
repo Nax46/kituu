@@ -80,14 +80,14 @@ const BlogArticlePage = () => {
 
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#7E1E1E] font-body hover:gap-3 transition-all"
+            className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#7D624D] font-body hover:gap-3 transition-all"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
         </div>
       </article>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#7E1E1E]/10">
+      <section className="page-container px-4 sm:px-6 lg:px-8 py-12 border-t border-[#7D624D]/10">
         <SectionHeader
           eyebrow="Shop The Story"
           title="Related Products"

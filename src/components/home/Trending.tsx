@@ -3,8 +3,8 @@ import ProductSlider from "@/components/products/ProductSlider";
 import SectionHeader from "./SectionHeader";
 
 const Trending = () => (
-  <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-    <div className="max-w-7xl mx-auto">
+  <section className="py-12 sm:py-16 overflow-hidden">
+    <div className="page-container">
       <SectionHeader
         eyebrow="Popular Now"
         title="Trending"

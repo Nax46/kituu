@@ -64,68 +64,60 @@ const Blog = () => {
             />
           </div>
           <div className="relative z-10 text-center px-4 max-w-3xl mx-auto mt-8">
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 animate-in fade-in slide-in-from-bottom-6 duration-1000 fill-mode-both">
+            <h1 className="type-hero text-white mb-4">
               The Art Journal
             </h1>
-            <p className="font-body text-white/80 text-lg md:text-xl animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200 fill-mode-both">
+            <p className="type-body text-white/85 text-base sm:text-lg max-w-xl mx-auto">
               Stories, insights, and inspiration from the world of canvas and creativity.
             </p>
           </div>
         </div>
 
         {/* Blog Posts Grid */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-            {blogPosts.map((post, index) => (
-              <article 
-                key={post.id}
-                className="group cursor-pointer flex flex-col h-full animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="relative w-full aspect-[4/3] overflow-hidden rounded-xl mb-6 shadow-md">
-                  <div className="absolute inset-0 bg-[#7E1E1E]/20 mix-blend-multiply z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <img 
-                    src={post.image} 
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4 z-20 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
-                    <span className="font-display text-xs font-bold text-[#7E1E1E] uppercase tracking-wider">
+        <div className="page-container px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {blogPosts.map((post) => (
+              <article key={post.id} className="premium-card group cursor-pointer">
+                <div className="premium-card-media aspect-[4/3]">
+                  <img src={post.image} alt={post.title} loading="lazy" />
+                  <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 border border-[#7D624D]/10">
+                    <span className="type-eyebrow normal-case tracking-wider text-primary mb-0">
                       {post.category}
                     </span>
                   </div>
                 </div>
-                
-                <div className="flex-1 flex flex-col">
-                  <div className="flex items-center gap-3 text-xs font-body text-[#7E1E1E]/60 mb-3 uppercase tracking-widest">
+
+                <div className="premium-card-body">
+                  <div className="flex items-center gap-2 type-eyebrow mb-2 normal-case tracking-widest">
                     <span>{post.date}</span>
-                    <span className="w-1 h-1 rounded-full bg-[#7E1E1E]/30" />
+                    <span className="w-1 h-1 rounded-full bg-primary/30" />
                     <span>{post.readTime}</span>
                   </div>
-                  
-                  <h3 className="font-display text-2xl font-bold text-[#2C1810] mb-3 group-hover:text-[#7E1E1E] transition-colors leading-tight">
+
+                  <h3 className="type-card-title text-lg sm:text-xl mb-2 group-hover:text-primary transition-colors line-clamp-2">
                     {post.title}
                   </h3>
-                  
-                  <p className="font-body text-[#7E1E1E]/70 leading-relaxed mb-6 flex-1">
-                    {post.excerpt}
-                  </p>
-                  
-                  <div className="mt-auto">
-                    <span className="inline-flex items-center font-body text-sm font-semibold text-[#7E1E1E] group-hover:text-[#5D1616] transition-colors">
-                      Read Article 
-                      <svg className="w-4 h-4 ml-2 transform transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </span>
-                  </div>
+
+                  <p className="type-body line-clamp-3 flex-1 mb-4">{post.excerpt}</p>
+
+                  <span className="type-btn inline-flex items-center text-primary mt-auto">
+                    Read Article
+                    <svg
+                      className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
                 </div>
               </article>
             ))}
           </div>
           
           <div className="mt-20 flex justify-center">
-            <button className="px-8 py-3 border border-[#7E1E1E]/20 text-[#7E1E1E] font-body font-medium rounded-full hover:bg-[#7E1E1E] hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#7E1E1E]/50 focus:ring-offset-2">
+            <button className="type-btn px-8 py-3 border border-[#7D624D]/20 text-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2">
               Load More Articles
             </button>
           </div>

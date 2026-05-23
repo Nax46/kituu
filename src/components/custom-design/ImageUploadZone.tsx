@@ -57,15 +57,15 @@ const ImageUploadZone = ({ images, onChange, maxFiles = 5 }: ImageUploadZoneProp
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
         animate={{
-          borderColor: dragOver ? "rgba(126, 30, 30, 0.5)" : "rgba(126, 30, 30, 0.2)",
+          borderColor: dragOver ? "rgba(125, 98, 77, 0.5)" : "rgba(125, 98, 77, 0.2)",
           scale: dragOver ? 1.01 : 1,
         }}
         transition={{ duration: 0.2 }}
         className={cn(
           "relative rounded-2xl border-2 border-dashed p-8 sm:p-12 text-center transition-colors",
           dragOver
-            ? "bg-[#7E1E1E]/8 border-[#7E1E1E]/40"
-            : "bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8]/80 border-[#7E1E1E]/20",
+            ? "bg-[#7D624D]/8 border-[#7D624D]/40"
+            : "bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8]/80 border-[#7D624D]/20",
         )}
       >
         <input
@@ -83,17 +83,17 @@ const ImageUploadZone = ({ images, onChange, maxFiles = 5 }: ImageUploadZoneProp
           animate={{ y: dragOver ? -4 : 0 }}
           className="flex flex-col items-center pointer-events-none"
         >
-          <div className="w-16 h-16 rounded-2xl bg-[#7E1E1E]/10 flex items-center justify-center mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-[#7D624D]/10 flex items-center justify-center mb-4">
             {dragOver ? (
-              <Upload className="w-8 h-8 text-[#7E1E1E]" />
+              <Upload className="w-8 h-8 text-[#7D624D]" />
             ) : (
-              <ImagePlus className="w-8 h-8 text-[#7E1E1E]/60" />
+              <ImagePlus className="w-8 h-8 text-[#7D624D]/60" />
             )}
           </div>
           <p className="font-body font-semibold text-[#4A2511] mb-1">
             Drag & drop your design here
           </p>
-          <p className="text-sm text-[#7E1E1E]/50 font-body">
+          <p className="text-sm text-[#7D624D]/50 font-body">
             or click to browse · PNG, JPG up to 5MB · max {maxFiles} files
           </p>
         </motion.div>
@@ -114,13 +114,13 @@ const ImageUploadZone = ({ images, onChange, maxFiles = 5 }: ImageUploadZoneProp
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="relative group aspect-square rounded-xl overflow-hidden border border-[#7E1E1E]/15 bg-[#F3EDE8]"
+                className="relative group aspect-square rounded-xl overflow-hidden border border-[#7D624D]/15 bg-[#F3EDE8]"
               >
                 <img src={img.preview} alt="" className="w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => removeImage(img.id)}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#2a1810]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#7E1E1E]"
+                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#2a1810]/80 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-[#7D624D]"
                   aria-label="Remove image"
                 >
                   <X className="w-4 h-4" />

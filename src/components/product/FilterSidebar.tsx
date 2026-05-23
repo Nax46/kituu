@@ -23,16 +23,16 @@ const FilterSidebar = ({
   return (
     <aside
       className={cn(
-        "rounded-2xl border border-[#7E1E1E]/10 bg-white p-5 sm:p-6 space-y-6",
+        "rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 space-y-6",
         className,
       )}
     >
       <div>
-        <h3 className="font-display text-lg font-bold text-[#7E1E1E] italic mb-4">Sort</h3>
+        <h3 className="font-display text-lg font-bold text-[#7D624D] italic mb-4">Sort</h3>
         <select
           value={sort}
           onChange={(e) => onSortChange(e.target.value as SortOption)}
-          className="w-full h-11 px-3 rounded-xl border border-[#7E1E1E]/15 bg-[#F9F7F5] text-sm font-body focus:outline-none focus:ring-2 focus:ring-[#7E1E1E]/20"
+          className="w-full h-11 px-3 rounded-xl border border-[#7D624D]/15 bg-[#F9F7F5] text-sm font-body focus:outline-none focus:ring-2 focus:ring-[#7D624D]/20"
         >
           <option value="popular">Popular First</option>
           <option value="newest">Newest First</option>
@@ -43,7 +43,7 @@ const FilterSidebar = ({
       </div>
 
       <div>
-        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7E1E1E]/50 mb-3">Price Range</h3>
+        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7D624D]/50 mb-3">Price Range</h3>
         <div className="flex gap-2">
           <input
             type="number"
@@ -52,7 +52,7 @@ const FilterSidebar = ({
             onChange={(e) =>
               set({ priceMin: e.target.value ? Number(e.target.value) : undefined })
             }
-            className="w-full h-10 px-3 rounded-lg border border-[#7E1E1E]/15 text-sm font-body"
+            className="w-full h-10 px-3 rounded-lg border border-[#7D624D]/15 text-sm font-body"
           />
           <input
             type="number"
@@ -61,17 +61,17 @@ const FilterSidebar = ({
             onChange={(e) =>
               set({ priceMax: e.target.value ? Number(e.target.value) : undefined })
             }
-            className="w-full h-10 px-3 rounded-lg border border-[#7E1E1E]/15 text-sm font-body"
+            className="w-full h-10 px-3 rounded-lg border border-[#7D624D]/15 text-sm font-body"
           />
         </div>
       </div>
 
       <div>
-        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7E1E1E]/50 mb-3">Category</h3>
+        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7D624D]/50 mb-3">Category</h3>
         <select
           value={filters.category ?? ""}
           onChange={(e) => set({ category: e.target.value || undefined })}
-          className="w-full h-10 px-3 rounded-lg border border-[#7E1E1E]/15 text-sm font-body bg-white"
+          className="w-full h-10 px-3 rounded-lg border border-[#7D624D]/15 text-sm font-body bg-white"
         >
           <option value="">All Categories</option>
           {ALL_CATEGORIES.map((c) => (
@@ -83,11 +83,11 @@ const FilterSidebar = ({
       </div>
 
       <div>
-        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7E1E1E]/50 mb-3">Collection</h3>
+        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7D624D]/50 mb-3">Collection</h3>
         <select
           value={filters.collection ?? ""}
           onChange={(e) => set({ collection: e.target.value || undefined })}
-          className="w-full h-10 px-3 rounded-lg border border-[#7E1E1E]/15 text-sm font-body bg-white"
+          className="w-full h-10 px-3 rounded-lg border border-[#7D624D]/15 text-sm font-body bg-white"
         >
           <option value="">All Collections</option>
           {ALL_COLLECTIONS.map((c) => (
@@ -99,13 +99,13 @@ const FilterSidebar = ({
       </div>
 
       <div>
-        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7E1E1E]/50 mb-3">Rating</h3>
+        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7D624D]/50 mb-3">Rating</h3>
         <select
           value={filters.minRating ?? ""}
           onChange={(e) =>
             set({ minRating: e.target.value ? Number(e.target.value) : undefined })
           }
-          className="w-full h-10 px-3 rounded-lg border border-[#7E1E1E]/15 text-sm font-body bg-white"
+          className="w-full h-10 px-3 rounded-lg border border-[#7D624D]/15 text-sm font-body bg-white"
         >
           <option value="">Any Rating</option>
           <option value="4">4+ Stars</option>
@@ -114,7 +114,7 @@ const FilterSidebar = ({
       </div>
 
       <div>
-        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7E1E1E]/50 mb-3">Highlights</h3>
+        <h3 className="font-body text-xs uppercase tracking-[0.2em] text-[#7D624D]/50 mb-3">Highlights</h3>
         <div className="flex flex-wrap gap-2">
           {(["New", "Trending", "Best Seller"] as const).map((badge) => (
             <button
@@ -126,8 +126,8 @@ const FilterSidebar = ({
               className={cn(
                 "px-3 py-1.5 rounded-full text-xs font-body font-medium border transition-colors",
                 filters.badge === badge
-                  ? "bg-[#7E1E1E] text-white border-[#7E1E1E]"
-                  : "border-[#7E1E1E]/20 text-[#7E1E1E]/70 hover:border-[#7E1E1E]/40",
+                  ? "bg-[#7D624D] text-white border-[#7D624D]"
+                  : "border-[#7D624D]/20 text-[#7D624D]/70 hover:border-[#7D624D]/40",
               )}
             >
               {badge}
@@ -139,7 +139,7 @@ const FilterSidebar = ({
       <button
         type="button"
         onClick={() => onFiltersChange({})}
-        className="w-full py-2 text-sm font-body text-[#7E1E1E]/60 hover:text-[#7E1E1E] underline"
+        className="w-full py-2 text-sm font-body text-[#7D624D]/60 hover:text-[#7D624D] underline"
       >
         Clear all filters
       </button>

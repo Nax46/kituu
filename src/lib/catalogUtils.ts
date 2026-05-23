@@ -12,6 +12,7 @@ export function mockProductFromStore(p: StoreProduct): MockProduct {
     rating: p.rating,
     reviewCount: p.reviewCount,
     category: p.category,
+    subcategory: p.subcategory,
     badge: p.badge,
     image: p.image,
     description: p.description,

@@ -13,7 +13,7 @@ const TrustStrip = () => {
 
   return (
     <section className="border-y border-border py-10 sm:py-14 px-4" ref={ref}>
-      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="page-container grid grid-cols-2 md:grid-cols-4 gap-8">
         {items.map(({ icon: Icon, label, sub }) => (
           <div key={label} className="text-center">
             <Icon className="w-6 h-6 mx-auto mb-3 text-primary" strokeWidth={1.5} />

@@ -82,13 +82,13 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
           className="flex flex-col"
         >
           <div className="flex items-start justify-between gap-4 mb-2">
-            <span className="text-xs uppercase tracking-[0.3em] text-[#7E1E1E]/50 font-body">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#7D624D]/50 font-body">
               {product.category}
             </span>
             <WishlistHeart isWished={wished} onClick={handleWishlist} size="md" buttonClassName="p-3" />
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#7E1E1E] italic leading-tight mb-4">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#7D624D] italic leading-tight mb-4">
             {product.name}
           </h1>
 
@@ -100,26 +100,26 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
                   "w-4 h-4",
                   i < Math.floor(product.rating)
                     ? "fill-amber-500 text-amber-500"
-                    : "text-[#7E1E1E]/15",
+                    : "text-[#7D624D]/15",
                 )}
               />
             ))}
-            <span className="text-sm text-[#7E1E1E]/60 font-body ml-2">
+            <span className="text-sm text-[#7D624D]/60 font-body ml-2">
               {product.rating} · {product.reviewCount} reviews
             </span>
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3 mb-6">
-            <span className="font-display text-3xl font-bold text-[#7E1E1E]">
+            <span className="font-display text-3xl font-bold text-[#7D624D]">
               ₹{product.price.toLocaleString("en-IN")}
             </span>
             {product.originalPrice && (
-              <span className="text-lg text-[#7E1E1E]/40 line-through font-body">
+              <span className="text-lg text-[#7D624D]/40 line-through font-body">
                 ₹{product.originalPrice.toLocaleString("en-IN")}
               </span>
             )}
             {discount && (
-              <span className="text-xs bg-[#7E1E1E] text-white px-2 py-1 rounded-full font-bold">
+              <span className="text-xs bg-[#7D624D] text-white px-2 py-1 rounded-full font-bold">
                 {discount}% OFF
               </span>
             )}
@@ -141,19 +141,19 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
           <ul className="space-y-2 mb-8">
             {product.features.map((f) => (
               <li key={f} className="flex items-center gap-2 text-sm font-body text-[#4A2511]/70">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7E1E1E]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7D624D]" />
                 {f}
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-sm font-body text-[#7E1E1E]/60">Quantity</span>
-            <div className="flex items-center border border-[#7E1E1E]/15 rounded-xl overflow-hidden">
+            <span className="text-sm font-body text-[#7D624D]/60">Quantity</span>
+            <div className="flex items-center border border-[#7D624D]/15 rounded-xl overflow-hidden">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="w-10 h-10 flex items-center justify-center hover:bg-[#7E1E1E]/5"
+                className="w-10 h-10 flex items-center justify-center hover:bg-[#7D624D]/5"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -161,7 +161,7 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
               <button
                 type="button"
                 onClick={() => setQty((q) => q + 1)}
-                className="w-10 h-10 flex items-center justify-center hover:bg-[#7E1E1E]/5"
+                className="w-10 h-10 flex items-center justify-center hover:bg-[#7D624D]/5"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -172,36 +172,36 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 border-[#7E1E1E] text-[#7E1E1E] font-body font-semibold text-sm hover:bg-[#7E1E1E]/5 transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 py-4 rounded-xl border-2 border-[#7D624D] text-[#7D624D] font-body font-semibold text-sm hover:bg-[#7D624D]/5 transition-colors"
             >
               <ShoppingBag className="w-4 h-4" /> Add to Cart
             </button>
             <button
               type="button"
               onClick={handleBuyNow}
-              className="flex-1 py-4 rounded-xl bg-[#7E1E1E] text-white font-body font-semibold text-sm hover:bg-[#6a1a1a] transition-colors"
+              className="flex-1 py-4 rounded-xl bg-[#7D624D] text-white font-body font-semibold text-sm hover:bg-[#6B5342] transition-colors"
             >
               Buy Now
             </button>
             <button
               type="button"
               onClick={handleShare}
-              className="sm:w-12 flex items-center justify-center py-4 rounded-xl border border-[#7E1E1E]/15 text-[#7E1E1E] hover:bg-[#7E1E1E]/5"
+              className="sm:w-12 flex items-center justify-center py-4 rounded-xl border border-[#7D624D]/15 text-[#7D624D] hover:bg-[#7D624D]/5"
               aria-label="Share"
             >
               <Share2 className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 border-t border-[#7E1E1E]/10 pt-8">
+          <div className="grid grid-cols-3 gap-4 border-t border-[#7D624D]/10 pt-8">
             {[
               { icon: Truck, label: "Free delivery ₹5000+" },
               { icon: Shield, label: "Premium quality" },
               { icon: RotateCcw, label: "Easy returns" },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex flex-col items-center text-center gap-2">
-                <Icon className="w-5 h-5 text-[#7E1E1E]/50" />
-                <span className="text-[10px] font-body uppercase tracking-wider text-[#7E1E1E]/50">
+                <Icon className="w-5 h-5 text-[#7D624D]/50" />
+                <span className="text-[10px] font-body uppercase tracking-wider text-[#7D624D]/50">
                   {label}
                 </span>
               </div>
@@ -212,7 +212,7 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
 
       {related.length > 0 && (
         <section>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#7E1E1E] italic mb-8">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#7D624D] italic mb-8">
             Related Products
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">

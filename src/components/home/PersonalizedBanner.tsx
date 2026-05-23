@@ -4,7 +4,7 @@ import { Palette, Upload } from "lucide-react";
 
 const PersonalizedBanner = () => (
   <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-    <div className="max-w-7xl mx-auto">
+    <div className="page-container">
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -17,7 +17,7 @@ const PersonalizedBanner = () => (
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#7E1E1E]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#7D624D]/50" />
         <div className="relative z-10 px-8 sm:px-14 py-12 sm:py-16 max-w-2xl">
           <p className="text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">Bespoke Craftsmanship</p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white italic mb-4 leading-tight">
@@ -29,7 +29,7 @@ const PersonalizedBanner = () => (
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/custom-design/upload-custom-design"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#7E1E1E] font-body font-semibold text-sm rounded-xl hover:bg-[#F9F7F5] transition-all hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#7D624D] font-body font-semibold text-sm rounded-xl hover:bg-[#F9F7F5] transition-all hover:-translate-y-0.5 shadow-lg"
             >
               <Upload className="w-4 h-4" /> Upload Design
             </Link>

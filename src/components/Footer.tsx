@@ -2,7 +2,7 @@
 
 const Footer = () => (
   <footer className="bg-ink text-parchment pt-16 pb-8 px-4">
-    <div className="max-w-7xl mx-auto">
+    <div className="page-container">
       <div className="grid md:grid-cols-5 gap-10 mb-12">
         {/* Brand */}
         <div className="md:col-span-2">

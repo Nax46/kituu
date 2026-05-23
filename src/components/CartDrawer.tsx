@@ -155,7 +155,7 @@ const CartDrawer = () => {
           email: user?.email || "",
           contact: user?.mobileNumber || user?.email || "",
         },
-        theme: { color: "#7E1E1E" },
+        theme: { color: "#7D624D" },
         modal: { ondismiss: () => setIsProcessing(false) },
       };
 

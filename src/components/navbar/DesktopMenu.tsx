@@ -1,13 +1,8 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { TOP_NAV } from "@/config/navigation";
 import MegaMenu from "./MegaMenu";
-import { cn } from "@/lib/utils";
 
-interface DesktopMenuProps {
-  scrolled?: boolean;
-}
-
-const DesktopMenu = ({ scrolled }: DesktopMenuProps) => {
+const DesktopMenu = () => {
   const location = useLocation();
 
   return (
@@ -26,11 +21,11 @@ const DesktopMenu = ({ scrolled }: DesktopMenuProps) => {
 
         if (item.id === "home") {
           return (
-            <MegaMenu key={item.id} item={item} isActive={isActive || location.pathname.startsWith("/home")} scrolled={scrolled} />
+            <MegaMenu key={item.id} item={item} isActive={isActive || location.pathname.startsWith("/home")} />
           );
         }
 
-        return <MegaMenu key={item.id} item={item} isActive={isActive} scrolled={scrolled} />;
+        return <MegaMenu key={item.id} item={item} isActive={isActive} />;
       })}
     </nav>
   );

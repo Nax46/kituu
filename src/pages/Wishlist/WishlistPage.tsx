@@ -17,12 +17,12 @@ const WishlistPage = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center py-24 text-center rounded-3xl border border-dashed border-[#7E1E1E]/15 bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8]"
+          className="flex flex-col items-center justify-center py-24 text-center rounded-3xl border border-dashed border-[#7D624D]/15 bg-gradient-to-br from-[#FFFCFA] to-[#F3EDE8]"
         >
-          <div className="w-28 h-28 rounded-full bg-[#7E1E1E]/8 flex items-center justify-center mb-6">
-            <Heart className="w-14 h-14 text-[#7E1E1E]/25" />
+          <div className="w-28 h-28 rounded-full bg-[#7D624D]/8 flex items-center justify-center mb-6">
+            <Heart className="w-14 h-14 text-[#7D624D]/25" />
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#7E1E1E] italic mb-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#7D624D] italic mb-3">
             Your wishlist is waiting for something beautiful.
           </h2>
           <p className="text-sm text-[#4A2511]/55 font-body mb-8 max-w-md">
@@ -30,7 +30,7 @@ const WishlistPage = () => {
           </p>
           <Link
             to="/"
-            className="px-8 py-3 rounded-xl bg-[#7E1E1E] text-white font-body font-semibold text-sm hover:bg-[#6a1a1a]"
+            className="px-8 py-3 rounded-xl bg-[#7D624D] text-white font-body font-semibold text-sm hover:bg-[#6B5342]"
           >
             Explore Collection
           </Link>
@@ -41,7 +41,7 @@ const WishlistPage = () => {
 
   return (
     <PageLayout meta={meta}>
-      <p className="text-sm font-body text-[#7E1E1E]/50 mb-6">{items.length} saved items</p>
+      <p className="text-sm font-body text-[#7D624D]/50 mb-6">{items.length} saved items</p>
       <div className="space-y-4 sm:space-y-5">
         {items.map((item, i) => (
           <motion.div

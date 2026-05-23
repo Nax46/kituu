@@ -13,18 +13,18 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
 
   return (
     <nav aria-label="Breadcrumb" className={cn("mb-6 sm:mb-8", className)}>
-      <ol className="flex flex-wrap items-center gap-1 text-xs sm:text-sm font-body text-[#7E1E1E]/55">
+      <ol className="flex flex-wrap items-center gap-1 text-xs sm:text-sm font-body text-[#7D624D]/55">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <li key={`${item.label}-${index}`} className="flex items-center gap-1">
               {index > 0 && (
-                <ChevronRight className="w-3.5 h-3.5 text-[#7E1E1E]/30 shrink-0" aria-hidden />
+                <ChevronRight className="w-3.5 h-3.5 text-[#7D624D]/30 shrink-0" aria-hidden />
               )}
               {item.path && !isLast ? (
                 <Link
                   to={item.path}
-                  className="hover:text-[#7E1E1E] transition-colors duration-200 inline-flex items-center gap-1"
+                  className="hover:text-[#7D624D] transition-colors duration-200 inline-flex items-center gap-1"
                 >
                   {index === 0 && <Home className="w-3.5 h-3.5" />}
                   <span>{item.label}</span>
@@ -33,7 +33,7 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
                 <span
                   className={cn(
                     "inline-flex items-center gap-1",
-                    isLast && "text-[#7E1E1E] font-medium",
+                    isLast && "text-[#7D624D] font-medium",
                   )}
                   aria-current={isLast ? "page" : undefined}
                 >

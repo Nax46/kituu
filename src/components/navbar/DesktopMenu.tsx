@@ -7,7 +7,7 @@ const DesktopMenu = () => {
 
   return (
     <nav
-      className="hidden xl:flex items-center justify-center gap-0.5 flex-1 min-w-0 overflow-visible"
+      className="hidden xl:flex items-center justify-center gap-1 min-w-0 overflow-visible"
       aria-label="Main navigation"
     >
       {TOP_NAV.map((item) => {

@@ -55,7 +55,7 @@ const Navbar = () => {
         )}
       >
         <div className="page-container">
-          <div className="flex items-center justify-between gap-4 h-16 sm:h-[4.25rem]">
+          <div className="flex items-center justify-between gap-4 xl:gap-8 h-16 sm:h-[4.25rem]">
             <button
               type="button"
               onClick={() => navigate("/")}
@@ -79,7 +79,7 @@ const Navbar = () => {
                     Aryans Art
                   </span>
                 </div>
-                <p className="hidden md:block text-[10px] tracking-[0.2em] font-body uppercase text-[#E8D5C4]/55">
+                <p className="hidden md:block text-[10px] tracking-widest font-body uppercase text-[#E8D5C4]/55 mt-0.5">
                   Crafting memories with precision
                 </p>
               </div>

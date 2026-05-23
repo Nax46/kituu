@@ -120,7 +120,7 @@ const ImageUploadZone = ({ images, onChange, maxFiles = 5 }: ImageUploadZoneProp
                 <button
                   type="button"
                   onClick={() => removeImage(img.id)}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#2a1810]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#7D624D]"
+                  className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#2a1810]/80 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-[#7D624D]"
                   aria-label="Remove image"
                 >
                   <X className="w-4 h-4" />

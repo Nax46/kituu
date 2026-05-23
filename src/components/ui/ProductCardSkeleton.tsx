@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const ProductCardSkeleton = ({ className }: { className?: string }) => (
   <div
     className={cn(
-      "rounded-2xl border border-[#7D624D]/8 bg-white overflow-hidden animate-pulse",
+      "premium-card overflow-hidden animate-pulse border-[#7D624D]/8",
       className,
     )}
   >

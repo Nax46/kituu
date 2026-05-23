@@ -100,7 +100,37 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+    @apply font-display font-semibold text-foreground;
+    letter-spacing: -0.01em;
+  }
+
+  /* Typography hierarchy */
+  .type-hero {
+    @apply font-display font-bold text-hero italic leading-tight tracking-tight;
+  }
+
+  .type-section-title {
+    @apply font-display font-bold text-2xl sm:text-section-title italic leading-tight text-primary;
+  }
+
+  .type-card-title {
+    @apply font-display font-semibold text-card-title leading-snug text-[#4A2511];
+  }
+
+  .type-eyebrow {
+    @apply font-body text-[10px] sm:text-xs uppercase tracking-[0.28em] text-primary/55;
+  }
+
+  .type-body {
+    @apply font-body text-sm sm:text-[15px] leading-relaxed text-[#4A2511]/75;
+  }
+
+  .type-nav {
+    @apply font-body text-sm font-medium tracking-wide;
+  }
+
+  .type-btn {
+    @apply font-body text-sm font-semibold tracking-wide;
   }
 
   .page-container {
@@ -128,19 +158,29 @@
 }
 
 @layer components {
-  /* Premium navbar — solid walnut, never transparent */
+  /* Premium navbar — solid walnut, high contrast on light pages */
   .nav-bar-solid {
+    background-color: var(--nav-walnut-deep);
+    border-bottom: 1px solid rgba(232, 213, 196, 0.22);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.12),
+      0 8px 28px rgba(26, 14, 8, 0.42);
+  }
+
+  .announcement-bar-solid {
     background-color: var(--nav-walnut);
-    border-bottom: 1px solid rgba(232, 213, 196, 0.15);
+    color: #f5ede4;
+    border-bottom: 1px solid rgba(232, 213, 196, 0.18);
   }
 
   .nav-link-premium {
-    @apply relative inline-flex items-center;
+    @apply relative inline-flex items-center type-nav;
+    color: #f5ede4;
   }
   .nav-link-premium::after {
     content: "";
-    @apply absolute left-1/2 bottom-0 h-[2px] w-0 transition-all duration-300 ease-out;
-    background-color: var(--brand-primary);
+    @apply absolute left-1/2 bottom-0 h-[2px] w-0 transition-all duration-200 ease-out;
+    background-color: #d4b896;
     transform: translateX(-50%);
   }
   .nav-link-premium:hover::after,
@@ -151,14 +191,15 @@
 
   .nav-link-premium:hover,
   .nav-link-premium.nav-link-active {
-    color: var(--brand-primary);
+    color: #e8d5c4;
   }
 
   .nav-icon-btn {
-    @apply relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#F9F7F5]/90 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D624D]/35;
+    @apply relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/40;
+    color: #f5ede4;
   }
   .nav-icon-btn:hover {
-    color: var(--brand-primary);
+    color: #e8d5c4;
     background-color: #3d2418;
   }
   .nav-icon-btn:active svg {
@@ -176,7 +217,64 @@
   }
 
   .nav-badge {
-    @apply absolute -top-0.5 -right-0.5 text-[8px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center bg-primary text-primary-foreground leading-none;
+    @apply absolute -top-0.5 -right-0.5 text-[8px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center leading-none;
+    background-color: #d4b896;
+    color: #1f120c;
+  }
+
+  /* Premium ecommerce cards */
+  .premium-card {
+    @apply flex flex-col h-full overflow-hidden bg-white rounded-[1.125rem];
+    border: 1px solid rgba(125, 98, 77, 0.12);
+    box-shadow: 0 4px 18px rgba(125, 98, 77, 0.07);
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .premium-card:hover {
+    box-shadow: 0 14px 36px rgba(125, 98, 77, 0.13);
+    transform: translateY(-2px);
+    border-color: rgba(125, 98, 77, 0.22);
+  }
+
+  .premium-card-media {
+    @apply relative overflow-hidden bg-[#F3EDE8] shrink-0;
+  }
+
+  .premium-card-media img {
+    @apply absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300;
+  }
+
+  .premium-card:hover .premium-card-media img {
+    transform: scale(1.03);
+  }
+
+  .premium-card-body {
+    @apply flex flex-col flex-1 p-4 sm:p-[1.125rem] min-h-0;
+  }
+
+  .premium-card-overlay {
+    @apply relative block overflow-hidden rounded-[1.125rem] aspect-[4/3];
+    border: 1px solid rgba(125, 98, 77, 0.12);
+    box-shadow: 0 6px 24px rgba(125, 98, 77, 0.09);
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .premium-card-overlay:hover {
+    box-shadow: 0 16px 40px rgba(125, 98, 77, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .premium-card-overlay .premium-card-media img {
+    transition: transform 0.35s ease;
+  }
+
+  .premium-card-overlay:hover .premium-card-media img {
+    transform: scale(1.04);
   }
 
   /* Mega menu — matches navbar (solid walnut, no glass) */

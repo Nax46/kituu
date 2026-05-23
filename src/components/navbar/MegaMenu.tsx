@@ -131,10 +131,7 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
     (item.links && item.links.length > 0);
 
   const linkClass = (active: boolean) =>
-    cn(
-      "nav-link-premium px-3 py-2 text-sm font-medium font-body transition-colors duration-300",
-      active ? "nav-link-active text-[#7D624D]" : "text-[#F9F7F5]/88",
-    );
+    cn("nav-link-premium px-3 py-2", active && "nav-link-active");
 
   if (!hasPanel && item.path) {
     return (
@@ -153,8 +150,8 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
       <button
         type="button"
         className={cn(
-          "nav-link-premium flex items-center gap-1 px-3 py-2 text-sm font-medium font-body transition-colors duration-300 whitespace-nowrap",
-          open || isActive ? "nav-link-active text-[#7D624D]" : "text-[#F9F7F5]/88",
+          "nav-link-premium flex items-center gap-1 px-3 py-2 whitespace-nowrap",
+          (open || isActive) && "nav-link-active",
         )}
         aria-haspopup="true"
         aria-expanded={open}

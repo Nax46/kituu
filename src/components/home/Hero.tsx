@@ -49,15 +49,15 @@ const Hero = () => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-[10px] sm:text-xs tracking-[0.35em] uppercase text-[#F9F7F5]/70 font-body mb-4"
+          className="type-eyebrow text-[#F9F7F5]/75 mb-4 tracking-[0.35em]"
         >
           Premium Handcrafted Wooden Art
         </motion.p>
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-6"
+          transition={{ duration: 0.3, delay: 0.05 }}
+          className="type-hero text-white mb-6"
         >
           Crafted With Wood,
           <br />
@@ -67,7 +67,7 @@ const Hero = () => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-base sm:text-lg text-white/85 font-body leading-relaxed max-w-xl mb-10"
+          className="type-body text-white/90 text-base sm:text-lg max-w-xl mb-10"
         >
           Transform your space with premium handcrafted wooden art and decor.
         </motion.p>
@@ -79,13 +79,13 @@ const Hero = () => (
         >
           <Link
             to="/home/featured-products"
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-[#7D624D] text-white font-body text-sm font-semibold tracking-wider uppercase rounded-xl hover:bg-[#6B5342] shadow-[0_12px_40px_rgba(125,98,77,0.4)] hover:shadow-[0_16px_48px_rgba(125,98,77,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+            className="type-btn inline-flex items-center justify-center px-8 py-3.5 bg-primary text-primary-foreground uppercase rounded-xl hover:bg-primary/90 shadow-lg hover:-translate-y-0.5 transition-all duration-200"
           >
             Shop Now
           </Link>
           <Link
             to="/collections"
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-white/10 text-white font-body text-sm font-semibold tracking-wider uppercase rounded-xl border border-white/40 backdrop-blur-md hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-300"
+            className="type-btn inline-flex items-center justify-center px-8 py-3.5 bg-white/12 text-white uppercase rounded-xl border border-white/45 hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-200"
           >
             Explore Collections
           </Link>

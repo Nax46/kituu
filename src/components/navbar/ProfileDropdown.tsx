@@ -23,7 +23,7 @@ const dropdownContentClass =
   "z-[10001] font-body nav-dropdown-panel rounded-xl p-1.5 border border-[#E8D5C4]/15 bg-[#2a1810] shadow-[0_12px_40px_rgba(26,14,8,0.4)]";
 
 const dropdownItemClass =
-  "cursor-pointer text-[#F9F7F5]/85 focus:bg-[#3d2418] focus:text-[#7D624D] rounded-lg transition-colors duration-200";
+  "cursor-pointer text-[#F5EDE4] focus:bg-[#3d2418] focus:text-[#E8D5C4] rounded-lg transition-colors duration-200 type-nav";
 
 interface ProfileDropdownProps {
   className?: string;
@@ -35,8 +35,8 @@ const ProfileDropdown = ({ className }: ProfileDropdownProps) => {
 
   const triggerClass = cn(
     "group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all duration-300",
-    "text-[#F9F7F5]/88 hover:text-[#7D624D] hover:bg-[#3d2418]",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D624D]/35",
+    "text-[#F5EDE4] hover:text-[#E8D5C4] hover:bg-[#3d2418]",
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/40",
     className,
   );
 
@@ -69,7 +69,7 @@ const ProfileDropdown = ({ className }: ProfileDropdownProps) => {
       <DropdownMenuTrigger
         className={cn(
           "group flex items-center gap-2 rounded-full transition-all duration-300",
-          "text-[#F9F7F5]/88 hover:text-[#7D624D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D624D]/35",
+          "text-[#F5EDE4] hover:text-[#E8D5C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/40",
           className,
         )}
       >

@@ -14,8 +14,19 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        body: ['"Lora"', 'Georgia', 'serif'],
+        display: [
+          '"Playfair Display"',
+          '"Cormorant Garamond"',
+          '"Libre Baskerville"',
+          'Georgia',
+          'serif',
+        ],
+        body: ['"Lora"', '"Libre Baskerville"', '"Merriweather"', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        hero: ['clamp(2.25rem,5vw,3.75rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        "section-title": ['clamp(1.75rem,3vw,2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.01em' }],
+        "card-title": ['1.0625rem', { lineHeight: '1.35', letterSpacing: '0' }],
       },
       colors: {
         border: "hsl(var(--border))",

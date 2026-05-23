@@ -95,24 +95,18 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
             <div key={child.path}>
               <Link
                 to={child.path}
-                className="group flex flex-col h-full rounded-2xl border border-[#7D624D]/10 bg-white overflow-hidden shadow-[0_8px_28px_rgba(125,98,77,0.08)] hover:shadow-[0_16px_44px_rgba(125,98,77,0.14)] hover:-translate-y-0.5 transition-all duration-400"
+                className="premium-card group flex flex-col h-full overflow-hidden"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#F3EDE8]">
-                  <img
-                    src={image}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
+                <div className="premium-card-media aspect-[16/10]">
+                  <img src={image} alt="" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/75 via-[#2a1810]/15 to-transparent" />
-                  <span className="absolute bottom-3 left-3 right-3 font-display text-lg font-bold text-white italic">
+                  <span className="absolute bottom-3 left-3 right-3 font-display text-lg font-bold text-white italic z-10">
                     {child.label}
                   </span>
                 </div>
-                <div className="p-4 sm:p-5 flex flex-col flex-1">
-                  <p className="text-sm text-[#4A2511]/70 font-body leading-relaxed line-clamp-2 flex-1">
-                    {description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary font-body group-hover:gap-2.5 transition-all">
+                <div className="premium-card-body">
+                  <p className="type-body text-sm line-clamp-2 flex-1">{description}</p>
+                  <span className="type-btn inline-flex items-center gap-1.5 text-xs text-primary mt-4 group-hover:gap-2 transition-all">
                     Explore collection
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -196,7 +190,7 @@ const CategoriesOverview = () => (
       {CATEGORY_GROUPS.map((group) => (
         <div
           key={group.path}
-          className="rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)] hover:shadow-[0_16px_40px_rgba(125,98,77,0.1)] transition-shadow duration-200"
+          className="premium-card p-5 sm:p-6"
         >
           <Link to={group.path} className="block group">
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#7D624D] italic mb-2 group-hover:text-[#6B5342] transition-colors">

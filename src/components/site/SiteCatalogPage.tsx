@@ -97,15 +97,15 @@ const IndexOverview = ({ config }: { config: SitePageConfig }) => (
         >
           <Link
             to={link.path}
-            className="group block rounded-2xl border border-[#7D624D]/10 bg-white p-5 shadow-[0_12px_40px_rgba(125,98,77,0.06)] hover:shadow-[0_20px_50px_rgba(125,98,77,0.1)] transition-shadow"
+            className="premium-card group block p-5 hover:no-underline"
           >
-            <h3 className="font-display text-lg font-bold text-[#7D624D] italic mb-1 group-hover:text-[#6B5342] transition-colors">
+            <h3 className="type-card-title italic mb-1.5 group-hover:text-primary transition-colors">
               {link.label}
             </h3>
             {link.description && (
-              <p className="text-sm text-[#4A2511]/65 font-body mb-3 line-clamp-2">{link.description}</p>
+              <p className="type-body text-sm mb-3 line-clamp-2">{link.description}</p>
             )}
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#7D624D] font-body">
+            <span className="type-btn inline-flex items-center gap-1 text-xs text-primary">
               View <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </span>
           </Link>
@@ -133,12 +133,12 @@ const RelatedSection = ({ config }: { config: SitePageConfig }) => (
         >
           <Link
             to={col.path}
-            className="group block relative rounded-2xl overflow-hidden aspect-[4/3] border border-[#7D624D]/10 shadow-[0_12px_40px_rgba(125,98,77,0.08)] hover:shadow-[0_20px_50px_rgba(125,98,77,0.14)] transition-shadow"
+            className="premium-card-overlay group block aspect-[4/3]"
           >
             <img
               src={col.image}
               alt={col.label}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/90 via-[#2a1810]/30 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-5">

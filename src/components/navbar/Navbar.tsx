@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
-import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -41,7 +40,15 @@ const Navbar = () => {
     return () => window.removeEventListener("resize", setNavHeight);
   }, []);
 
-  useBodyScrollLock(mobileMenuOpen);
+  const openSearch = () => {
+    setMobileMenuOpen(false);
+    setSearchOpen(true);
+  };
+
+  const toggleMobileMenu = () => {
+    setSearchOpen(false);
+    setMobileMenuOpen((isOpen) => !isOpen);
+  };
 
   return (
     <>
@@ -55,21 +62,21 @@ const Navbar = () => {
         )}
       >
         <div className="page-container">
-          <div className="flex items-center justify-between gap-4 xl:gap-8 h-16 sm:h-[4.25rem]">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0">
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="flex items-center gap-2 sm:gap-3 shrink-0 group text-left"
+              className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0 group text-left"
               aria-label="OnCanvas home"
             >
               <img
                 src="/ON_CANVAS_Logo-removebg-preview.png"
                 alt=""
-                className="h-10 sm:h-11 w-auto object-contain brightness-110"
+                className="h-9 sm:h-11 w-auto object-contain brightness-110 shrink-0"
               />
               <div className="flex flex-col min-w-0">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg sm:text-2xl font-display font-bold italic leading-none text-[#7E1E1E] group-hover:text-[#5D1616] transition-colors duration-200">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-base sm:text-2xl font-display font-bold italic leading-none text-[#7E1E1E] group-hover:text-[#5D1616] transition-colors duration-200 truncate">
                     OnCanvas
                   </span>
                   <span className="font-body text-[10px] hidden xl:inline text-[#4A2511]/60">
@@ -87,11 +94,11 @@ const Navbar = () => {
 
             <DesktopMenu />
 
-            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            <div className="flex items-center gap-0 sm:gap-0.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setSearchOpen(true)}
-                className="nav-icon-btn"
+                onClick={openSearch}
+                className="nav-icon-btn hidden sm:flex"
                 aria-label="Search"
               >
                 <Search className="w-5 h-5" />
@@ -129,12 +136,12 @@ const Navbar = () => {
 
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                className="xl:hidden nav-icon-btn ml-0.5"
-                aria-label="Open menu"
+                onClick={toggleMobileMenu}
+                className="xl:hidden nav-icon-btn nav-icon-btn--menu"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
               >
-                <Menu className="w-5 h-5" />
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
@@ -142,7 +149,11 @@ const Navbar = () => {
       </header>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <MobileMenu
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        onOpenSearch={openSearch}
+      />
     </>
   );
 };

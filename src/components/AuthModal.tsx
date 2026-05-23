@@ -36,13 +36,13 @@ function getPasswordStrength(password: string): PasswordStrength {
 }
 
 const LABEL =
-  "ml-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5c2a2a]/70 sm:text-[12px]";
+  "ml-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3A1111] sm:text-xs";
 
 const INPUT_BASE =
-  "min-w-0 h-11 min-h-[44px] rounded-xl border border-transparent bg-[#F8F4F1] pl-10 pr-2.5 text-sm font-body leading-tight text-[#1a1010] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-offset-0 transition-all duration-300 ease-out placeholder:text-[#7D624D]/42 hover:border-[#7D624D]/15 hover:bg-[#FFFCFA]/78 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_2px_12px_rgba(125,98,77,0.055)] hover:placeholder:text-[#7D624D]/58 focus-visible:border-[#7D624D]/22 focus-visible:bg-[#FFFCFA]/90 focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_0_0_1px_rgba(125,98,77,0.07),0_2px_14px_rgba(125,98,77,0.07)] focus-visible:placeholder:text-[#7D624D]/52 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#7D624D]/16 focus-visible:ring-offset-0 sm:h-[50px] sm:min-h-0 sm:rounded-2xl sm:pl-11 sm:pr-3 sm:text-[15px]";
+  "min-w-0 h-11 min-h-[44px] rounded-xl border border-[#7D624D]/22 bg-white pl-10 pr-2.5 text-[15px] font-body font-medium leading-tight text-[#1a1010] shadow-[0_1px_2px_rgba(62,18,18,0.06)] ring-offset-0 transition-all duration-300 ease-out placeholder:text-[#4A2511]/50 placeholder:font-normal hover:border-[#7E1E1E]/30 hover:bg-[#FFFCFA] focus-visible:border-[#7E1E1E]/45 focus-visible:bg-white focus-visible:shadow-[0_0_0_3px_rgba(126,30,30,0.12)] focus-visible:placeholder:text-[#4A2511]/55 focus-visible:outline-none focus-visible:ring-0 sm:h-[50px] sm:min-h-0 sm:rounded-2xl sm:pl-11 sm:pr-3 sm:text-base";
 
 const ICON_LEFT =
-  "pointer-events-none absolute left-3 top-1/2 z-[2] h-4 w-4 -translate-y-1/2 text-[#7D624D]/30 transition-colors duration-300 group-hover:text-[#7D624D]/42 group-focus-within:text-[#7D624D]/55 sm:left-3.5 sm:h-[18px] sm:w-[18px]";
+  "pointer-events-none absolute left-3 top-1/2 z-[2] h-4 w-4 -translate-y-1/2 text-[#7E1E1E]/55 transition-colors duration-300 group-hover:text-[#7E1E1E]/70 group-focus-within:text-[#7E1E1E] sm:left-3.5 sm:h-[18px] sm:w-[18px]";
 
 const NOISE_DATA_URI =
   "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
@@ -199,12 +199,12 @@ const AuthModal = () => {
     <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
       <DialogContent
         overlayClassName={cn(
-          "z-50 bg-[radial-gradient(ellipse_90%_60%_at_50%_-20%,rgba(214,119,66,0.45),transparent_55%),radial-gradient(ellipse_70%_50%_at_100%_100%,rgba(125,98,77,0.22),transparent),rgba(10,4,4,0.86)]",
-          "backdrop-blur-md backdrop-saturate-150",
+          "!z-[10100] bg-[#1a1010]/40",
+          "backdrop-blur-xl backdrop-saturate-150",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
         className={cn(
-          "flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-2xl sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
+          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         )}
       >
@@ -237,14 +237,14 @@ const AuthModal = () => {
             <p className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-[#7D624D]/90 sm:text-[15px] sm:tracking-[0.32em]">
               OnCanvas
             </p>
-            <p className="mt-1 font-body text-[11px] font-medium tracking-wide text-[#7D624D]/60 sm:mt-1.5 sm:text-xs sm:text-[13px]">
+            <p className="mt-1 font-body text-[11px] font-medium tracking-wide text-[#4A2511]/75 sm:mt-1.5 sm:text-xs sm:text-[13px]">
               Crafted with Precision
             </p>
             <div className="mt-4 flex flex-col items-center gap-1 text-center sm:mt-5 sm:gap-1.5">
               <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[#2c1212] sm:text-[1.6rem] md:text-[1.65rem]">
                 Welcome Back
               </h2>
-              <p className="max-w-[260px] font-body text-xs font-normal leading-snug text-[#7D624D]/65 sm:max-w-[280px] sm:text-sm">
+              <p className="max-w-[260px] font-body text-xs font-medium leading-snug text-[#4A2511]/80 sm:max-w-[280px] sm:text-sm">
                 Experience the art of precision
               </p>
             </div>
@@ -271,9 +271,9 @@ const AuthModal = () => {
                 <TabsTrigger
                   value="login"
                   className={cn(
-                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#5c2a2a]/55 shadow-none transition-all duration-300",
-                    "hover:opacity-90 hover:text-[#7D624D]/85",
-                    "data-[state=active]:text-[#7D624D] data-[state=active]:shadow-none",
+                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#4A2511]/65 shadow-none transition-all duration-300",
+                    "hover:text-[#7E1E1E]",
+                    "data-[state=active]:text-[#7E1E1E] data-[state=active]:shadow-none",
                     "focus-visible:ring-2 focus-visible:ring-[#7D624D]/20",
                   )}
                 >
@@ -282,9 +282,9 @@ const AuthModal = () => {
                 <TabsTrigger
                   value="signup"
                   className={cn(
-                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#5c2a2a]/55 shadow-none transition-all duration-300",
-                    "hover:opacity-90 hover:text-[#7D624D]/85",
-                    "data-[state=active]:text-[#7D624D] data-[state=active]:shadow-none",
+                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#4A2511]/65 shadow-none transition-all duration-300",
+                    "hover:text-[#7E1E1E]",
+                    "data-[state=active]:text-[#7E1E1E] data-[state=active]:shadow-none",
                     "focus-visible:ring-2 focus-visible:ring-[#7D624D]/20",
                   )}
                 >
@@ -345,7 +345,7 @@ const AuthModal = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7D624D]/35 transition-all duration-300 hover:bg-[#7D624D]/5 hover:text-[#7D624D]"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -361,14 +361,14 @@ const AuthModal = () => {
                       />
                       <Label
                         htmlFor="rememberMe"
-                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111]/85 transition-colors hover:text-[#2c1212]"
+                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111] transition-colors hover:text-[#7E1E1E]"
                       >
                         Remember me
                       </Label>
                     </div>
                     <button
                       type="button"
-                      className="shrink-0 text-[11px] font-medium text-[#7D624D]/50 transition-all duration-300 hover:text-[#7D624D] hover:underline"
+                      className="shrink-0 text-[11px] font-semibold text-[#7E1E1E]/80 transition-all duration-300 hover:text-[#7E1E1E] hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -522,7 +522,7 @@ const AuthModal = () => {
                       <button
                         type="button"
                         onClick={() => setShowSignupPassword(!showSignupPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7D624D]/35 transition-all duration-300 hover:bg-[#7D624D]/5 hover:text-[#7D624D]"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                         aria-label={showSignupPassword ? "Hide password" : "Show password"}
                       >
                         {showSignupPassword ? (
@@ -561,7 +561,7 @@ const AuthModal = () => {
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7D624D]/35 transition-all duration-300 hover:bg-[#7D624D]/5 hover:text-[#7D624D]"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                         aria-label={
                           showConfirmPassword ? "Hide confirm password" : "Show confirm password"
                         }

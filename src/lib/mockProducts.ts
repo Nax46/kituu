@@ -11,6 +11,7 @@ export interface MockProduct {
   rating: number;
   reviewCount: number;
   category: string;
+  subcategory?: string;
   badge?: ProductBadge;
   image: string;
   description: string;

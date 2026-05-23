@@ -1,10 +1,3 @@
-import ProductListingPage from "@/components/product/ProductListingPage";
+import { createPlaceholderPage } from "@/lib/createPlaceholderPage";
 
-const FeaturedProducts = () => (
-  <ProductListingPage
-    title="Featured Products"
-    subtitle="Handpicked wooden decor — filters and sort help you find the perfect piece."
-  />
-);
-
-export default FeaturedProducts;
+export default createPlaceholderPage("/home/featured-products");

@@ -1,0 +1,106 @@
+import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, Clock } from "lucide-react";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { usePageTitle } from "@/components/layout/usePageTitle";
+import ProductCard from "@/components/products/ProductCard";
+import SectionHeader from "@/components/home/SectionHeader";
+import { getArticleBySlug } from "@/lib/blogData";
+import { getFeaturedProducts } from "@/lib/mockProducts";
+import NotFound from "@/pages/NotFound";
+
+const BlogArticlePage = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const article = slug ? getArticleBySlug(slug) : undefined;
+  const relatedProducts = getFeaturedProducts().slice(0, 4);
+
+  if (!article) {
+    return <NotFound />;
+  }
+
+  usePageTitle(`${article.title} | OnCanvas Blog`);
+
+  return (
+    <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">
+      <div className="px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+        <Breadcrumbs
+          items={[
+            { label: "Home", path: "/" },
+            { label: "Blog", path: "/blog" },
+            { label: article.title },
+          ]}
+        />
+      </div>
+
+      <article>
+        <div className="relative h-[40vh] min-h-[280px] flex items-end overflow-hidden">
+          <img
+            src={article.image}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover brightness-[0.45]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/95 via-[#2a1810]/40 to-transparent" />
+          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-[#E8D5C4]/70 font-body mb-3">
+              {article.category}
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white italic leading-tight mb-4">
+              {article.title}
+            </h1>
+            <div className="flex items-center gap-3 text-xs text-[#E8D5C4]/75 font-body uppercase tracking-wider">
+              <span>{article.date}</span>
+              <span className="w-1 h-1 rounded-full bg-[#E8D5C4]/40" />
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" /> {article.readTime}
+              </span>
+              <span className="w-1 h-1 rounded-full bg-[#E8D5C4]/40" />
+              <span>{article.author}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <p className="font-body text-lg text-[#4A2511]/80 leading-relaxed mb-8 italic">
+            {article.excerpt}
+          </p>
+          <div className="space-y-6">
+            {article.content.map((paragraph, i) => (
+              <motion.p
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="font-body text-[#4A2511]/85 leading-relaxed"
+              >
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
+
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#7E1E1E] font-body hover:gap-3 transition-all"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to Blog
+          </Link>
+        </div>
+      </article>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#7E1E1E]/10">
+        <SectionHeader
+          eyebrow="Shop The Story"
+          title="Related Products"
+          subtitle="Handcrafted wooden pieces that pair with ideas from this article."
+        />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {relatedProducts.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default BlogArticlePage;

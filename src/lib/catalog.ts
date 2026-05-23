@@ -1,4 +1,6 @@
 import { products as legacyProducts } from "@/lib/data";
+import { CATEGORY_PRODUCTS, getProductsForPagePath } from "@/lib/categoryProducts";
+import { SITE_PRODUCTS } from "@/lib/siteProducts";
 import { MOCK_PRODUCTS, type MockProduct, type ProductBadge } from "@/lib/mockProducts";
 
 export type { ProductBadge };
@@ -12,6 +14,7 @@ export interface StoreProduct {
   rating: number;
   reviewCount: number;
   category: string;
+  subcategory?: string;
   collection?: string;
   badge?: ProductBadge;
   image: string;
@@ -33,6 +36,7 @@ export interface ProductFilters {
   priceMin?: number;
   priceMax?: number;
   category?: string;
+  subcategory?: string;
   collection?: string;
   minRating?: number;
   badge?: ProductBadge | "New" | "Trending" | "Best Seller";
@@ -47,6 +51,7 @@ const mockToStore = (p: MockProduct): StoreProduct => ({
   rating: p.rating,
   reviewCount: p.reviewCount,
   category: p.category,
+  subcategory: p.subcategory,
   collection:
     p.badge === "Best Seller"
       ? "Best Selling Collection"
@@ -98,6 +103,8 @@ const legacyToStore = (p: (typeof legacyProducts)[0], index: number): StoreProdu
 
 const CATALOG: StoreProduct[] = [
   ...MOCK_PRODUCTS.map(mockToStore),
+  ...CATEGORY_PRODUCTS.map(mockToStore),
+  ...SITE_PRODUCTS.map(mockToStore),
   ...legacyProducts.slice(0, 12).map(legacyToStore),
 ];
 
@@ -116,6 +123,11 @@ export function getRelatedProducts(product: StoreProduct, limit = 4): StoreProdu
   return CATALOG.filter((p) => p.id !== product.id && p.category === product.category).slice(0, limit);
 }
 
+export function getProductsByPagePath(path: string): StoreProduct[] {
+  const ids = new Set(getProductsForPagePath(path).map((p) => p.id));
+  return CATALOG.filter((p) => ids.has(p.id));
+}
+
 export function filterAndSortProducts(
   filters: ProductFilters,
   sort: SortOption = "popular",
@@ -124,6 +136,9 @@ export function filterAndSortProducts(
 
   if (filters.category) {
     list = list.filter((p) => p.category === filters.category);
+  }
+  if (filters.subcategory) {
+    list = list.filter((p) => p.subcategory === filters.subcategory);
   }
   if (filters.collection) {
     list = list.filter((p) => p.collection === filters.collection);

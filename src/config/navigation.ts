@@ -61,27 +61,39 @@ export const HOME_LINKS: NavLeaf[] = [
 
 export const CATEGORY_GROUPS: NavGroup[] = [
   {
-    label: "Wooden Wall Art",
-    path: category("wooden-wall-art"),
-    description: "Statement pieces for every wall",
+    label: "Home DIY",
+    path: category("home-diy"),
+    description: "Creative kits and wall-mount projects for your home",
     children: [
-      { label: "Nature Design", path: category("wooden-wall-art", "nature-design") },
-      { label: "Abstract Design", path: category("wooden-wall-art", "abstract-design") },
-      { label: "Quotes Design", path: category("wooden-wall-art", "quotes-design") },
-      { label: "Religious Design", path: category("wooden-wall-art", "religious-design") },
-      { label: "Personalized Design", path: category("wooden-wall-art", "personalized-design") },
+      { label: "DIY Kits", path: category("home-diy", "diy-kits") },
+      { label: "Wall Mount Projects", path: category("home-diy", "wall-mount-projects") },
+      { label: "Craft Accessories", path: category("home-diy", "craft-accessories") },
+      { label: "Shelving Projects", path: category("home-diy", "shelving-projects") },
+      { label: "Custom DIY", path: category("home-diy", "custom-diy") },
     ],
   },
   {
-    label: "Wooden Lamps",
-    path: category("wooden-lamps"),
+    label: "Temples",
+    path: category("temples"),
+    description: "Precision CNC & laser-cut mandir designs",
+    children: [
+      { label: "Home Temples", path: category("temples", "home-temples") },
+      { label: "Mandir Designs", path: category("temples", "mandir-designs") },
+      { label: "CNC Temples", path: category("temples", "cnc-temples") },
+      { label: "Laser Cut Temples", path: category("temples", "laser-cut-temples") },
+      { label: "Custom Temples", path: category("temples", "custom-temples") },
+    ],
+  },
+  {
+    label: "Lamps",
+    path: category("lamps"),
     description: "Warm ambient handcrafted lighting",
     children: [
-      { label: "Table Lamps", path: category("wooden-lamps", "table-lamps") },
-      { label: "Hanging Lamps", path: category("wooden-lamps", "hanging-lamps") },
-      { label: "Night Lamps", path: category("wooden-lamps", "night-lamps") },
-      { label: "LED Lamps", path: category("wooden-lamps", "led-lamps") },
-      { label: "Designer Lamps", path: category("wooden-lamps", "designer-lamps") },
+      { label: "Table Lamps", path: category("lamps", "table-lamps") },
+      { label: "Hanging Lamps", path: category("lamps", "hanging-lamps") },
+      { label: "Night Lamps", path: category("lamps", "night-lamps") },
+      { label: "LED Lamps", path: category("lamps", "led-lamps") },
+      { label: "Designer Lamps", path: category("lamps", "designer-lamps") },
     ],
   },
   {
@@ -106,17 +118,6 @@ export const CATEGORY_GROUPS: NavGroup[] = [
       { label: "Office Wall Art", path: category("office-decor", "office-wall-art") },
       { label: "Pen Stands", path: category("office-decor", "pen-stands") },
       { label: "Clock Designs", path: category("office-decor", "clock-designs") },
-    ],
-  },
-  {
-    label: "Wooden Clocks",
-    path: category("wooden-clocks"),
-    description: "Timeless craftsmanship",
-    children: [
-      { label: "Modern", path: category("wooden-clocks", "modern") },
-      { label: "Vintage", path: category("wooden-clocks", "vintage") },
-      { label: "Minimal", path: category("wooden-clocks", "minimal") },
-      { label: "Custom", path: category("wooden-clocks", "custom") },
     ],
   },
   {

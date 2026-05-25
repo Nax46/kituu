@@ -158,6 +158,23 @@ export const SITE_PATH_ALIASES: Record<string, string> = {
   "/collections/minimal-collection": "/collections/minimal",
   "/collections/luxury-collection": "/collections/luxury",
   "/collections/best-selling-collection": "/collections/best-selling",
+  "/categories/wooden-wall-art": "/categories/temples",
+  "/categories/wooden-lamps": "/categories/lamps",
+  "/categories/wooden-clocks": "/categories/home-decor",
+  "/categories/wooden-wall-art/nature-design": "/categories/temples/mandir-designs",
+  "/categories/wooden-wall-art/abstract-design": "/categories/temples/mandir-designs",
+  "/categories/wooden-wall-art/quotes-design": "/categories/temples/laser-cut-temples",
+  "/categories/wooden-wall-art/religious-design": "/categories/temples/home-temples",
+  "/categories/wooden-wall-art/personalized-design": "/categories/temples/custom-temples",
+  "/categories/wooden-lamps/table-lamps": "/categories/lamps/table-lamps",
+  "/categories/wooden-lamps/hanging-lamps": "/categories/lamps/hanging-lamps",
+  "/categories/wooden-lamps/night-lamps": "/categories/lamps/night-lamps",
+  "/categories/wooden-lamps/led-lamps": "/categories/lamps/led-lamps",
+  "/categories/wooden-lamps/designer-lamps": "/categories/lamps/designer-lamps",
+  "/categories/wooden-clocks/modern": "/categories/home-decor/wall-decor",
+  "/categories/wooden-clocks/vintage": "/categories/home-decor/decorative-pieces",
+  "/categories/wooden-clocks/minimal": "/categories/home-decor/mirrors",
+  "/categories/wooden-clocks/custom": "/categories/personalized-gifts",
 };
 
 export const SITE_PRODUCT_NAME_SEEDS: Record<string, string[]> = {

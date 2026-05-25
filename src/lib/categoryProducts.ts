@@ -4,7 +4,15 @@ import { PRODUCT_NAME_SEEDS } from "./categoryCatalogData";
 const BADGES: ProductBadge[] = ["New", "Trending", "Best Seller", "Limited Edition"];
 
 const IMAGE_POOLS: Record<string, string[]> = {
-  "wooden-wall-art": [
+  "home-diy": [
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1618221197210-5fe695e511c2?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1615529328331-f8917597711f?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1452860606248-08befadbe6f8?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+  ],
+  temples: [
     "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1452860606248-08befadbe6f8?auto=format&fit=crop&w=800&q=80",
@@ -12,7 +20,7 @@ const IMAGE_POOLS: Record<string, string[]> = {
     "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
   ],
-  "wooden-lamps": [
+  lamps: [
     "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1524485477736-a909f736efeb?auto=format&fit=crop&w=800&q=80",
@@ -36,14 +44,6 @@ const IMAGE_POOLS: Record<string, string[]> = {
     "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80",
   ],
-  "wooden-clocks": [
-    "https://images.unsplash.com/photo-1563861826100-9cb518e86a24?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1563861826100-9cb518e86a24?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80",
-  ],
   "personalized-gifts": [
     "https://images.unsplash.com/photo-1518199266791-5375a575a556?auto=format&fit=crop&w=800&q=80",
     "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
@@ -63,11 +63,11 @@ const IMAGE_POOLS: Record<string, string[]> = {
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
-  "wooden-wall-art": "Wooden Wall Art",
-  "wooden-lamps": "Wooden Lamps",
+  "home-diy": "Home DIY",
+  temples: "Temples",
+  lamps: "Lamps",
   "home-decor": "Home Decor",
   "office-decor": "Office Decor",
-  "wooden-clocks": "Wooden Clocks",
   "personalized-gifts": "Personalized Gifts",
   categories: "OnCanvas Collection",
 };

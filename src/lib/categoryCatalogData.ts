@@ -73,16 +73,16 @@ const COLLECTION_PRESETS: RelatedCollection[] = [
 ];
 
 const BANNERS: Record<string, string> = {
-  "wooden-wall-art":
+  "home-diy":
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80",
+  temples:
     "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&q=80",
-  "wooden-lamps":
+  lamps:
     "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1600&q=80",
   "home-decor":
     "https://images.unsplash.com/photo-1616486338812-3d58e0e9e0c3?auto=format&fit=crop&w=1600&q=80",
   "office-decor":
     "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
-  "wooden-clocks":
-    "https://images.unsplash.com/photo-1563861826100-9cb518e86a24?auto=format&fit=crop&w=1600&q=80",
   "personalized-gifts":
     "https://images.unsplash.com/photo-1518199266791-5375a575a556?auto=format&fit=crop&w=1600&q=80",
   categories:
@@ -90,6 +90,16 @@ const BANNERS: Record<string, string> = {
 };
 
 const PRODUCT_TEMPLATES: Record<string, string[]> = {
+  "diy-kits": ["Starter Kit", "Wall Art Kit", "Shelf Kit", "Lamp Kit", "Temple Mini Kit", "Craft Bundle", "Family Project", "Weekend Build", "Gift DIY Set", "Premium Workshop"],
+  "wall-mount-projects": ["Floating Panel", "Triptych Mount", "Entryway Set", "Living Wall", "Bedroom Accent", "Office Feature", "Gallery Rail", "Modular Mount", "Corner Install", "Statement Wall"],
+  "craft-accessories": ["Wood Glue Set", "Sandpaper Pack", "Stain Sample", "Brush Kit", "Mounting Hardware", "Finishing Oil", "Stencil Pack", "Tool Roll", "Safety Kit", "Workshop Essentials"],
+  "shelving-projects": ["Floating Shelf Kit", "Ladder Shelf", "Corner Unit", "Hex Display", "Modular Cube", "Plant Shelf", "Book Ledge", "Kitchen Rack", "Entryway Shelf", "Custom Length"],
+  "custom-diy": ["Bespoke Blueprint", "Your Design Build", "Consultation Kit", "Sketch to Shelf", "Personal Pattern", "One-of-a-Kind", "Studio Collaboration", "Gift Build Plan", "Room Makeover", "Signature DIY"],
+  "home-temples": ["Compact Mandir", "Wall Temple", "Corner Shrine", "Family Mandir", "LED Temple", "Teak Home Temple", "Minimal Mandir", "Traditional Design", "Premium Shrine", "Custom Size"],
+  "mandir-designs": ["Classic Mandir", "Modern Mandir", "Carved Panel", "Dome Design", "Open Shelf Mandir", "Enclosed Shrine", "Dual Tier", "Floral Mandir", "Geometric Mandir", "Heritage Style"],
+  "cnc-temples": ["CNC Panel Temple", "Precision Cut Mandir", "Layered CNC", "CNC Dome", "CNC Floral", "CNC Geometric", "CNC Name Panel", "CNC LED Temple", "CNC Premium", "CNC Custom"],
+  "laser-cut-temples": ["Laser Mandala", "Laser Panel Shrine", "Laser Filigree", "Laser Name Temple", "Laser LED Backlit", "Laser Minimal", "Laser Heritage", "Laser Floral", "Laser Custom", "Laser Signature"],
+  "custom-temples": ["Bespoke Mandir", "Your Sketch Build", "Room Fit Custom", "LED Custom Shrine", "Family Crest Temple", "Wedding Mandir", "Corporate Temple Gift", "Anniversary Shrine", "Photo Panel Temple", "Studio One-off"],
   "nature-design": [
     "Forest",
     "Mountain",

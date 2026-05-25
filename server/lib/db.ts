@@ -1,9 +1,10 @@
 import mongoose from 'mongoose';
 
-const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://anshuljangidindian_db_user:<db_password>@cluster01.dejvuao.mongodb.net/canvas?retryWrites=true&w=majority';
+const MONGO_URI = process.env.MONGO_URI;
 
 if (!MONGO_URI) {
-  console.error('❌ MONGO_URI is missing!');
+  console.error('❌ CRITICAL: MONGO_URI environment variable is missing!');
+  console.error('Please add MONGO_URI to your Railway variables or .env file.');
 }
 
 /**
@@ -30,9 +31,12 @@ async function connectDB() {
       socketTimeoutMS: 45000,
     };
 
-    console.log('Connecting to MongoDB Atlas...');
-    cached.promise = mongoose.connect(MONGO_URI, opts)
-      .then((mongoose) => {
+    if (!MONGO_URI) {
+      console.error('❌ MONGO_URI is missing. Cannot connect to DB.');
+      cached.promise = Promise.reject(new Error('MONGO_URI is missing'));
+    } else {
+      cached.promise = mongoose.connect(MONGO_URI, opts)
+        .then((mongoose) => {
         console.log('✅ Successfully connected to MongoDB Atlas');
         return mongoose;
       })
@@ -44,6 +48,7 @@ async function connectDB() {
         });
         return null;
       });
+    }
   }
 
   try {

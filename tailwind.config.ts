@@ -2,7 +2,12 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
   prefix: "",
   theme: {
     container: {
@@ -14,10 +19,39 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'serif'],
-        body: ['"Jost"', 'sans-serif'],
+        display: [
+          '"Playfair Display"',
+          '"Cormorant Garamond"',
+          '"Libre Baskerville"',
+          "Georgia",
+          "serif",
+        ],
+        body: [
+          '"Lora"',
+          '"Libre Baskerville"',
+          '"Merriweather"',
+          "Georgia",
+          "serif",
+        ],
+      },
+      fontSize: {
+        hero: [
+          "clamp(2.25rem,5vw,3.75rem)",
+          { lineHeight: "1.08", letterSpacing: "-0.02em" },
+        ],
+        "section-title": [
+          "clamp(1.75rem,3vw,2.5rem)",
+          { lineHeight: "1.15", letterSpacing: "-0.01em" },
+        ],
+        "card-title": ["1.0625rem", { lineHeight: "1.35", letterSpacing: "0" }],
       },
       colors: {
+        wood: {
+          light: "#F9F7F5",
+          primary: "#7E1E1E",
+          dark: "#5D1616",
+          walnut: "#2C1212",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

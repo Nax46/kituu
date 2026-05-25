@@ -36,20 +36,24 @@ function getPasswordStrength(password: string): PasswordStrength {
 }
 
 const LABEL =
-  "ml-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5c2a2a]/70 sm:text-[12px]";
+  "ml-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3A1111] sm:text-xs";
 
 const INPUT_BASE =
-  "min-w-0 h-11 min-h-[44px] rounded-xl border border-transparent bg-[#F8F4F1] pl-10 pr-2.5 text-sm font-body leading-tight text-[#1a1010] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-offset-0 transition-all duration-300 ease-out placeholder:text-[#7E1E1E]/42 hover:border-[#7E1E1E]/15 hover:bg-[#FFFCFA]/78 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_2px_12px_rgba(62,24,24,0.055)] hover:placeholder:text-[#7E1E1E]/58 focus-visible:border-[#7E1E1E]/22 focus-visible:bg-[#FFFCFA]/90 focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_0_0_1px_rgba(126,30,30,0.07),0_2px_14px_rgba(62,24,24,0.07)] focus-visible:placeholder:text-[#7E1E1E]/52 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#7E1E1E]/16 focus-visible:ring-offset-0 sm:h-[50px] sm:min-h-0 sm:rounded-2xl sm:pl-11 sm:pr-3 sm:text-[15px]";
+  "min-w-0 h-11 min-h-[44px] rounded-xl border border-[#7D624D]/22 bg-white pl-10 pr-2.5 text-[15px] font-body font-medium leading-tight text-[#1a1010] shadow-[0_1px_2px_rgba(62,18,18,0.06)] ring-offset-0 transition-all duration-300 ease-out placeholder:text-[#4A2511]/50 placeholder:font-normal hover:border-[#7E1E1E]/30 hover:bg-[#FFFCFA] focus-visible:border-[#7E1E1E]/45 focus-visible:bg-white focus-visible:shadow-[0_0_0_3px_rgba(126,30,30,0.12)] focus-visible:placeholder:text-[#4A2511]/55 focus-visible:outline-none focus-visible:ring-0 sm:h-[50px] sm:min-h-0 sm:rounded-2xl sm:pl-11 sm:pr-3 sm:text-base";
 
 const ICON_LEFT =
-  "pointer-events-none absolute left-3 top-1/2 z-[2] h-4 w-4 -translate-y-1/2 text-[#7E1E1E]/30 transition-colors duration-300 group-hover:text-[#7E1E1E]/42 group-focus-within:text-[#7E1E1E]/55 sm:left-3.5 sm:h-[18px] sm:w-[18px]";
+  "pointer-events-none absolute left-3 top-1/2 z-[2] h-4 w-4 -translate-y-1/2 text-[#7E1E1E]/55 transition-colors duration-300 group-hover:text-[#7E1E1E]/70 group-focus-within:text-[#7E1E1E] sm:left-3.5 sm:h-[18px] sm:w-[18px]";
 
 const NOISE_DATA_URI =
   "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
 
 const AuthModal = () => {
-  const { isAuthModalOpen, setIsAuthModalOpen, login, signup } = useAuth();
+  const { isAuthModalOpen, setIsAuthModalOpen, login, signup, authModalTab } = useAuth();
   const [authTab, setAuthTab] = useState<"login" | "signup">("login");
+
+  React.useEffect(() => {
+    if (isAuthModalOpen) setAuthTab(authModalTab);
+  }, [isAuthModalOpen, authModalTab]);
   const [showPassword, setShowPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -189,18 +193,18 @@ const AuthModal = () => {
         ? "text-amber-600"
         : passwordStrength === "strong"
           ? "text-emerald-700"
-          : "text-[#7E1E1E]/40";
+          : "text-[#7D624D]/40";
 
   return (
     <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
       <DialogContent
         overlayClassName={cn(
-          "z-50 bg-[radial-gradient(ellipse_90%_60%_at_50%_-20%,rgba(214,119,66,0.45),transparent_55%),radial-gradient(ellipse_70%_50%_at_100%_100%,rgba(126,30,30,0.22),transparent),rgba(10,4,4,0.86)]",
-          "backdrop-blur-md backdrop-saturate-150",
+          "!z-[10100] bg-[#1a1010]/40",
+          "backdrop-blur-xl backdrop-saturate-150",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
         className={cn(
-          "flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-2xl sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
+          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         )}
       >
@@ -215,10 +219,10 @@ const AuthModal = () => {
         />
 
         <div className="pointer-events-none absolute -right-24 -top-28 z-0 h-72 w-72 rounded-full bg-[#D2691E]/25 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 top-1/3 z-0 h-56 w-56 animate-pulse rounded-full bg-[#7E1E1E]/18 blur-3xl [animation-duration:5s]" />
+        <div className="pointer-events-none absolute -left-20 top-1/3 z-0 h-56 w-56 animate-pulse rounded-full bg-[#7D624D]/18 blur-3xl [animation-duration:5s]" />
         <div className="pointer-events-none absolute bottom-0 right-1/4 z-0 h-40 w-40 animate-pulse rounded-full bg-[#D2691E]/15 blur-2xl [animation-duration:3.5s]" />
 
-        <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#7E1E1E] via-[#D2691E] to-[#7E1E1E] sm:h-1.5" />
+        <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#7D624D] via-[#D2691E] to-[#7D624D] sm:h-1.5" />
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-4 pt-5 sm:px-7 sm:pt-6">
@@ -230,17 +234,17 @@ const AuthModal = () => {
                 className="h-[5.25rem] w-auto object-contain drop-shadow-sm sm:h-24 md:h-[6.75rem]"
               />
             </div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-[#7E1E1E]/90 sm:text-[15px] sm:tracking-[0.32em]">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-[#7D624D]/90 sm:text-[15px] sm:tracking-[0.32em]">
               OnCanvas
             </p>
-            <p className="mt-1 font-body text-[11px] font-medium tracking-wide text-[#7E1E1E]/60 sm:mt-1.5 sm:text-xs sm:text-[13px]">
+            <p className="mt-1 font-body text-[11px] font-medium tracking-wide text-[#4A2511]/75 sm:mt-1.5 sm:text-xs sm:text-[13px]">
               Crafted with Precision
             </p>
             <div className="mt-4 flex flex-col items-center gap-1 text-center sm:mt-5 sm:gap-1.5">
               <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[#2c1212] sm:text-[1.6rem] md:text-[1.65rem]">
                 Welcome Back
               </h2>
-              <p className="max-w-[260px] font-body text-xs font-normal leading-snug text-[#7E1E1E]/65 sm:max-w-[280px] sm:text-sm">
+              <p className="max-w-[260px] font-body text-xs font-medium leading-snug text-[#4A2511]/80 sm:max-w-[280px] sm:text-sm">
                 Experience the art of precision
               </p>
             </div>
@@ -259,7 +263,7 @@ const AuthModal = () => {
             <div className="relative mb-4 grid h-12 grid-cols-2 gap-1 rounded-xl bg-[#E8E0DA]/85 p-1 shadow-[inset_0_1px_3px_rgba(62,18,18,0.08)] sm:mb-5 sm:h-[52px] sm:rounded-2xl sm:p-1.5">
               <div
                 className={cn(
-                  "absolute top-1 bottom-1 w-[calc(50%-8px)] rounded-lg bg-white shadow-[0_0_0_1px_rgba(126,30,30,0.06),0_6px_20px_rgba(62,18,18,0.09)] transition-all duration-300 ease-out sm:top-1.5 sm:bottom-1.5 sm:w-[calc(50%-10px)] sm:rounded-xl sm:shadow-[0_0_0_1px_rgba(126,30,30,0.06),0_8px_28px_rgba(62,18,18,0.1)]",
+                  "absolute top-1 bottom-1 w-[calc(50%-8px)] rounded-lg bg-white shadow-[0_0_0_1px_rgba(125,98,77,0.06),0_6px_20px_rgba(62,18,18,0.09)] transition-all duration-300 ease-out sm:top-1.5 sm:bottom-1.5 sm:w-[calc(50%-10px)] sm:rounded-xl sm:shadow-[0_0_0_1px_rgba(125,98,77,0.06),0_8px_28px_rgba(62,18,18,0.1)]",
                   authTab === "login" ? "left-1 sm:left-1.5" : "left-[calc(50%+2px)] sm:left-[calc(50%+4px)]",
                 )}
               />
@@ -267,10 +271,10 @@ const AuthModal = () => {
                 <TabsTrigger
                   value="login"
                   className={cn(
-                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#5c2a2a]/55 shadow-none transition-all duration-300",
-                    "hover:opacity-90 hover:text-[#7E1E1E]/85",
+                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#4A2511]/65 shadow-none transition-all duration-300",
+                    "hover:text-[#7E1E1E]",
                     "data-[state=active]:text-[#7E1E1E] data-[state=active]:shadow-none",
-                    "focus-visible:ring-2 focus-visible:ring-[#7E1E1E]/20",
+                    "focus-visible:ring-2 focus-visible:ring-[#7D624D]/20",
                   )}
                 >
                   Login
@@ -278,10 +282,10 @@ const AuthModal = () => {
                 <TabsTrigger
                   value="signup"
                   className={cn(
-                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#5c2a2a]/55 shadow-none transition-all duration-300",
-                    "hover:opacity-90 hover:text-[#7E1E1E]/85",
+                    "relative z-10 h-full rounded-xl border-0 bg-transparent text-sm font-semibold text-[#4A2511]/65 shadow-none transition-all duration-300",
+                    "hover:text-[#7E1E1E]",
                     "data-[state=active]:text-[#7E1E1E] data-[state=active]:shadow-none",
-                    "focus-visible:ring-2 focus-visible:ring-[#7E1E1E]/20",
+                    "focus-visible:ring-2 focus-visible:ring-[#7D624D]/20",
                   )}
                 >
                   Register
@@ -299,7 +303,7 @@ const AuthModal = () => {
                   </Label>
                   <div className="group relative">
                     <AtSign
-                      className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                      className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                       aria-hidden
                     />
                     <Input
@@ -323,7 +327,7 @@ const AuthModal = () => {
                   </Label>
                   <div className="group relative">
                     <Lock
-                      className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                      className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                       aria-hidden
                     />
                     <Input
@@ -341,7 +345,7 @@ const AuthModal = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/35 transition-all duration-300 hover:bg-[#7E1E1E]/5 hover:text-[#7E1E1E]"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -353,18 +357,18 @@ const AuthModal = () => {
                         id="rememberMe"
                         checked={rememberMe}
                         onCheckedChange={(v) => setRememberMe(v === true)}
-                        className="border-[#7E1E1E]/35 transition-colors data-[state=checked]:border-[#7E1E1E] data-[state=checked]:bg-[#7E1E1E]"
+                        className="border-[#7D624D]/35 transition-colors data-[state=checked]:border-[#7D624D] data-[state=checked]:bg-[#7D624D]"
                       />
                       <Label
                         htmlFor="rememberMe"
-                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111]/85 transition-colors hover:text-[#2c1212]"
+                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111] transition-colors hover:text-[#7E1E1E]"
                       >
                         Remember me
                       </Label>
                     </div>
                     <button
                       type="button"
-                      className="shrink-0 text-[11px] font-medium text-[#7E1E1E]/50 transition-all duration-300 hover:text-[#7E1E1E] hover:underline"
+                      className="shrink-0 text-[11px] font-semibold text-[#7E1E1E]/80 transition-all duration-300 hover:text-[#7E1E1E] hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -382,8 +386,8 @@ const AuthModal = () => {
                   type="submit"
                   disabled={isLoading}
                   className={cn(
-                    "h-12 w-full rounded-xl bg-[#7E1E1E] font-semibold text-white shadow-lg shadow-[#7E1E1E]/25 sm:h-14 sm:rounded-2xl",
-                    "transition-all duration-300 hover:scale-[1.01] hover:bg-[#5D1616] hover:shadow-[0_6px_24px_rgba(126,30,30,0.28)]",
+                    "h-12 w-full rounded-xl bg-[#7D624D] font-semibold text-white shadow-lg shadow-[#7D624D]/25 sm:h-14 sm:rounded-2xl",
+                    "transition-all duration-300 hover:scale-[1.01] hover:bg-[#5D1616] hover:shadow-[0_6px_24px_rgba(125,98,77,0.28)]",
                     "active:scale-[0.98]",
                   )}
                 >
@@ -405,7 +409,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <UserRound
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -426,7 +430,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <Smartphone
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -452,7 +456,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <Mail
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -473,7 +477,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <AtSign
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -499,7 +503,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <Lock
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -518,7 +522,7 @@ const AuthModal = () => {
                       <button
                         type="button"
                         onClick={() => setShowSignupPassword(!showSignupPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/35 transition-all duration-300 hover:bg-[#7E1E1E]/5 hover:text-[#7E1E1E]"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                         aria-label={showSignupPassword ? "Hide password" : "Show password"}
                       >
                         {showSignupPassword ? (
@@ -535,7 +539,7 @@ const AuthModal = () => {
                     </Label>
                     <div className="group relative">
                       <Lock
-                        className={cn(ICON_LEFT, "group-focus-within:text-[#7E1E1E]/55")}
+                        className={cn(ICON_LEFT, "group-focus-within:text-[#7D624D]/55")}
                         aria-hidden
                       />
                       <Input
@@ -557,7 +561,7 @@ const AuthModal = () => {
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/35 transition-all duration-300 hover:bg-[#7E1E1E]/5 hover:text-[#7E1E1E]"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#7E1E1E]/55 transition-all duration-300 hover:bg-[#7E1E1E]/8 hover:text-[#7E1E1E]"
                         aria-label={
                           showConfirmPassword ? "Hide confirm password" : "Show confirm password"
                         }
@@ -572,7 +576,7 @@ const AuthModal = () => {
                   </div>
                 </div>
 
-                <div className="space-y-1.5 rounded-xl border border-[#7E1E1E]/10 bg-[#FAF8F6] px-2.5 py-2 sm:space-y-2 sm:rounded-2xl sm:px-3 sm:py-2.5">
+                <div className="space-y-1.5 rounded-xl border border-[#7D624D]/10 bg-[#FAF8F6] px-2.5 py-2 sm:space-y-2 sm:rounded-2xl sm:px-3 sm:py-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-medium uppercase tracking-wide text-[#5c2a2a]/55 sm:text-[11px]">
                       Password strength
@@ -599,7 +603,7 @@ const AuthModal = () => {
                           key={tier}
                           className={cn(
                             "h-1.5 flex-1 rounded-full transition-all duration-300",
-                            !filled && "bg-[#7E1E1E]/10",
+                            !filled && "bg-[#7D624D]/10",
                             filled &&
                               tier === "weak" &&
                               "bg-gradient-to-r from-amber-500 to-amber-600",
@@ -631,14 +635,14 @@ const AuthModal = () => {
                     id="acceptTerms"
                     checked={acceptTerms}
                     onCheckedChange={(v) => setAcceptTerms(v === true)}
-                    className="mt-0.5 border-[#7E1E1E]/35 transition-colors data-[state=checked]:border-[#7E1E1E] data-[state=checked]:bg-[#7E1E1E]"
+                    className="mt-0.5 border-[#7D624D]/35 transition-colors data-[state=checked]:border-[#7D624D] data-[state=checked]:bg-[#7D624D]"
                   />
                   <span className="text-left text-xs font-normal leading-snug text-[#3A1111]/80 sm:text-[13px]">
                     I agree to the{" "}
                     <button
                       type="button"
                       onClick={(e) => e.stopPropagation()}
-                      className="font-medium text-[#7E1E1E] underline-offset-2 transition-colors hover:text-[#5D1616] hover:underline"
+                      className="font-medium text-[#7D624D] underline-offset-2 transition-colors hover:text-[#5D1616] hover:underline"
                     >
                       Terms & Conditions
                     </button>{" "}
@@ -646,7 +650,7 @@ const AuthModal = () => {
                     <button
                       type="button"
                       onClick={(e) => e.stopPropagation()}
-                      className="font-medium text-[#7E1E1E] underline-offset-2 transition-colors hover:text-[#5D1616] hover:underline"
+                      className="font-medium text-[#7D624D] underline-offset-2 transition-colors hover:text-[#5D1616] hover:underline"
                     >
                       Privacy Policy
                     </button>
@@ -665,8 +669,8 @@ const AuthModal = () => {
                   type="submit"
                   disabled={isLoading || !acceptTerms}
                   className={cn(
-                    "mt-0.5 h-12 w-full rounded-xl bg-[#7E1E1E] font-semibold text-white shadow-lg shadow-[#7E1E1E]/25 sm:mt-1 sm:h-14 sm:rounded-2xl",
-                    "transition-all duration-300 hover:scale-[1.01] hover:bg-[#5D1616] hover:shadow-[0_6px_24px_rgba(126,30,30,0.28)]",
+                    "mt-0.5 h-12 w-full rounded-xl bg-[#7D624D] font-semibold text-white shadow-lg shadow-[#7D624D]/25 sm:mt-1 sm:h-14 sm:rounded-2xl",
+                    "transition-all duration-300 hover:scale-[1.01] hover:bg-[#5D1616] hover:shadow-[0_6px_24px_rgba(125,98,77,0.28)]",
                     "active:scale-[0.98]",
                     "disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none disabled:hover:scale-100 disabled:hover:shadow-none",
                   )}
@@ -683,7 +687,7 @@ const AuthModal = () => {
           </Tabs>
 
           <div className="shrink-0 px-4 pb-4 pt-2 sm:px-7 sm:pb-5 sm:pt-3">
-          <p className="text-center font-body text-[10px] font-medium tracking-[0.12em] text-[#7E1E1E]/45 sm:text-[11px] sm:tracking-[0.14em]">
+          <p className="text-center font-body text-[10px] font-medium tracking-[0.12em] text-[#7D624D]/45 sm:text-[11px] sm:tracking-[0.14em]">
             Precision · Craftsmanship · Innovation
           </p>
           </div>

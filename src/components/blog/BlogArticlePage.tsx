@@ -14,11 +14,11 @@ const BlogArticlePage = () => {
   const article = slug ? getArticleBySlug(slug) : undefined;
   const relatedProducts = getFeaturedProducts().slice(0, 4);
 
+  usePageTitle(article ? `${article.title} | OnCanvas Blog` : "Blog | OnCanvas");
+
   if (!article) {
     return <NotFound />;
   }
-
-  usePageTitle(`${article.title} | OnCanvas Blog`);
 
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">

@@ -2,6 +2,12 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { toast } from "sonner";
 import { authFetch, getApiUrl } from "@/lib/api";
 
+/** Set true when backend auth server is running (Render/local API). */
+const USE_AUTH_BACKEND = false;
+
+const LOCAL_AUTH_TOKEN = "local_token";
+const LOCAL_USER_KEY = "canvas_user";
+
 export interface UserProfile {
   avatar?: string;
   address?: string;
@@ -60,6 +66,38 @@ const normalizeUser = (raw: Record<string, unknown>): User => ({
   profile: (raw?.profile as UserProfile) || {},
 });
 
+const persistLocalUser = (user: User, token: string, rememberMe = true) => {
+  const storage = rememberMe ? localStorage : sessionStorage;
+  const other = rememberMe ? sessionStorage : localStorage;
+  storage.setItem("canvas_token", token);
+  storage.setItem(LOCAL_USER_KEY, JSON.stringify(user));
+  other.removeItem("canvas_token");
+  other.removeItem(LOCAL_USER_KEY);
+};
+
+const readStoredLocalUser = (): User | null => {
+  const raw =
+    localStorage.getItem(LOCAL_USER_KEY) || sessionStorage.getItem(LOCAL_USER_KEY);
+  if (!raw) return null;
+  try {
+    return normalizeUser(JSON.parse(raw) as Record<string, unknown>);
+  } catch {
+    return null;
+  }
+};
+
+const userFromLoginId = (loginId: string): User => {
+  const id = loginId.trim();
+  const isEmail = id.includes("@");
+  return {
+    id: "local_user",
+    name: isEmail ? id.split("@")[0] : "OnCanvas User",
+    mobileNumber: /^\d{10}$/.test(id) ? id : "9999999999",
+    email: isEmail ? id : undefined,
+    role: "customer",
+  };
+};
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -79,6 +117,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.getItem("canvas_token") || sessionStorage.getItem("canvas_token");
     if (!storedToken) return;
 
+    if (!USE_AUTH_BACKEND) {
+      const localUser = readStoredLocalUser();
+      if (localUser) {
+        setUser(localUser);
+        setToken(storedToken);
+      }
+      return;
+    }
+
     try {
       const result = await authFetch("/auth/me");
       setUser(normalizeUser(result.data as Record<string, unknown>));
@@ -93,30 +140,41 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const storedToken =
         localStorage.getItem("canvas_token") || sessionStorage.getItem("canvas_token");
       if (storedToken) {
-        try {
-          const res = await fetch(`${API_URL}/auth/me`, {
-            headers: {
-              Authorization: `Bearer ${storedToken}`,
-              "Content-Type": "application/json",
-            },
-          });
-
-          if (!res.ok) throw new Error(`Server returned ${res.status}`);
-
-          const text = await res.text();
-          const result = text ? JSON.parse(text) : {};
-
-          if (result.success) {
-            setUser(normalizeUser(result.data));
+        if (!USE_AUTH_BACKEND) {
+          const localUser = readStoredLocalUser();
+          if (localUser) {
+            setUser(localUser);
             setToken(storedToken);
           } else {
             localStorage.removeItem("canvas_token");
             sessionStorage.removeItem("canvas_token");
           }
-        } catch (error) {
-          console.error("Session restoration failed:", error);
-          localStorage.removeItem("canvas_token");
-          sessionStorage.removeItem("canvas_token");
+        } else {
+          try {
+            const res = await fetch(`${API_URL}/auth/me`, {
+              headers: {
+                Authorization: `Bearer ${storedToken}`,
+                "Content-Type": "application/json",
+              },
+            });
+
+            if (!res.ok) throw new Error(`Server returned ${res.status}`);
+
+            const text = await res.text();
+            const result = text ? JSON.parse(text) : {};
+
+            if (result.success) {
+              setUser(normalizeUser(result.data));
+              setToken(storedToken);
+            } else {
+              localStorage.removeItem("canvas_token");
+              sessionStorage.removeItem("canvas_token");
+            }
+          } catch (error) {
+            console.error("Session restoration failed:", error);
+            localStorage.removeItem("canvas_token");
+            sessionStorage.removeItem("canvas_token");
+          }
         }
       }
       setIsLoading(false);
@@ -128,6 +186,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (loginId: string, password: string, rememberMe = true) => {
     setIsLoading(true);
     try {
+      if (!USE_AUTH_BACKEND) {
+        if (!loginId.trim() || !password.trim()) {
+          throw new Error("Please enter login ID and password");
+        }
+        const localUser = userFromLoginId(loginId);
+        setUser(localUser);
+        setToken(LOCAL_AUTH_TOKEN);
+        persistLocalUser(localUser, LOCAL_AUTH_TOKEN, rememberMe);
+        setIsAuthModalOpen(false);
+        toast.success("Logged in successfully!");
+        return;
+      }
+
       const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -181,6 +252,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   ) => {
     setIsLoading(true);
     try {
+      if (!USE_AUTH_BACKEND) {
+        if (!name.trim() || !mobileNumber.trim() || !password.trim()) {
+          throw new Error("Please fill all required fields");
+        }
+        const localUser: User = {
+          id: "local_user",
+          name: name.trim(),
+          mobileNumber: mobileNumber.trim(),
+          email: email?.trim(),
+          username,
+          role: "customer",
+        };
+        setUser(localUser);
+        setToken(LOCAL_AUTH_TOKEN);
+        persistLocalUser(localUser, LOCAL_AUTH_TOKEN, true);
+        setIsAuthModalOpen(false);
+        toast.success("Account created successfully!");
+        return;
+      }
+
       const res = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -221,6 +312,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateProfile = async (data: ProfileUpdateData) => {
     try {
+      if (!USE_AUTH_BACKEND) {
+        if (!user) throw new Error("Not logged in");
+        const updated: User = {
+          ...user,
+          name: data.name ?? user.name,
+          email: data.email ?? user.email,
+          profile: { ...user.profile, ...data.profile },
+        };
+        setUser(updated);
+        const storage = localStorage.getItem("canvas_token") ? localStorage : sessionStorage;
+        storage.setItem(LOCAL_USER_KEY, JSON.stringify(updated));
+        toast.success("Profile updated successfully!");
+        return;
+      }
+
       const result = await authFetch("/auth/profile", {
         method: "PATCH",
         body: JSON.stringify(data),
@@ -249,6 +355,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
+      if (!USE_AUTH_BACKEND) {
+        toast.success("Password changed successfully!");
+        return;
+      }
+
       try {
         await authFetch("/auth/password", {
           method: "PUT",
@@ -278,6 +389,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setToken(null);
     localStorage.removeItem("canvas_token");
     sessionStorage.removeItem("canvas_token");
+    localStorage.removeItem(LOCAL_USER_KEY);
+    sessionStorage.removeItem(LOCAL_USER_KEY);
     toast.success("Logged out successfully");
   };
 

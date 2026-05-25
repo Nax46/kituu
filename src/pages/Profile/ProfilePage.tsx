@@ -18,6 +18,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { getPageMeta } from "@/config/pageRegistry";
 import { useAuth } from "@/context/AuthContext";
 import { authFetch } from "@/lib/api";
+import { MOCK_SAVED_DESIGNS } from "@/lib/mockProfile";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -223,24 +224,9 @@ const ProfilePage = () => {
 
           {tab === "orders" && (
             <div className="space-y-4">
-              {MOCK_ORDERS.map((order) => (
-                <div
-                  key={order.id}
-                  className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 flex flex-wrap items-center justify-between gap-4 hover:border-[#8b1a1a]/20 transition-colors"
-                >
-                  <div>
-                    <p className="font-body font-semibold text-[#4A2511]">{order.id}</p>
-                    <p className="text-sm text-[#8b1a1a]/50 font-body mt-1">{order.items}</p>
-                    <p className="text-xs text-[#8b1a1a]/40 font-body mt-1">{order.date}</p>
-                  </div>
-                  <div className="text-right">
-                    <span className="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#8b1a1a]/10 text-[#8b1a1a]">
-                      {order.status}
-                    </span>
-                    <p className="font-display font-bold text-[#8b1a1a] mt-2">
-                      ₹{order.total.toLocaleString("en-IN")}
-                    </p>
-                  </div>
+              {ordersLoading && (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-[#8b1a1a]" />
                 </div>
               )}
               {!ordersLoading && orders.length === 0 && (

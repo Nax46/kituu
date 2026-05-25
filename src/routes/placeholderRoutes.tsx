@@ -1,4 +1,4 @@
-/* Auto-generated, run: node scripts/generate-routes.mjs */
+/* Auto-generated — run: node scripts/generate-routes.mjs */
 import { lazy } from "react";
 
 const Page_home_featured_products = lazy(() => import("@/pages/Home/FeaturedProducts"));
@@ -7,18 +7,25 @@ const Page_home_new_arrivals = lazy(() => import("@/pages/Home/NewArrivals"));
 const Page_home_best_sellers = lazy(() => import("@/pages/Home/BestSellers"));
 const Page_home_recommended = lazy(() => import("@/pages/Home/Recommended"));
 const Page_categories = lazy(() => import("@/pages/Categories"));
-const Page_categories_wooden_wall_art = lazy(() => import("@/pages/Categories/WoodenWallArt"));
-const Page_categories_wooden_wall_art_nature_design = lazy(() => import("@/pages/Categories/WoodenWallArt/NatureDesign"));
-const Page_categories_wooden_wall_art_abstract_design = lazy(() => import("@/pages/Categories/WoodenWallArt/AbstractDesign"));
-const Page_categories_wooden_wall_art_quotes_design = lazy(() => import("@/pages/Categories/WoodenWallArt/QuotesDesign"));
-const Page_categories_wooden_wall_art_religious_design = lazy(() => import("@/pages/Categories/WoodenWallArt/ReligiousDesign"));
-const Page_categories_wooden_wall_art_personalized_design = lazy(() => import("@/pages/Categories/WoodenWallArt/PersonalizedDesign"));
-const Page_categories_wooden_lamps = lazy(() => import("@/pages/Categories/WoodenLamps"));
-const Page_categories_wooden_lamps_table_lamps = lazy(() => import("@/pages/Categories/WoodenLamps/TableLamps"));
-const Page_categories_wooden_lamps_hanging_lamps = lazy(() => import("@/pages/Categories/WoodenLamps/HangingLamps"));
-const Page_categories_wooden_lamps_night_lamps = lazy(() => import("@/pages/Categories/WoodenLamps/NightLamps"));
-const Page_categories_wooden_lamps_led_lamps = lazy(() => import("@/pages/Categories/WoodenLamps/LedLamps"));
-const Page_categories_wooden_lamps_designer_lamps = lazy(() => import("@/pages/Categories/WoodenLamps/DesignerLamps"));
+const Page_categories_home_diy = lazy(() => import("@/pages/Categories/HomeDiy"));
+const Page_categories_home_diy_diy_kits = lazy(() => import("@/pages/Categories/HomeDiy/DiyKits"));
+const Page_categories_home_diy_wall_mount_projects = lazy(() => import("@/pages/Categories/HomeDiy/WallMountProjects"));
+const Page_categories_home_diy_craft_accessories = lazy(() => import("@/pages/Categories/HomeDiy/CraftAccessories"));
+const Page_categories_home_diy_shelving_projects = lazy(() => import("@/pages/Categories/HomeDiy/ShelvingProjects"));
+const Page_categories_home_diy_custom_diy = lazy(() => import("@/pages/Categories/HomeDiy/CustomDiy"));
+const Page_categories_temples = lazy(() => import("@/pages/Categories/Temples"));
+const Page_categories_temples_home_temples = lazy(() => import("@/pages/Categories/Temples/HomeTemples"));
+const Page_categories_temples_mandir_designs = lazy(() => import("@/pages/Categories/Temples/MandirDesigns"));
+const Page_categories_temples_cnc_temples = lazy(() => import("@/pages/Categories/Temples/CncTemples"));
+const Page_categories_temples_laser_cut_temples = lazy(() => import("@/pages/Categories/Temples/LaserCutTemples"));
+const Page_categories_temples_custom_temples = lazy(() => import("@/pages/Categories/Temples/CustomTemples"));
+const Page_categories_lamps = lazy(() => import("@/pages/Categories/Lamps"));
+const Page_categories_lamps_table_lamps = lazy(() => import("@/pages/Categories/Lamps/TableLamps"));
+const Page_categories_lamps_hanging_lamps = lazy(() => import("@/pages/Categories/Lamps/HangingLamps"));
+const Page_categories_lamps_night_lamps = lazy(() => import("@/pages/Categories/Lamps/NightLamps"));
+const Page_categories_lamps_led_lamps = lazy(() => import("@/pages/Categories/Lamps/LedLamps"));
+const Page_categories_lamps_designer_lamps = lazy(() => import("@/pages/Categories/Lamps/DesignerLamps"));
+const Page_categories_personalized_gifts = lazy(() => import("@/pages/Categories/PersonalizedGifts"));
 const Page_categories_home_decor = lazy(() => import("@/pages/Categories/HomeDecor"));
 const Page_categories_home_decor_wall_decor = lazy(() => import("@/pages/Categories/HomeDecor/WallDecor"));
 const Page_categories_home_decor_shelves = lazy(() => import("@/pages/Categories/HomeDecor/Shelves"));
@@ -31,12 +38,6 @@ const Page_categories_office_decor_name_plates = lazy(() => import("@/pages/Cate
 const Page_categories_office_decor_office_wall_art = lazy(() => import("@/pages/Categories/OfficeDecor/OfficeWallArt"));
 const Page_categories_office_decor_pen_stands = lazy(() => import("@/pages/Categories/OfficeDecor/PenStands"));
 const Page_categories_office_decor_clock_designs = lazy(() => import("@/pages/Categories/OfficeDecor/ClockDesigns"));
-const Page_categories_wooden_clocks = lazy(() => import("@/pages/Categories/WoodenClocks"));
-const Page_categories_wooden_clocks_modern = lazy(() => import("@/pages/Categories/WoodenClocks/Modern"));
-const Page_categories_wooden_clocks_vintage = lazy(() => import("@/pages/Categories/WoodenClocks/Vintage"));
-const Page_categories_wooden_clocks_minimal = lazy(() => import("@/pages/Categories/WoodenClocks/Minimal"));
-const Page_categories_wooden_clocks_custom = lazy(() => import("@/pages/Categories/WoodenClocks/Custom"));
-const Page_categories_personalized_gifts = lazy(() => import("@/pages/Categories/PersonalizedGifts"));
 const Page_categories_personalized_gifts_name_art = lazy(() => import("@/pages/Categories/PersonalizedGifts/NameArt"));
 const Page_categories_personalized_gifts_photo_frame = lazy(() => import("@/pages/Categories/PersonalizedGifts/PhotoFrame"));
 const Page_categories_personalized_gifts_couple_gifts = lazy(() => import("@/pages/Categories/PersonalizedGifts/CoupleGifts"));
@@ -78,18 +79,25 @@ export const PLACEHOLDER_ROUTES = [
   { path: "/home/best-sellers", Component: Page_home_best_sellers },
   { path: "/home/recommended", Component: Page_home_recommended },
   { path: "/categories", Component: Page_categories },
-  { path: "/categories/wooden-wall-art", Component: Page_categories_wooden_wall_art },
-  { path: "/categories/wooden-wall-art/nature-design", Component: Page_categories_wooden_wall_art_nature_design },
-  { path: "/categories/wooden-wall-art/abstract-design", Component: Page_categories_wooden_wall_art_abstract_design },
-  { path: "/categories/wooden-wall-art/quotes-design", Component: Page_categories_wooden_wall_art_quotes_design },
-  { path: "/categories/wooden-wall-art/religious-design", Component: Page_categories_wooden_wall_art_religious_design },
-  { path: "/categories/wooden-wall-art/personalized-design", Component: Page_categories_wooden_wall_art_personalized_design },
-  { path: "/categories/wooden-lamps", Component: Page_categories_wooden_lamps },
-  { path: "/categories/wooden-lamps/table-lamps", Component: Page_categories_wooden_lamps_table_lamps },
-  { path: "/categories/wooden-lamps/hanging-lamps", Component: Page_categories_wooden_lamps_hanging_lamps },
-  { path: "/categories/wooden-lamps/night-lamps", Component: Page_categories_wooden_lamps_night_lamps },
-  { path: "/categories/wooden-lamps/led-lamps", Component: Page_categories_wooden_lamps_led_lamps },
-  { path: "/categories/wooden-lamps/designer-lamps", Component: Page_categories_wooden_lamps_designer_lamps },
+  { path: "/categories/home-diy", Component: Page_categories_home_diy },
+  { path: "/categories/home-diy/diy-kits", Component: Page_categories_home_diy_diy_kits },
+  { path: "/categories/home-diy/wall-mount-projects", Component: Page_categories_home_diy_wall_mount_projects },
+  { path: "/categories/home-diy/craft-accessories", Component: Page_categories_home_diy_craft_accessories },
+  { path: "/categories/home-diy/shelving-projects", Component: Page_categories_home_diy_shelving_projects },
+  { path: "/categories/home-diy/custom-diy", Component: Page_categories_home_diy_custom_diy },
+  { path: "/categories/temples", Component: Page_categories_temples },
+  { path: "/categories/temples/home-temples", Component: Page_categories_temples_home_temples },
+  { path: "/categories/temples/mandir-designs", Component: Page_categories_temples_mandir_designs },
+  { path: "/categories/temples/cnc-temples", Component: Page_categories_temples_cnc_temples },
+  { path: "/categories/temples/laser-cut-temples", Component: Page_categories_temples_laser_cut_temples },
+  { path: "/categories/temples/custom-temples", Component: Page_categories_temples_custom_temples },
+  { path: "/categories/lamps", Component: Page_categories_lamps },
+  { path: "/categories/lamps/table-lamps", Component: Page_categories_lamps_table_lamps },
+  { path: "/categories/lamps/hanging-lamps", Component: Page_categories_lamps_hanging_lamps },
+  { path: "/categories/lamps/night-lamps", Component: Page_categories_lamps_night_lamps },
+  { path: "/categories/lamps/led-lamps", Component: Page_categories_lamps_led_lamps },
+  { path: "/categories/lamps/designer-lamps", Component: Page_categories_lamps_designer_lamps },
+  { path: "/categories/personalized-gifts", Component: Page_categories_personalized_gifts },
   { path: "/categories/home-decor", Component: Page_categories_home_decor },
   { path: "/categories/home-decor/wall-decor", Component: Page_categories_home_decor_wall_decor },
   { path: "/categories/home-decor/shelves", Component: Page_categories_home_decor_shelves },
@@ -102,12 +110,6 @@ export const PLACEHOLDER_ROUTES = [
   { path: "/categories/office-decor/office-wall-art", Component: Page_categories_office_decor_office_wall_art },
   { path: "/categories/office-decor/pen-stands", Component: Page_categories_office_decor_pen_stands },
   { path: "/categories/office-decor/clock-designs", Component: Page_categories_office_decor_clock_designs },
-  { path: "/categories/wooden-clocks", Component: Page_categories_wooden_clocks },
-  { path: "/categories/wooden-clocks/modern", Component: Page_categories_wooden_clocks_modern },
-  { path: "/categories/wooden-clocks/vintage", Component: Page_categories_wooden_clocks_vintage },
-  { path: "/categories/wooden-clocks/minimal", Component: Page_categories_wooden_clocks_minimal },
-  { path: "/categories/wooden-clocks/custom", Component: Page_categories_wooden_clocks_custom },
-  { path: "/categories/personalized-gifts", Component: Page_categories_personalized_gifts },
   { path: "/categories/personalized-gifts/name-art", Component: Page_categories_personalized_gifts_name_art },
   { path: "/categories/personalized-gifts/photo-frame", Component: Page_categories_personalized_gifts_photo_frame },
   { path: "/categories/personalized-gifts/couple-gifts", Component: Page_categories_personalized_gifts_couple_gifts },

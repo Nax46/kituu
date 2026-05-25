@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { Search, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -51,9 +52,9 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] sm:pt-[15vh] px-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[10050] flex items-start justify-center pt-[12vh] sm:pt-[15vh] px-4 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-label="Search products"
@@ -100,7 +101,8 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
           Press <kbd className={cn("px-1.5 py-0.5 rounded bg-white/20")}>Esc</kbd> to close
         </p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

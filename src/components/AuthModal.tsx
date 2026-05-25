@@ -36,7 +36,7 @@ function getPasswordStrength(password: string): PasswordStrength {
 }
 
 const LABEL =
-  "ml-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5c2a2a]/70 sm:text-[12px]";
+  "ml-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3A1111] sm:text-xs";
 
 const INPUT_BASE =
   "min-w-0 h-11 min-h-[44px] rounded-xl border border-transparent bg-[#F8F4F1] pl-10 pr-2.5 text-sm font-body leading-tight text-[#1a1010] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-offset-0 transition-all duration-300 ease-out placeholder:text-[#8b1a1a]/42 hover:border-[#8b1a1a]/15 hover:bg-[#FFFCFA]/78 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_2px_12px_rgba(139,26,26,0.055)] hover:placeholder:text-[#8b1a1a]/58 focus-visible:border-[#8b1a1a]/22 focus-visible:bg-[#FFFCFA]/90 focus-visible:shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_0_0_1px_rgba(139,26,26,0.07),0_2px_14px_rgba(139,26,26,0.07)] focus-visible:placeholder:text-[#8b1a1a]/52 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8b1a1a]/16 focus-visible:ring-offset-0 sm:h-[50px] sm:min-h-0 sm:rounded-2xl sm:pl-11 sm:pr-3 sm:text-[15px]";
@@ -204,7 +204,7 @@ const AuthModal = () => {
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
         className={cn(
-          "flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-2xl sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
+          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         )}
       >
@@ -361,7 +361,7 @@ const AuthModal = () => {
                       />
                       <Label
                         htmlFor="rememberMe"
-                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111]/85 transition-colors hover:text-[#2c1212]"
+                        className="cursor-pointer text-sm font-medium leading-none text-[#3A1111] transition-colors hover:text-[#7E1E1E]"
                       >
                         Remember me
                       </Label>

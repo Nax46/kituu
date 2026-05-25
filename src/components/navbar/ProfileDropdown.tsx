@@ -25,6 +25,9 @@ const dropdownContentClass =
 const dropdownItemClass =
   "cursor-pointer text-[#F5EDE4] focus:bg-[#3d2418] focus:text-[#E8D5C4] rounded-lg transition-colors duration-200 type-nav";
 
+/** Inherits nav-icon-btn color (same as cart / wishlist) */
+const navIconClass = "w-5 h-5 text-current transition-colors duration-200";
+
 interface ProfileDropdownProps {
   className?: string;
 }
@@ -33,18 +36,15 @@ const ProfileDropdown = ({ className }: ProfileDropdownProps) => {
   const { user, logout, isAuthenticated, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
-  const triggerClass = cn(
-    "group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full transition-all duration-300",
-    "text-[#F5EDE4] hover:text-[#E8D5C4] hover:bg-[#3d2418]",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/40",
-    className,
-  );
+  const iconButtonClass = cn("nav-icon-btn relative", className);
 
   if (!isAuthenticated) {
     return (
       <DropdownMenu>
-        <DropdownMenuTrigger className={triggerClass} aria-label="Account menu">
-          <User className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+        <DropdownMenuTrigger asChild>
+          <button type="button" className={iconButtonClass} aria-label="Account menu">
+            <User className={navIconClass} strokeWidth={1.75} />
+          </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className={cn(dropdownContentClass, "w-52")}>
           <DropdownMenuLabel className="font-display text-[#E8D5C4] px-2 py-1.5">
@@ -66,22 +66,26 @@ const ProfileDropdown = ({ className }: ProfileDropdownProps) => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        className={cn(
-          "group flex items-center gap-2 rounded-full transition-all duration-300",
-          "text-[#F5EDE4] hover:text-[#E8D5C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]/40",
-          className,
-        )}
-      >
-        <Avatar className="w-8 h-8 sm:w-9 sm:h-9 border border-[#E8D5C4]/25 transition-transform duration-300 group-hover:scale-105">
-          <AvatarImage src={user?.profile?.avatar} />
-          <AvatarFallback className="bg-[#4A2511] text-[#F9F7F5] text-xs">
-            {user?.name?.substring(0, 2).toUpperCase() || "OC"}
-          </AvatarFallback>
-        </Avatar>
-        <span className="hidden xl:inline font-medium max-w-[100px] truncate font-body text-sm text-[#F9F7F5]/90">
-          {user?.name?.split(" ")[0]}
-        </span>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            iconButtonClass,
+            "!w-auto gap-2 px-1 sm:px-2",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E1E1E]/25",
+          )}
+          aria-label="My account"
+        >
+          <Avatar className="w-8 h-8 sm:w-9 sm:h-9 border border-[#7E1E1E]/25 transition-transform duration-300 group-hover:scale-105">
+            <AvatarImage src={user?.profile?.avatar} />
+            <AvatarFallback className="bg-[#7E1E1E] text-[#FDF9F6] text-xs">
+              {user?.name?.substring(0, 2).toUpperCase() || "OC"}
+            </AvatarFallback>
+          </Avatar>
+          <span className="hidden xl:inline font-medium max-w-[100px] truncate font-body text-sm text-[#4A2511]">
+            {user?.name?.split(" ")[0]}
+          </span>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={cn(dropdownContentClass, "w-56")}>
         <DropdownMenuLabel className="font-display font-semibold text-[#E8D5C4] px-2 py-1.5">

@@ -1,1 +1,3 @@
-export { default } from "./WishlistPage";
+import { createPlaceholderPage } from "@/lib/createPlaceholderPage";
+
+export default createPlaceholderPage("/wishlist");

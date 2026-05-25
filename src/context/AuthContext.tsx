@@ -18,6 +18,7 @@ export interface User {
   mobileNumber: string;
   email?: string;
   role: string;
+  username?: string;
   profile?: UserProfile;
   createdAt?: string;
 }
@@ -53,10 +54,10 @@ export const useAuth = () => {
   return ctx;
 };
 
-const normalizeUser = (raw: any): User => ({
-  ...raw,
-  id: raw?.id || raw?._id?.toString?.() || raw?._id || "",
-  profile: raw?.profile || {},
+const normalizeUser = (raw: Record<string, unknown>): User => ({
+  ...(raw as User),
+  id: String(raw?.id || raw?._id || ""),
+  profile: (raw?.profile as UserProfile) || {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -80,7 +81,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       const result = await authFetch("/auth/me");
-      setUser(normalizeUser(result.data));
+      setUser(normalizeUser(result.data as Record<string, unknown>));
       setToken(storedToken);
     } catch (error) {
       console.error("Failed to refresh user:", error);
@@ -94,24 +95,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (storedToken) {
         try {
           const res = await fetch(`${API_URL}/auth/me`, {
-              headers: {
-                Authorization: `Bearer ${storedToken}`,
-                "Content-Type": "application/json",
-              },
-            });
+            headers: {
+              Authorization: `Bearer ${storedToken}`,
+              "Content-Type": "application/json",
+            },
+          });
 
-            if (!res.ok) throw new Error(`Server returned ${res.status}`);
+          if (!res.ok) throw new Error(`Server returned ${res.status}`);
 
-            const text = await res.text();
-            const result = text ? JSON.parse(text) : {};
+          const text = await res.text();
+          const result = text ? JSON.parse(text) : {};
 
-            if (result.success) {
-              setUser(normalizeUser(result.data));
-              setToken(storedToken);
-            } else {
-              localStorage.removeItem("canvas_token");
-              sessionStorage.removeItem("canvas_token");
-            }
+          if (result.success) {
+            setUser(normalizeUser(result.data));
+            setToken(storedToken);
+          } else {
+            localStorage.removeItem("canvas_token");
+            sessionStorage.removeItem("canvas_token");
+          }
         } catch (error) {
           console.error("Session restoration failed:", error);
           localStorage.removeItem("canvas_token");
@@ -162,8 +163,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setIsAuthModalOpen(false);
       toast.success("Logged in successfully!");
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Login failed";
+      toast.error(message);
       throw error;
     } finally {
       setIsLoading(false);
@@ -175,14 +177,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     mobileNumber: string,
     password: string,
     email?: string,
-    _username?: string
+    username?: string,
   ) => {
     setIsLoading(true);
     try {
       const res = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, mobileNumber, password, email }),
+        body: JSON.stringify({ name, mobileNumber, password, email, username }),
       });
 
       const text = await res.text();
@@ -208,8 +210,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setIsAuthModalOpen(false);
       toast.success("Account created successfully!");
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Signup failed";
+      toast.error(message);
       throw error;
     } finally {
       setIsLoading(false);
@@ -222,10 +225,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         method: "PATCH",
         body: JSON.stringify(data),
       });
-      setUser(normalizeUser(result.data));
+      setUser(normalizeUser(result.data as Record<string, unknown>));
       toast.success("Profile updated successfully!");
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Update failed";
+      toast.error(message);
       throw error;
     }
   };
@@ -250,9 +254,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           method: "PUT",
           body: JSON.stringify({ currentPassword: current, newPassword: next }),
         });
-      } catch (putError: any) {
-        // Fallback if PUT is blocked by proxy
-        if (putError.message?.includes("404") || putError.message?.includes("405")) {
+      } catch (putError: unknown) {
+        const msg = putError instanceof Error ? putError.message : "";
+        if (msg.includes("404") || msg.includes("405")) {
           await authFetch("/auth/change-password", {
             method: "POST",
             body: JSON.stringify({ currentPassword: current, newPassword: next }),
@@ -262,8 +266,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       }
       toast.success("Password changed successfully!");
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Password change failed";
+      toast.error(message);
       throw error;
     }
   };

@@ -25,8 +25,8 @@ const ProductPage = () => {
         <FixedSiteHeader />
         <HeaderSpacer />
         <div className="pt-8">
-        <p className="font-display text-xl text-[#7D624D] mb-4">Product not found</p>
-        <Link to="/" className="text-[#7D624D] font-body underline">
+        <p className="font-display text-xl text-[#8b1a1a] mb-4">Product not found</p>
+        <Link to="/" className="text-[#8b1a1a] font-body underline">
           Back to home
         </Link>
         </div>

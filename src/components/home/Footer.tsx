@@ -33,7 +33,7 @@ const HomeFooter = () => (
           />
           <p className="font-body text-sm text-sand/50 leading-relaxed max-w-sm mb-6">
             Premium handcrafted wooden art and decor. CNC precision meets traditional artistry from Bundi,
-            Rajasthan — delivered across India.
+            Rajasthan, delivered across India.
           </p>
           <a
             href="https://wa.me/919413087970"

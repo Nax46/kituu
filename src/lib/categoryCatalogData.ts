@@ -1,4 +1,4 @@
-/** Category & subcategory page content — hero, reviews, related collections, CTA */
+/** Category & subcategory page content, hero, reviews, related collections, CTA */
 
 import { CATEGORY_GROUPS } from "@/config/navigation";
 import type {
@@ -16,7 +16,7 @@ const DEFAULT_REVIEWS: CategoryReview[] = [
     location: "Jaipur, Rajasthan",
     rating: 5,
     review:
-      "The craftsmanship is exceptional — grain detail, finish, and packaging all feel genuinely premium.",
+      "The craftsmanship is exceptional, grain detail, finish, and packaging all feel genuinely premium.",
     initials: "PS",
   },
   {
@@ -32,7 +32,7 @@ const DEFAULT_REVIEWS: CategoryReview[] = [
     location: "Hyderabad, Telangana",
     rating: 5,
     review:
-      "LED moon lamp is the centerpiece of our bedroom. Warm light and beautiful wood base — guests always ask where it is from.",
+      "LED moon lamp is the centerpiece of our bedroom. Warm light and beautiful wood base, guests always ask where it is from.",
     initials: "AR",
   },
   {
@@ -269,7 +269,7 @@ function buildConfigs(): Map<string, CategoryPageConfig> {
           child.path,
           group.label,
           child.label,
-          `Discover ${child.label.toLowerCase()} — handcrafted ${group.label.toLowerCase()} with premium wood finishes.`,
+          `Discover ${child.label.toLowerCase()}, handcrafted ${group.label.toLowerCase()} with premium wood finishes.`,
         ),
       );
     }

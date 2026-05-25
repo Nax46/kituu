@@ -58,7 +58,7 @@ const CustomNameBoardForm = () => {
                     onClick={() => setFontId(f.id)}
                     className={cn(
                       "px-4 py-2.5 rounded-xl border text-left text-sm",
-                      fontId === f.id ? "border-primary bg-primary/8" : "border-[#7D624D]/15",
+                      fontId === f.id ? "border-primary bg-primary/8" : "border-[#8b1a1a]/15",
                     )}
                   >
                     <span className={f.className}>{f.label}</span>
@@ -77,7 +77,7 @@ const CustomNameBoardForm = () => {
                     onClick={() => setShapeId(s.id)}
                     className={cn(
                       "px-3 py-2 rounded-xl border text-xs font-body font-medium",
-                      shapeId === s.id ? "border-primary bg-primary/8 text-primary" : "border-[#7D624D]/15",
+                      shapeId === s.id ? "border-primary bg-primary/8 text-primary" : "border-[#8b1a1a]/15",
                     )}
                   >
                     {s.label}
@@ -89,10 +89,10 @@ const CustomNameBoardForm = () => {
         </FormSection>
 
         <FormSection title="Live preview">
-          <div className="flex items-center justify-center min-h-[200px] p-6 bg-gradient-to-br from-[#F3EDE8] to-[#E8D5C4]/30 rounded-xl border border-[#7D624D]/10">
+          <div className="flex items-center justify-center min-h-[200px] p-6 bg-gradient-to-br from-[#F3EDE8] to-[#E8D5C4]/30 rounded-xl border border-[#8b1a1a]/10">
             <div
               className={cn(
-                "px-8 py-6 bg-[#7D624D]/90 shadow-lg min-w-[160px] text-center",
+                "px-8 py-6 bg-[#8b1a1a]/90 shadow-lg min-w-[160px] text-center",
                 shape.className,
               )}
             >

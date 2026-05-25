@@ -63,14 +63,14 @@ const QuickViewModal = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[130] w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-[0_32px_80px_rgba(125,98,77,0.25)] border border-[#7D624D]/10"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[130] w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-[0_32px_80px_rgba(139,26,26,0.25)] border border-[#8b1a1a]/10"
             role="dialog"
             aria-modal="true"
           >
             <button
               type="button"
               onClick={closeQuickView}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-[#7D624D] hover:bg-[#7D624D]/5"
+              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-[#8b1a1a] hover:bg-[#8b1a1a]/5"
             >
               <X className="w-5 h-5" />
             </button>
@@ -79,10 +79,10 @@ const QuickViewModal = () => {
                 <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
               </div>
               <div className="p-6 sm:p-8 flex flex-col">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#7D624D]/50 font-body mb-1">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/50 font-body mb-1">
                   {product.category}
                 </p>
-                <h2 className="font-display text-2xl font-bold text-[#7D624D] italic mb-2">{product.name}</h2>
+                <h2 className="font-display text-2xl font-bold text-[#8b1a1a] italic mb-2">{product.name}</h2>
                 <div className="flex items-center gap-1 mb-3">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
@@ -91,20 +91,20 @@ const QuickViewModal = () => {
                         "w-3.5 h-3.5",
                         i < Math.floor(product.rating)
                           ? "fill-amber-500 text-amber-500"
-                          : "text-[#7D624D]/15",
+                          : "text-[#8b1a1a]/15",
                       )}
                     />
                   ))}
-                  <span className="text-xs text-[#7D624D]/50 font-body ml-1">
+                  <span className="text-xs text-[#8b1a1a]/50 font-body ml-1">
                     {product.rating} ({product.reviewCount} reviews)
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="font-display text-2xl font-bold text-[#7D624D]">
+                  <span className="font-display text-2xl font-bold text-[#8b1a1a]">
                     ₹{product.price.toLocaleString("en-IN")}
                   </span>
                   {product.originalPrice && (
-                    <span className="text-sm text-[#7D624D]/40 line-through">
+                    <span className="text-sm text-[#8b1a1a]/40 line-through">
                       ₹{product.originalPrice.toLocaleString("en-IN")}
                     </span>
                   )}
@@ -116,7 +116,7 @@ const QuickViewModal = () => {
                   <button
                     type="button"
                     onClick={handleCart}
-                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#7D624D] text-white font-body font-semibold text-sm hover:bg-[#6B5342]"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#8b1a1a] text-white font-body font-semibold text-sm hover:bg-[#6c1212]"
                   >
                     <ShoppingBag className="w-4 h-4" /> Add to Cart
                   </button>
@@ -126,8 +126,8 @@ const QuickViewModal = () => {
                     className={cn(
                       "flex items-center justify-center gap-2 py-3 px-4 rounded-xl border font-body font-semibold text-sm transition-colors",
                       wished
-                        ? "border-[#7D624D] bg-[#7D624D]/10 text-[#7D624D]"
-                        : "border-[#7D624D]/20 text-[#7D624D]",
+                        ? "border-[#8b1a1a] bg-[#8b1a1a]/10 text-[#8b1a1a]"
+                        : "border-[#8b1a1a]/20 text-[#8b1a1a]",
                     )}
                   >
                     <Heart className={cn("w-4 h-4", wished && "fill-current")} />
@@ -136,7 +136,7 @@ const QuickViewModal = () => {
                 <Link
                   to={`/product/${product.id}`}
                   onClick={closeQuickView}
-                  className="mt-4 text-center text-sm font-body text-[#7D624D] hover:underline"
+                  className="mt-4 text-center text-sm font-body text-[#8b1a1a] hover:underline"
                 >
                   View full details →
                 </Link>

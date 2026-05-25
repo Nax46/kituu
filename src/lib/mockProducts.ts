@@ -1,4 +1,4 @@
-/** Mock catalog for homepage UI — no backend */
+/** Mock catalog for homepage UI, no backend */
 
 export type ProductBadge = "New" | "Trending" | "Best Seller" | "Limited Edition";
 
@@ -143,7 +143,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     category: "Personalized Gifts",
     badge: "Trending",
     image: "https://images.unsplash.com/photo-1518199266791-5375a575a556?auto=format&fit=crop&w=800&q=80",
-    description: "Interlocking hearts design with names — perfect for anniversaries.",
+    description: "Interlocking hearts design with names, perfect for anniversaries.",
   },
   {
     id: "mp-11",

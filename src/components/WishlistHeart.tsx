@@ -56,7 +56,7 @@ const WishlistHeart = ({
         buttonClassName
       )}
     >
-      {/* Ripple rings — Flipkart-style burst */}
+      {/* Ripple rings, Flipkart-style burst */}
       {showRipple && (
         <>
           <span

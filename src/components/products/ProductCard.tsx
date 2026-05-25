@@ -166,11 +166,11 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             </div>
           </Link>
 
-          <div className="md:hidden flex gap-2 mt-3 pt-3 border-t border-[#7D624D]/10">
+          <div className="md:hidden flex gap-2 mt-3 pt-3 border-t border-[#8b1a1a]/10">
             <button
               type="button"
               onClick={handleQuickView}
-              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#7D624D]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] min-h-[36px]"
+              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#8b1a1a]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] min-h-[36px]"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               View

@@ -19,7 +19,7 @@ export const CUSTOM_DESIGN_OPTIONS: CustomDesignOption[] = [
   {
     path: "/custom-design/upload-custom-design",
     title: "Upload Custom Design",
-    description: "Share sketches, references, or files — our artisans refine and craft your vision.",
+    description: "Share sketches, references, or files, our artisans refine and craft your vision.",
     image: "https://images.unsplash.com/photo-1452860606248-08befadbe6f8?auto=format&fit=crop&w=800&q=80",
     icon: Upload,
   },
@@ -40,7 +40,7 @@ export const CUSTOM_DESIGN_OPTIONS: CustomDesignOption[] = [
   {
     path: "/custom-design/custom-name-board",
     title: "Custom Name Board",
-    description: "Elegant name boards for homes, offices, and receptions — live preview included.",
+    description: "Elegant name boards for homes, offices, and receptions, live preview included.",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
     icon: Frame,
   },
@@ -85,7 +85,7 @@ export const SUBPAGE_COPY: Record<string, { eyebrow: string; title: string; subt
   "/custom-design/upload-custom-design": {
     eyebrow: "Upload & Brief",
     title: "Upload Custom Design",
-    subtitle: "Send reference files and preferences — our Bundi workshop will review and respond within 48 hours.",
+    subtitle: "Send reference files and preferences, our Bundi workshop will review and respond within 48 hours.",
   },
   "/custom-design/personalized-wooden-art": {
     eyebrow: "Wall Art",

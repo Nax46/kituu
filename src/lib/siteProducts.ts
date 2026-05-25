@@ -109,7 +109,7 @@ function buildProduct(
     category: categoryLabel,
     badge,
     image,
-    description: `${name} — premium handcrafted wooden piece from OnCanvas, made in Bundi with precision detailing and natural grain finish.`,
+    description: `${name}, premium handcrafted wooden piece from OnCanvas, made in Bundi with precision detailing and natural grain finish.`,
     pagePath: path,
   };
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 
-/** Fixed announcement + navbar — sets --site-header-height for page offset */
+/** Fixed announcement + navbar, sets --site-header-height for page offset */
 const FixedSiteHeader = () => {
   const headerRef = useRef<HTMLDivElement>(null);
 

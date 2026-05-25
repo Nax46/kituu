@@ -19,7 +19,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const navRef = useRef<HTMLElement>(null);
 
-  /* Shadow only on scroll — background never changes */
+  /* Shadow only on scroll, background never changes */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();

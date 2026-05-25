@@ -24,7 +24,7 @@ const ProductSlider = ({ products, className }: ProductSliderProps) => {
       <button
         type="button"
         onClick={() => scroll("left")}
-        className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-[#7D624D]/15 text-[#7D624D] shadow-lg hover:bg-[#7D624D] hover:text-white transition-all duration-300"
+        className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-[#8b1a1a]/15 text-[#8b1a1a] shadow-lg hover:bg-[#8b1a1a] hover:text-white transition-all duration-300"
         aria-label="Scroll left"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -32,7 +32,7 @@ const ProductSlider = ({ products, className }: ProductSliderProps) => {
       <button
         type="button"
         onClick={() => scroll("right")}
-        className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-[#7D624D]/15 text-[#7D624D] shadow-lg hover:bg-[#7D624D] hover:text-white transition-all duration-300"
+        className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-[#8b1a1a]/15 text-[#8b1a1a] shadow-lg hover:bg-[#8b1a1a] hover:text-white transition-all duration-300"
         aria-label="Scroll right"
       >
         <ChevronRight className="w-5 h-5" />

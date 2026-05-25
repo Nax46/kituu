@@ -1,4 +1,4 @@
-/* Auto-generated — run: node scripts/generate-routes.mjs */
+/* Auto-generated, run: node scripts/generate-routes.mjs */
 import { lazy } from "react";
 
 const Page_home_featured_products = lazy(() => import("@/pages/Home/FeaturedProducts"));

@@ -11,14 +11,14 @@ const CustomDesignPage = () => (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-3xl border border-[#7D624D]/12 bg-gradient-to-br from-[#FFFCFA] via-white to-[#F3EDE8] p-6 sm:p-10 mb-8 shadow-[0_16px_48px_rgba(125,98,77,0.06)]"
+      className="rounded-3xl border border-[#8b1a1a]/12 bg-gradient-to-br from-[#FFFCFA] via-white to-[#F3EDE8] p-6 sm:p-10 mb-8 shadow-[0_16px_48px_rgba(139,26,26,0.06)]"
     >
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#7D624D]/10 flex items-center justify-center shrink-0">
-          <Sparkles className="w-6 h-6 text-[#7D624D]" />
+        <div className="w-12 h-12 rounded-2xl bg-[#8b1a1a]/10 flex items-center justify-center shrink-0">
+          <Sparkles className="w-6 h-6 text-[#8b1a1a]" />
         </div>
         <div>
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#7D624D] italic mb-2">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#8b1a1a] italic mb-2">
             Bespoke Wooden Creations
           </h2>
           <p className="text-sm text-[#4A2511]/65 font-body leading-relaxed max-w-2xl">

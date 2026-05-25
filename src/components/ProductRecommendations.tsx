@@ -151,8 +151,8 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
         </h2>
         <p className="text-sm font-body text-muted-foreground max-w-md mx-auto leading-relaxed">
           {isMobile
-            ? "Swipe to see more — five pieces at a time."
-            : "Five at a time — swipe, arrow keys, or buttons for the rest."}
+            ? "Swipe to see more, five pieces at a time."
+            : "Five at a time, swipe, arrow keys, or buttons for the rest."}
         </p>
       </div>
 

@@ -42,7 +42,7 @@ const PhotoToWoodenFrameForm = () => {
         </FormSection>
 
         <FormSection title="Preview">
-          <div className="aspect-[3/4] max-w-sm mx-auto rounded-xl border-8 border-[#7D624D]/30 bg-[#F3EDE8] overflow-hidden shadow-inner flex items-center justify-center">
+          <div className="aspect-[3/4] max-w-sm mx-auto rounded-xl border-8 border-[#8b1a1a]/30 bg-[#F3EDE8] overflow-hidden shadow-inner flex items-center justify-center">
             {images[0] ? (
               <img src={images[0].preview} alt="" className="w-full h-full object-cover" />
             ) : (

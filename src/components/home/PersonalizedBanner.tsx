@@ -17,19 +17,19 @@ const PersonalizedBanner = () => (
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#7D624D]/50" />
-        <div className="relative z-10 px-8 sm:px-14 py-12 sm:py-16 max-w-2xl">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">Bespoke Craftsmanship</p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white italic mb-4 leading-tight">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1a0505]/95 via-[#4a0d0d]/85 to-[#8b1a1a]/55" />
+        <div className="relative z-10 px-6 sm:px-14 py-12 sm:py-16 max-w-2xl mx-auto text-center flex flex-col items-center justify-center">
+          <p className="text-xs tracking-[0.3em] uppercase text-[#fdf9f6]/70 font-body mb-3 text-center">Bespoke Craftsmanship</p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white italic mb-4 leading-tight text-center">
             Create Your Own Wooden Story
           </h2>
-          <p className="text-white/80 font-body text-sm sm:text-base leading-relaxed mb-8 max-w-md">
+          <p className="text-white/80 font-body text-sm sm:text-base leading-relaxed mb-8 max-w-md text-center">
             Upload your design or work with our artisans for personalized art, frames, lamps, and name boards.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/custom-design/upload-custom-design"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#7D624D] font-body font-semibold text-sm rounded-xl hover:bg-[#F9F7F5] transition-all hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#8b1a1a] font-body font-semibold text-sm rounded-xl hover:bg-[#fdf9f6] transition-all hover:-translate-y-0.5 shadow-lg animate-in"
             >
               <Upload className="w-4 h-4" /> Upload Design
             </Link>

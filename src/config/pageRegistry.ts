@@ -82,7 +82,7 @@ function buildMeta(path: string, label: string, description?: string): PageMeta 
     heading,
     description:
       description ??
-      `Explore ${label.toLowerCase()} — premium handcrafted wooden decor from OnCanvas.`,
+      `Explore ${label.toLowerCase()}, premium handcrafted wooden decor from OnCanvas.`,
     breadcrumbs: buildBreadcrumbs(path, label),
   };
 }

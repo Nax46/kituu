@@ -126,7 +126,7 @@ function buildProduct(
     category: categoryLabel,
     badge,
     image,
-    description: `${name} — premium handcrafted ${categoryLabel.toLowerCase()} with precision CNC detailing, natural grain finish, and secure packaging from our Bundi workshop.`,
+    description: `${name}, premium handcrafted ${categoryLabel.toLowerCase()} with precision CNC detailing, natural grain finish, and secure packaging from our Bundi workshop.`,
     pagePath: path,
   };
 }

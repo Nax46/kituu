@@ -33,5 +33,5 @@ export const MOCK_ORDERS = [
 
 export const MOCK_SAVED_DESIGNS = [
   { id: "sd-1", title: "Living Room Mandala", date: "May 10, 2026", status: "In Review" },
-  { id: "sd-2", title: "Custom Name Board — Sharma", date: "April 22, 2026", status: "Approved" },
+  { id: "sd-2", title: "Custom Name Board, Sharma", date: "April 22, 2026", status: "Approved" },
 ];

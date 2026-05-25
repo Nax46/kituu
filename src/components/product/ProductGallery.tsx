@@ -13,7 +13,7 @@ const ProductGallery = ({ images, name }: ProductGalleryProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#7D624D]/10 bg-[#F3EDE8]">
+      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#8b1a1a]/10 bg-[#F3EDE8]">
         <AnimatePresence mode="wait">
           <motion.img
             key={gallery[active]}
@@ -37,7 +37,7 @@ const ProductGallery = ({ images, name }: ProductGalleryProps) => {
               className={cn(
                 "w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all",
                 active === i
-                  ? "border-[#7D624D] ring-2 ring-[#7D624D]/20"
+                  ? "border-[#8b1a1a] ring-2 ring-[#8b1a1a]/20"
                   : "border-transparent opacity-70 hover:opacity-100",
               )}
             >

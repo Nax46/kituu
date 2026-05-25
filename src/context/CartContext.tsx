@@ -25,7 +25,7 @@ interface CartContextType {
   setPromoCode: (code: string) => void;
   applyPromo: (code?: string) => boolean;
   grandTotal: number;
-  /** @deprecated use subtotal — kept for CartDrawer compatibility */
+  /** @deprecated use subtotal, kept for CartDrawer compatibility */
   total: number;
   count: number;
   clearCart: () => void;

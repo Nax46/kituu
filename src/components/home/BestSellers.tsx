@@ -3,7 +3,7 @@ import ProductCard from "@/components/products/ProductCard";
 import SectionHeader from "./SectionHeader";
 
 const BestSellers = () => (
-  <section className="py-12 sm:py-16 bg-gradient-to-b from-transparent to-[#F3EDE8]/40">
+  <section className="py-12 sm:py-16 bg-gradient-to-b from-transparent to-[#fdf9f6]/60">
     <div className="page-container">
       <SectionHeader
         eyebrow="Customer Favorites"

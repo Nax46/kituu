@@ -1,4 +1,4 @@
-/** Central navigation tree — single source for mega menus, mobile accordion, and routes */
+/** Central navigation tree, single source for mega menus, mobile accordion, and routes */
 
 export interface NavLeaf {
   label: string;

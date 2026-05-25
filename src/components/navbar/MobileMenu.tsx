@@ -17,7 +17,7 @@ interface MobileMenuProps {
 }
 
 const itemLinkClass =
-  "block py-3 px-5 text-sm font-body text-[#F9F7F5]/85 hover:text-[#7D624D] hover:bg-[#3d2418] transition-colors duration-200 rounded-lg mx-2";
+  "block py-3 px-5 text-sm font-body text-[#F9F7F5]/85 hover:text-[#8b1a1a] hover:bg-[#3d2418] transition-colors duration-200 rounded-lg mx-2";
 
 const AccordionSection = ({
   title,
@@ -39,8 +39,8 @@ const AccordionSection = ({
       className={cn(
         "flex items-center justify-between w-full py-3.5 pr-5 text-left font-body transition-colors duration-200 rounded-lg mx-2",
         depth === 0
-          ? "text-[#F9F7F5] font-medium pl-5 hover:text-[#7D624D] hover:bg-[#3d2418]"
-          : "text-[#F9F7F5]/80 text-sm pl-7 hover:text-[#7D624D] hover:bg-[#3d2418]",
+          ? "text-[#F9F7F5] font-medium pl-5 hover:text-[#8b1a1a] hover:bg-[#3d2418]"
+          : "text-[#F9F7F5]/80 text-sm pl-7 hover:text-[#8b1a1a] hover:bg-[#3d2418]",
       )}
       aria-expanded={open}
     >
@@ -89,7 +89,7 @@ const MobileCategoryGroup = ({
       <Link
         to={group.path}
         onClick={onClose}
-        className="block py-2.5 pl-11 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#7D624D] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
+        className="block py-2.5 pl-11 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#8b1a1a] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
       >
         View all {group.label}
       </Link>
@@ -123,7 +123,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
           <Link
             to={item.path}
             onClick={onClose}
-            className="block py-2.5 pl-9 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#7D624D] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
+            className="block py-2.5 pl-9 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#8b1a1a] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
           >
             All Categories
           </Link>
@@ -141,7 +141,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
       <Link
         to={item.path}
         onClick={onClose}
-        className="flex items-center w-full py-3.5 px-5 text-[#F9F7F5] font-medium font-body mx-2 rounded-lg hover:text-[#7D624D] hover:bg-[#3d2418] transition-colors duration-200"
+        className="flex items-center w-full py-3.5 px-5 text-[#F9F7F5] font-medium font-body mx-2 rounded-lg hover:text-[#8b1a1a] hover:bg-[#3d2418] transition-colors duration-200"
       >
         {item.label}
       </Link>
@@ -154,7 +154,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
         <Link
           to={item.path}
           onClick={onClose}
-          className="block py-2.5 pl-9 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#7D624D] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
+          className="block py-2.5 pl-9 pr-5 text-xs uppercase tracking-wider text-[#E8D5C4]/45 hover:text-[#8b1a1a] font-body mx-2 rounded-lg hover:bg-[#3d2418] transition-colors duration-200"
         >
           View all
         </Link>
@@ -198,7 +198,7 @@ const MobileMenu = ({ open, onClose }: MobileMenuProps) => {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full text-[#F9F7F5]/90 hover:text-[#7D624D] hover:bg-[#3d2418] transition-colors duration-200"
+            className="p-2 rounded-full text-[#F9F7F5]/90 hover:text-[#8b1a1a] hover:bg-[#3d2418] transition-colors duration-200"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -233,7 +233,7 @@ const MobileMenu = ({ open, onClose }: MobileMenuProps) => {
               <Heart className="w-4 h-4 shrink-0" />
               Wishlist
               {totalItemCount > 0 && (
-                <span className="ml-auto bg-[#7D624D] text-[#F9F7F5] text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="ml-auto bg-[#8b1a1a] text-[#F9F7F5] text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                   {totalItemCount}
                 </span>
               )}

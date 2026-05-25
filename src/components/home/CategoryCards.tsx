@@ -65,7 +65,7 @@ const CategoryCards = () => (
                   </h3>
                   <p className="type-body text-white/80 text-sm line-clamp-2">{cat.description}</p>
                 </div>
-                <span className="w-10 h-10 rounded-full bg-[#7D624D] text-[#F9F7F5] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+                <span className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                   <ArrowUpRight className="w-5 h-5" />
                 </span>
               </div>

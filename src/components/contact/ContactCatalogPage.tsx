@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What wood types do you use?",
-    a: "We work with teak, sheesham, premium MDF, and grade-A plywood — selected based on your project needs.",
+    a: "We work with teak, sheesham, premium MDF, and grade-A plywood, selected based on your project needs.",
   },
   {
     q: "Can I visit your workshop?",
@@ -56,7 +56,7 @@ const HERO_COPY: Record<string, { title: string; description: string }> = {
   },
   "/contact/support": {
     title: "Customer Support",
-    description: "Order tracking, returns, and product care — we're one message away.",
+    description: "Order tracking, returns, and product care, we're one message away.",
   },
   "/contact/faq": {
     title: "Frequently Asked Questions",
@@ -81,7 +81,7 @@ const ContactHero = ({ path }: { path: string }) => {
         alt=""
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#7D624D]/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#8b1a1a]/45" />
       <div className="relative z-10 px-5 sm:px-10 py-8 sm:py-12 max-w-2xl">
         <p className="text-[10px] tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-2">
           OnCanvas Workshop
@@ -116,7 +116,7 @@ const ContactCards = () => (
         icon: MapPin,
         title: "Address",
         line: "Bundi, Rajasthan",
-        sub: "India — workshop visits by appointment",
+        sub: "India, workshop visits by appointment",
         href: undefined,
       },
     ].map((card, i) => (
@@ -126,7 +126,7 @@ const ContactCards = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: i * 0.06 }}
-        className="rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 hover:shadow-[0_12px_32px_rgba(125,98,77,0.1)] transition-shadow"
+        className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 sm:p-6 hover:shadow-[0_12px_32px_rgba(139,26,26,0.1)] transition-shadow"
       >
         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
           <card.icon className="w-5 h-5 text-primary" />
@@ -146,7 +146,7 @@ const ContactCards = () => (
 );
 
 const WorkingHours = () => (
-  <div className="rounded-2xl border border-[#7D624D]/10 bg-gradient-to-br from-[#2a1810] to-[#4a2511] p-5 sm:p-6 text-[#F9F7F5]">
+  <div className="rounded-2xl border border-[#8b1a1a]/10 bg-gradient-to-br from-[#2a1810] to-[#4a2511] p-5 sm:p-6 text-[#F9F7F5]">
     <Clock className="w-7 h-7 text-[#E8D5C4] mb-3" />
     <h3 className="font-display text-xl font-bold italic mb-2">Working Hours</h3>
     <ul className="space-y-1.5 text-sm font-body text-[#F9F7F5]/85">
@@ -158,7 +158,7 @@ const WorkingHours = () => (
 );
 
 const MapSection = () => (
-  <div className="rounded-2xl border border-[#7D624D]/10 overflow-hidden aspect-[16/10] sm:aspect-[2/1] bg-[#F3EDE8] relative">
+  <div className="rounded-2xl border border-[#8b1a1a]/10 overflow-hidden aspect-[16/10] sm:aspect-[2/1] bg-[#F3EDE8] relative">
     <img
       src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80"
       alt=""
@@ -205,7 +205,7 @@ const ContactForm = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-8 space-y-4 shadow-[0_12px_40px_rgba(125,98,77,0.06)]"
+      className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 sm:p-8 space-y-4 shadow-[0_12px_40px_rgba(139,26,26,0.06)]"
     >
       <h2 className="font-display text-xl sm:text-2xl font-bold text-primary italic">
         {isFeedback ? "Share your feedback" : "Send a message"}
@@ -227,7 +227,7 @@ const ContactForm = ({
             required={required}
             value={form[key]}
             onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-            className="w-full h-11 px-4 rounded-xl border border-[#7D624D]/15 font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full h-11 px-4 rounded-xl border border-[#8b1a1a]/15 font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       ))}
@@ -240,7 +240,7 @@ const ContactForm = ({
           rows={isFeedback ? 6 : 5}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="w-full px-4 py-3 rounded-xl border border-[#7D624D]/15 font-body text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="w-full px-4 py-3 rounded-xl border border-[#8b1a1a]/15 font-body text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <button
@@ -266,7 +266,7 @@ const FaqSection = ({ compact }: { compact?: boolean }) => {
       </h2>
       <div className="space-y-2">
         {items.map((item, i) => (
-          <div key={item.q} className="rounded-xl border border-[#7D624D]/10 bg-white overflow-hidden">
+          <div key={item.q} className="rounded-xl border border-[#8b1a1a]/10 bg-white overflow-hidden">
             <button
               type="button"
               onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -300,7 +300,7 @@ const FaqSection = ({ compact }: { compact?: boolean }) => {
 };
 
 const SupportSection = () => (
-  <section className="py-8 sm:py-10 border-t border-[#7D624D]/8">
+  <section className="py-8 sm:py-10 border-t border-[#8b1a1a]/8">
     <div className="flex items-center gap-3 mb-5">
       <div className="p-2.5 rounded-xl bg-primary/10">
         <Headphones className="w-5 h-5 text-primary" />
@@ -313,13 +313,13 @@ const SupportSection = () => (
     <div className="grid sm:grid-cols-2 gap-4">
       {[
         { title: "Order tracking", text: "Share your order ID via WhatsApp or email for live status." },
-        { title: "Returns & damage", text: "Report within 48 hours of delivery with photos — we resolve quickly." },
+        { title: "Returns & damage", text: "Report within 48 hours of delivery with photos, we resolve quickly." },
         { title: "Care guide", text: "Dust with soft cloth; avoid direct moisture on unfinished edges." },
         { title: "Custom revisions", text: "One complimentary design revision before production starts." },
       ].map((item) => (
         <div
           key={item.title}
-          className="rounded-xl border border-[#7D624D]/10 bg-white p-4 sm:p-5"
+          className="rounded-xl border border-[#8b1a1a]/10 bg-white p-4 sm:p-5"
         >
           <h3 className="font-body font-semibold text-foreground text-sm mb-1">{item.title}</h3>
           <p className="text-sm text-muted-foreground font-body leading-relaxed">{item.text}</p>
@@ -355,7 +355,7 @@ const ContactIndexLinks = () => (
           <Link
             key={link.path}
             to={link.path}
-            className="flex items-start gap-3 rounded-2xl border border-[#7D624D]/10 bg-white p-4 sm:p-5 hover:shadow-md hover:border-primary/20 transition-all"
+            className="flex items-start gap-3 rounded-2xl border border-[#8b1a1a]/10 bg-white p-4 sm:p-5 hover:shadow-md hover:border-primary/20 transition-all"
           >
             <div className="p-2 rounded-lg bg-primary/10 shrink-0">
               <Icon className="w-4 h-4 text-primary" />
@@ -415,7 +415,7 @@ const ContactCatalogPage = ({ path }: ContactCatalogPageProps) => {
               href="https://wa.me/919413087970"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-2xl border border-[#7D624D]/15 bg-white p-4 sm:p-5 hover:bg-primary/5 transition-colors min-h-[52px]"
+              className="flex items-center gap-3 rounded-2xl border border-[#8b1a1a]/15 bg-white p-4 sm:p-5 hover:bg-primary/5 transition-colors min-h-[52px]"
             >
               <MessageCircle className="w-6 h-6 text-primary shrink-0" />
               <span className="font-body font-semibold text-primary">Chat on WhatsApp</span>

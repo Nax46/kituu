@@ -28,16 +28,16 @@ const CartPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center justify-center py-20 text-center"
         >
-          <div className="w-24 h-24 rounded-3xl bg-[#7D624D]/8 flex items-center justify-center mb-6">
-            <ShoppingBag className="w-12 h-12 text-[#7D624D]/40" />
+          <div className="w-24 h-24 rounded-3xl bg-[#8b1a1a]/8 flex items-center justify-center mb-6">
+            <ShoppingBag className="w-12 h-12 text-[#8b1a1a]/40" />
           </div>
-          <h2 className="font-display text-2xl font-bold text-[#7D624D] italic mb-2">Your cart is empty</h2>
+          <h2 className="font-display text-2xl font-bold text-[#8b1a1a] italic mb-2">Your cart is empty</h2>
           <p className="text-sm text-[#4A2511]/60 font-body mb-8 max-w-sm">
             Discover handcrafted wooden art and bring warmth to your space.
           </p>
           <Link
             to="/home/featured-products"
-            className="px-8 py-3 rounded-xl bg-[#7D624D] text-white font-body font-semibold text-sm hover:bg-[#6B5342]"
+            className="px-8 py-3 rounded-xl bg-[#8b1a1a] text-white font-body font-semibold text-sm hover:bg-[#6c1212]"
           >
             Continue Shopping
           </Link>

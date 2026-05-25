@@ -67,7 +67,7 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
       />
 
       <div className="relative w-full max-w-2xl animate-in zoom-in-95 slide-in-from-top-4 duration-300">
-        <div className="rounded-2xl border border-[#7D624D]/20 bg-[#F9F7F5] shadow-[0_24px_64px_rgba(125,98,77,0.18)] overflow-hidden">
+        <div className="rounded-2xl border border-[#8b1a1a]/20 bg-[#F9F7F5] shadow-[0_24px_64px_rgba(139,26,26,0.18)] overflow-hidden">
           <div className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-primary/10">
             <Search className="w-5 h-5 text-primary/50 shrink-0" />
             <input

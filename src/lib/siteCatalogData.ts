@@ -1,4 +1,4 @@
-/** Site-wide page content — home, collections, rooms, custom design, contact */
+/** Site-wide page content, home, collections, rooms, custom design, contact */
 
 import type { CategoryReview, RelatedCollection } from "./catalogShared";
 import {
@@ -58,7 +58,7 @@ const DEFAULT_REVIEWS: CategoryReview[] = [
     location: "Hyderabad, Telangana",
     rating: 5,
     review:
-      "Custom lamp design was exactly what we envisioned. Warm light and beautiful wood base — a true centerpiece.",
+      "Custom lamp design was exactly what we envisioned. Warm light and beautiful wood base, a true centerpiece.",
     initials: "AR",
   },
   {
@@ -112,7 +112,7 @@ function hero(
   title: string,
   description: string,
   bannerImage: string,
-  eyebrow = "OnCanvas — Handcrafted Wooden Art",
+  eyebrow = "OnCanvas, Handcrafted Wooden Art",
 ): SiteHero {
   return { title, description, bannerImage, eyebrow };
 }
@@ -500,7 +500,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Featured Products",
-          "Handpicked wooden masterpieces — curated for quality, character, and timeless workshop craftsmanship.",
+          "Handpicked wooden masterpieces, curated for quality, character, and timeless workshop craftsmanship.",
           BANNERS.home,
         ),
         collectionLinks,
@@ -524,7 +524,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "New Arrivals",
-          "Fresh from our Bundi workshop — new designs, finishes, and limited runs.",
+          "Fresh from our Bundi workshop, new designs, finishes, and limited runs.",
           BANNERS.home,
         ),
         homeLinks,
@@ -536,7 +536,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Best Sellers",
-          "Our most loved pieces — proven favorites from thousands of happy homes.",
+          "Our most loved pieces, proven favorites from thousands of happy homes.",
           BANNERS.home,
         ),
         homeLinks,
@@ -548,7 +548,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Recommended",
-          "Curated picks to complete your space — complementary designs chosen by our artisans.",
+          "Curated picks to complete your space, complementary designs chosen by our artisans.",
           BANNERS.home,
         ),
         homeLinks,
@@ -560,7 +560,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "index",
         hero(
           "Collections",
-          "Curated wooden collections for every style — from minimal calm to luxury statement pieces.",
+          "Curated wooden collections for every style, from minimal calm to luxury statement pieces.",
           BANNERS.collections,
         ),
         collectionLinks,
@@ -572,7 +572,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Trending Collection",
-          "Popular picks this season — what homes across India are loving right now.",
+          "Popular picks this season, what homes across India are loving right now.",
           BANNERS.collections,
         ),
         collectionLinks,
@@ -596,7 +596,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Festival Collection",
-          "Celebrate with handcrafted wooden decor — warm, meaningful, and made to gift.",
+          "Celebrate with handcrafted wooden decor, warm, meaningful, and made to gift.",
           BANNERS.collections,
         ),
         collectionLinks,
@@ -608,7 +608,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Minimal Collection",
-          "Clean lines and quiet elegance — less noise, more natural grain beauty.",
+          "Clean lines and quiet elegance, less noise, more natural grain beauty.",
           BANNERS.collections,
         ),
         collectionLinks,
@@ -632,7 +632,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Best Selling Collection",
-          "Customer favorites — proven bestsellers trusted in homes and offices nationwide.",
+          "Customer favorites, proven bestsellers trusted in homes and offices nationwide.",
           BANNERS.collections,
         ),
         collectionLinks,
@@ -680,7 +680,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "catalog",
         hero(
           "Office",
-          "Professional wooden accents — organizers, name plates, and motivational wall art.",
+          "Professional wooden accents, organizers, name plates, and motivational wall art.",
           BANNERS.office,
         ),
         roomLinks,
@@ -728,7 +728,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "index",
         hero(
           "Custom Design",
-          "Bespoke wooden creations made to your vision — upload, personalize, and craft with us.",
+          "Bespoke wooden creations made to your vision, upload, personalize, and craft with us.",
           BANNERS.custom,
         ),
         customLinks,
@@ -740,7 +740,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "custom-design",
         hero(
           "Upload Custom Design",
-          "Share your sketch, photo, or file — our artisans transform it into precision wooden art.",
+          "Share your sketch, photo, or file, our artisans transform it into precision wooden art.",
           BANNERS.custom,
         ),
         customLinks,
@@ -812,7 +812,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "contact",
         hero(
           "Contact Us",
-          "Reach our Bundi workshop team — we respond within 24 hours on business days.",
+          "Reach our Bundi workshop team, we respond within 24 hours on business days.",
           BANNERS.contact,
         ),
         contactLinks,
@@ -824,7 +824,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "contact",
         hero(
           "Support",
-          "Order help, delivery questions, and product care — our team is ready to assist.",
+          "Order help, delivery questions, and product care, our team is ready to assist.",
           BANNERS.contact,
         ),
         contactLinks,
@@ -848,7 +848,7 @@ function buildConfigs(): Map<string, SitePageConfig> {
         "contact",
         hero(
           "Feedback",
-          "Share your experience — your feedback helps us refine every handcrafted detail.",
+          "Share your experience, your feedback helps us refine every handcrafted detail.",
           BANNERS.contact,
         ),
         contactLinks,

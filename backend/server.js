@@ -14,6 +14,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const nodemailer = require("nodemailer");
 
 dotenv.config();
 
@@ -32,8 +33,73 @@ app.use(cors({
 
 app.use(express.json());
 
+// Email Validation Regex
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Mail Setup
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
+
 app.get("/health", (_req, res) => {
   res.json({ success: true, status: "ok" });
+});
+
+// API Route for Admin Email Notification
+app.post("/send-user-details", async (req, res) => {
+  const { name, email, phone } = req.body;
+
+  // Empty Field Validation
+  if (!name || !email || !phone) {
+    return res.status(400).json({
+      success: false,
+      message: "All fields are required",
+    });
+  }
+
+  // Email Validation
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid Email",
+    });
+  }
+
+  try {
+    // Send Email
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      // Admin Email
+      to: process.env.EMAIL_USER,
+      subject: "New User Registered",
+      html: `
+        <div style="font-family: Arial; padding:20px;">
+          <h2 style="color:blue;">
+            New Website User
+          </h2>
+          <hr>
+          <p><b>Name:</b> ${name}</p>
+          <p><b>Email:</b> ${email}</p>
+          <p><b>Phone:</b> ${phone}</p>
+        </div>
+      `,
+    });
+
+    res.json({
+      success: true,
+      message: "Mail Sent Successfully",
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      success: false,
+      message: "Mail Failed",
+    });
+  }
 });
 
 if (process.env.MONGODB_URI) {

@@ -1,7 +1,11 @@
-import { products as legacyProducts } from "@/lib/data";
-import { CATEGORY_PRODUCTS, getProductsForPagePath } from "@/lib/categoryProducts";
-import { SITE_PRODUCTS } from "@/lib/siteProducts";
-import { MOCK_PRODUCTS, type MockProduct, type ProductBadge } from "@/lib/mockProducts";
+import {
+  products,
+  getProductByNumericId,
+  getRecommendedProducts,
+  type Product,
+  type ProductBadge,
+} from "@/lib/data";
+import { getProductsForPagePath } from "@/lib/categoryProducts";
 
 export type { ProductBadge };
 
@@ -22,7 +26,6 @@ export interface StoreProduct {
   description: string;
   features: string[];
   inStock: boolean;
-  isLegacy?: boolean;
 }
 
 export type SortOption =
@@ -42,71 +45,41 @@ export interface ProductFilters {
   badge?: ProductBadge | "New" | "Trending" | "Best Seller";
 }
 
-const mockToStore = (p: MockProduct): StoreProduct => ({
-  id: p.id,
-  slug: p.slug,
-  name: p.name,
-  price: p.price,
-  originalPrice: p.originalPrice,
-  rating: p.rating,
-  reviewCount: p.reviewCount,
-  category: p.category,
-  subcategory: p.subcategory,
-  collection:
-    p.badge === "Best Seller"
-      ? "Best Selling Collection"
-      : p.badge === "Trending"
-        ? "Trending Collection"
-        : p.badge === "New"
-          ? "Minimal Collection"
-          : "Premium Collection",
-  badge: p.badge,
-  image: p.image,
-  images: [
-    p.image,
-    p.image.replace("w=800", "w=600") + "&sat=-20",
-    p.image.replace("w=800", "w=600") + "&brightness=0.9",
-  ],
-  description: p.description,
-  features: [
-    "Handcrafted in Bundi, Rajasthan",
-    "Premium quality wood finish",
-    "Precision CNC detailing",
-    "Secure packaging for safe delivery",
-  ],
-  inStock: true,
-});
+function productToStore(p: Product): StoreProduct {
+  const image = p.image ?? "/placeholder.jpg";
+  return {
+    id: String(p.id),
+    slug: `product-${p.id}`,
+    name: p.name,
+    price: p.price,
+    originalPrice: p.originalPrice,
+    rating: p.rating ?? 4.5,
+    reviewCount: p.reviewCount ?? 100,
+    category: p.category,
+    subcategory: p.subcategory,
+    collection:
+      p.badge === "Best Seller"
+        ? "Best Selling Collection"
+        : p.badge === "Trending"
+          ? "Trending Collection"
+          : p.badge === "New"
+            ? "Minimal Collection"
+            : "Premium Collection",
+    badge: p.badge,
+    image,
+    images: [image],
+    description: p.description ?? `${p.name} from OnCanvas.`,
+    features: [
+      "Handcrafted in Bundi, Rajasthan",
+      "Premium quality wood finish",
+      "Precision CNC detailing",
+      "Secure packaging for safe delivery",
+    ],
+    inStock: true,
+  };
+}
 
-const legacyToStore = (p: (typeof legacyProducts)[0], index: number): StoreProduct => ({
-  id: String(p.id),
-  slug: `legacy-${p.id}`,
-  name: p.name,
-  price: p.price,
-  originalPrice: Math.round(p.price * 1.15),
-  rating: 4.5 + (index % 5) * 0.1,
-  reviewCount: 20 + index * 7,
-  category: p.category,
-  collection: "Premium Collection",
-  image:
-    p.image ||
-    "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-  images: p.image
-    ? [p.image, p.image]
-    : [
-        "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-      ],
-  description: p.description || "Premium handcrafted piece from OnCanvas.",
-  features: ["Made in India", "Quality assured", "Custom options available"],
-  inStock: true,
-  isLegacy: true,
-});
-
-const CATALOG: StoreProduct[] = [
-  ...MOCK_PRODUCTS.map(mockToStore),
-  ...CATEGORY_PRODUCTS.map(mockToStore),
-  ...SITE_PRODUCTS.map(mockToStore),
-  ...legacyProducts.slice(0, 12).map(legacyToStore),
-];
+const CATALOG: StoreProduct[] = products.map(productToStore);
 
 export const ALL_CATEGORIES = [...new Set(CATALOG.map((p) => p.category))].sort();
 export const ALL_COLLECTIONS = [...new Set(CATALOG.map((p) => p.collection).filter(Boolean))] as string[];
@@ -116,16 +89,21 @@ export function getAllProducts(): StoreProduct[] {
 }
 
 export function getProductById(id: string): StoreProduct | undefined {
+  const numeric = Number(id);
+  if (!Number.isNaN(numeric)) {
+    const fromData = getProductByNumericId(numeric);
+    if (fromData) return productToStore(fromData);
+  }
   return CATALOG.find((p) => p.id === id || p.slug === id);
 }
 
 export function getRelatedProducts(product: StoreProduct, limit = 4): StoreProduct[] {
-  return CATALOG.filter((p) => p.id !== product.id && p.category === product.category).slice(0, limit);
+  const source = getProductByNumericId(Number(product.id));
+  return getRecommendedProducts(source, [Number(product.id)], limit).map(productToStore);
 }
 
 export function getProductsByPagePath(path: string): StoreProduct[] {
-  const ids = new Set(getProductsForPagePath(path).map((p) => p.id));
-  return CATALOG.filter((p) => ids.has(p.id));
+  return getProductsForPagePath(path).map((p) => getProductById(p.id)!);
 }
 
 export function filterAndSortProducts(
@@ -184,6 +162,7 @@ export function searchProducts(query: string): StoreProduct[] {
     (p) =>
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
+      p.subcategory?.toLowerCase().includes(q) ||
       p.description.toLowerCase().includes(q),
   ).slice(0, 12);
 }

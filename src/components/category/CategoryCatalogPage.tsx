@@ -14,6 +14,7 @@ import {
   isSubcategoryPath,
   type CategoryPageConfig,
 } from "@/lib/categoryCatalogData";
+import { PLACEHOLDER_CATEGORY_IMAGE } from "@/lib/categoryImages";
 import {
   getFeaturedForPath,
   getRecommendedForPath,
@@ -51,7 +52,7 @@ const CategoryHero = ({ config }: { config: CategoryPageConfig }) => (
       className="absolute inset-0 w-full h-full object-cover object-center"
     />
     <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#8b1a1a]/40" />
-    <div className="relative z-10 px-5 sm:px-10 lg:px-12 py-8 sm:py-12 max-w-2xl mx-auto text-center flex flex-col items-center">
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-12 max-w-2xl mx-auto text-center flex flex-col items-center">
       <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">
         {config.hero.eyebrow ?? "Handcrafted Collection"}
       </p>
@@ -98,7 +99,14 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
                 className="premium-card group flex flex-col h-full overflow-hidden"
               >
                 <div className="premium-card-media aspect-[16/10]">
-                  <img src={image} alt="" />
+                  <img
+                    src={image}
+                    alt={child.label}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+                    }}
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/75 via-[#2a1810]/15 to-transparent" />
                   <span className="absolute bottom-3 left-3 right-3 font-display text-lg font-bold text-white italic z-10">
                     {child.label}
@@ -121,7 +129,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
 };
 
 const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
-  <section className="py-10 sm:py-12 rounded-2xl sm:rounded-3xl bg-[#F9F7F5]/60 px-4 sm:px-8 lg:px-10">
+  <section className="py-10 sm:py-12 rounded-2xl sm:rounded-3xl bg-[#F9F7F5]/60 px-4 md:px-6 lg:px-8">
     <SectionHeader
       eyebrow="Trusted Across India"
       title="Customer Reviews"
@@ -163,7 +171,7 @@ const PremiumCta = ({ config }: { config: CategoryPageConfig }) => (
       className="absolute inset-0 w-full h-full object-cover object-center"
     />
     <div className="absolute inset-0 bg-gradient-to-r from-[#8b1a1a]/95 to-[#4A2511]/85" />
-    <div className="relative z-10 px-6 sm:px-12 py-8 sm:py-10 max-w-2xl">
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-10 max-w-2xl">
       <h2 className="font-display text-xl sm:text-3xl font-bold text-white italic mb-2 sm:mb-3">
         {config.cta.headline}
       </h2>
@@ -279,7 +287,7 @@ const CategoryCatalogPage = ({ path }: CategoryCatalogPageProps) => {
 
   const featured = getFeaturedForPath(path, 12);
   const trending = getTrendingForPath(path, 4);
-  const recommended = getRecommendedForPath(path, 4);
+  const recommended = getRecommendedForPath(path, 8);
 
   return (
     <div className="w-full">

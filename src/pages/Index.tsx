@@ -14,8 +14,6 @@ import CustomOrderForm from "@/components/CustomOrderForm";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import AuthModal from "@/components/AuthModal";
-import QuickViewModal from "@/components/product/QuickViewModal";
-
 const Index = () => {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -35,7 +33,6 @@ const Index = () => {
       <CartDrawer />
       <WishlistDrawer />
       <AuthModal />
-      <QuickViewModal />
     </div>
   );
 };

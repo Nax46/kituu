@@ -1,16 +1,4 @@
-// export interface Product {
-//   id: number;
-//   name: string;
-//   price: number;
-//   category: string;
-//   color: string;
-//   image?: string;
-//   description?: string;
-//   subcategory: string;
-// }
-
-
-
+export type ProductBadge = "New" | "Trending" | "Best Seller" | "Limited Edition";
 
 export interface Product {
   id: number;
@@ -21,397 +9,363 @@ export interface Product {
   color?: string;
   image?: string;
   description?: string;
+  rating?: number;
+  reviewCount?: number;
+  badge?: ProductBadge;
+  originalPrice?: number;
 }
 
+/** Auto-generated from public/products/ — one product per image (258 items) */
 export const products: Product[] = [
-
-{
- id:301,
- name:"Modern Circular Wooden Shelf",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:2499,
- image:"/products/home-decor/decorative-pieces/4f5fe615dc224019b490ac1dd030209b.jpg",
- description:"Modern circular wooden shelf with elegant decorative styling."
-},
-
-{
- id:302,
- name:"Monstera Leaf Wall Panel Set",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:1999,
- image:"/products/home-decor/decorative-pieces/8ce1d5c66b708d7ff57453cc2d95e074.jpg",
- description:"Wooden monstera leaf panel set for stylish wall decor."
-},
-
-{
- id:303,
- name:"Lotus Wooden Floating Shelf",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:1799,
- image:"/products/home-decor/decorative-pieces/57bd7b5272b630d4b0bdc22235d8b247.jpg",
- description:"Decorative floating shelf with lotus-inspired design."
-},
-
-{
- id:304,
- name:"Minimal Arch Shelf Decor",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:2299,
- image:"/products/home-decor/decorative-pieces/388d58cb978d317279e3c8b9c0960e1c.jpg"
-},
-
-{
- id:305,
- name:"Jellyfish Wooden Hanging Decor",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:2899,
- image:"/products/home-decor/decorative-pieces/012807161374a9de8cbf1002a40da2de.jpg"
-},
-
-{
- id:306,
- name:"Botanical Wall Art Frame",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:1899,
- image:"/products/home-decor/decorative-pieces/download (1).jpg"
-},
-
-{
- id:307,
- name:"Vertical Wooden Plant Holders",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:2199,
- image:"/products/home-decor/decorative-pieces/f006b3b88c61709ddbb40a559ae44bcb.jpg"
-},
-
-{
- id:308,
- name:"Circular Hanging Plant Shelf",
- category:"Home Decor",
- subcategory:"Decorative Pieces",
- price:1699,
- image:"/products/home-decor/decorative-pieces/f60a8c19c01bc2e43befd6032c80329a.jpg"
-}
-
+  { id: 1, name: "Premium Decorative Pieces", price: 2916, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/33aedc9fc1e5740a0f91097179cfd86a.jpg", description: "Premium Decorative Pieces — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 356, badge: "Trending", originalPrice: 3513 },
+  { id: 2, name: "Artisan Decorative Pieces 1", price: 4161, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/70a44b1d63f711d5cfef9d0583db745c.jpg", description: "Artisan Decorative Pieces 1 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 248, badge: "Best Seller", originalPrice: 5013 },
+  { id: 3, name: "Premium Decorative Pieces 2", price: 4071, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/c42d7e75a8c6034c4d54f6b70ff23eb9.jpg", description: "Premium Decorative Pieces 2 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 158, badge: "New", originalPrice: 4905 },
+  { id: 4, name: "Classic Decorative Pieces 3", price: 2364, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/def9ce2065af783b16cd90d93784ae97.jpg", description: "Classic Decorative Pieces 3 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 255, badge: "Trending", originalPrice: 2955 },
+  { id: 5, name: "Artisan Decorative Pieces 4", price: 4003, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/f8cca6e606080a676cc6a9eeebe05b7b.jpg", description: "Artisan Decorative Pieces 4 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 483, badge: "Trending", originalPrice: 5004 },
+  { id: 6, name: "Handcrafted Decorative Pieces 5", price: 2158, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/fc42f0f2a673fa84a283a0d1a091b66c.jpg", description: "Handcrafted Decorative Pieces 5 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 500, badge: "Limited Edition", originalPrice: 2839 },
+  { id: 7, name: "Premium Decorative Pieces 6", price: 2351, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/10256385d2748c4eed0bad05454f3145.jpg", description: "Premium Decorative Pieces 6 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 113, badge: "Best Seller", originalPrice: 2672 },
+  { id: 8, name: "Classic Decorative Pieces 7", price: 4291, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/179863ad7d4cb3a689bb523416b6f888.jpg", description: "Classic Decorative Pieces 7 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 249, badge: "Best Seller", originalPrice: 5170 },
+  { id: 9, name: "Artisan Decorative Pieces 8", price: 4950, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/5f53a3e6cad687a14df1b587d84a86c4.jpg", description: "Artisan Decorative Pieces 8 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 399, badge: "Best Seller", originalPrice: 5625 },
+  { id: 10, name: "Rustic Decorative Pieces 9", price: 1142, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/62df53b7573c0e619035b78ffd4e3f7a.jpg", description: "Rustic Decorative Pieces 9 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 141, badge: "Limited Edition", originalPrice: 1269 },
+  { id: 11, name: "Botanical wall art frame", price: 1964, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/botanical-wall-art-frame.jpg", description: "Botanical wall art frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 80, badge: "New", originalPrice: 2455 },
+  { id: 12, name: "Circular hanging plant shelf", price: 3505, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/circular-hanging-plant-shelf.jpg", description: "Circular hanging plant shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 313, badge: "New", originalPrice: 4274 },
+  { id: 13, name: "Jellyfish wooden hanging decor", price: 2715, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/jellyfish-wooden-hanging-decor.jpg", description: "Jellyfish wooden hanging decor — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 193, badge: "Best Seller", originalPrice: 3481 },
+  { id: 14, name: "Lotus wooden floating shelf", price: 2542, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/lotus-wooden-floating-shelf.jpg", description: "Lotus wooden floating shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 310, badge: "New", originalPrice: 3138 },
+  { id: 15, name: "Minimal arch shelf decor", price: 1560, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/minimal-arch-shelf-decor.jpg", description: "Minimal arch shelf decor — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 127, badge: "New", originalPrice: 1975 },
+  { id: 16, name: "Modern circular wooden shelf", price: 4731, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/modern-circular-wooden-shelf.jpg", description: "Modern circular wooden shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 186, badge: "Best Seller", originalPrice: 5501 },
+  { id: 17, name: "Monstera leaf wall panel", price: 2724, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/monstera-leaf-wall-panel.jpg", description: "Monstera leaf wall panel — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 389, badge: "New", originalPrice: 3205 },
+  { id: 18, name: "Vertical wooden plant holders", price: 1350, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/decorative-pieces/vertical-wooden-plant-holders.jpg", description: "Vertical wooden plant holders — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 239, badge: "New", originalPrice: 1517 },
+  { id: 19, name: "Modern Decorative Pieces 18", price: 1410, category: "Home Decor", subcategory: "Decorative Pieces", image: "/products/home-decor/f4515f4c7ee3bde845ffee8378a260cd.jpg", description: "Modern Decorative Pieces 18 — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 351, badge: "New", originalPrice: 1741 },
+  { id: 20, name: "Arched wooden display frame", price: 1712, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/arched-wooden-display-frame.jpg", description: "Arched wooden display frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 73, badge: "New", originalPrice: 1924 },
+  { id: 21, name: "Carved floral wall frame", price: 3259, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/carved-floral-wall-frame.jpg", description: "Carved floral wall frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 106, badge: "Best Seller", originalPrice: 3974 },
+  { id: 22, name: "Collage wooden frame set", price: 3557, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/collage-wooden-frame-set.jpg", description: "Collage wooden frame set — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 404, badge: "New", originalPrice: 4235 },
+  { id: 23, name: "Geometric wooden frame set", price: 3985, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/geometric-wooden-frame-set.jpg", description: "Geometric wooden frame set — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 207, badge: "Limited Edition", originalPrice: 4528 },
+  { id: 24, name: "Laser cut decorative frame", price: 4069, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/laser-cut-decorative-frame.jpg", description: "Laser cut decorative frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 291, badge: "Limited Edition", originalPrice: 5151 },
+  { id: 25, name: "Minimal square wooden frame", price: 2411, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/minimal-square-wooden-frame.jpg", description: "Minimal square wooden frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 321, badge: "Limited Edition", originalPrice: 3014 },
+  { id: 26, name: "Natural grain picture frame", price: 2490, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/natural-grain-picture-frame.jpg", description: "Natural grain picture frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 400, badge: "Best Seller", originalPrice: 3276 },
+  { id: 27, name: "Premium teak wall frame", price: 2167, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/premium-teak-wall-frame.jpg", description: "Premium teak wall frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 425, badge: "Trending", originalPrice: 2408 },
+  { id: 28, name: "Rustic wooden photo frame", price: 3438, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/rustic-wooden-photo-frame.jpg", description: "Rustic wooden photo frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 169, badge: "Limited Edition", originalPrice: 4524 },
+  { id: 29, name: "Vintage style wooden frame", price: 4892, category: "Home Decor", subcategory: "Frames", image: "/products/home-decor/frames/vintage-style-wooden-frame.jpg", description: "Vintage style wooden frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 212, badge: "Best Seller", originalPrice: 6040 },
+  { id: 30, name: "Arched sheesham wall mirror", price: 1624, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/arched-sheesham-wall-mirror.jpg", description: "Arched sheesham wall mirror — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 320, badge: "Best Seller", originalPrice: 2030 },
+  { id: 31, name: "Boho wooden mirror decor", price: 4034, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/boho-wooden-mirror-decor.jpg", description: "Boho wooden mirror decor — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 314, badge: "Limited Edition", originalPrice: 5043 },
+  { id: 32, name: "Hexagonal wooden mirror frame", price: 2559, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/hexagonal-wooden-mirror-frame.jpg", description: "Hexagonal wooden mirror frame — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 179, badge: "New", originalPrice: 2941 },
+  { id: 33, name: "Minimal oval wooden mirror", price: 4984, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/minimal-oval-wooden-mirror.jpg", description: "Minimal oval wooden mirror — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 188, badge: "New", originalPrice: 5729 },
+  { id: 34, name: "Round carved wooden mirror", price: 1128, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/round-carved-wooden-mirror.jpg", description: "Round carved wooden mirror — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 333, badge: "Trending", originalPrice: 1465 },
+  { id: 35, name: "Sunburst wooden wall mirror", price: 4746, category: "Home Decor", subcategory: "Mirrors", image: "/products/home-decor/mirrors/sunburst-wooden-wall-mirror.jpg", description: "Sunburst wooden wall mirror — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 285, badge: "New", originalPrice: 6085 },
+  { id: 36, name: "Carved wooden floating shelf", price: 2810, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/carved-wooden-floating-shelf.jpg", description: "Carved wooden floating shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 95, badge: "Trending", originalPrice: 3386 },
+  { id: 37, name: "Corner wooden display shelf", price: 1716, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/corner-wooden-display-shelf.jpg", description: "Corner wooden display shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 412, badge: "Best Seller", originalPrice: 2200 },
+  { id: 38, name: "Floating wooden wall shelf", price: 2541, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/floating-wooden-wall-shelf.jpg", description: "Floating wooden wall shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 451, badge: "Trending", originalPrice: 2989 },
+  { id: 39, name: "Hexagonal honeycomb shelf", price: 2263, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/hexagonal-honeycomb-shelf.jpg", description: "Hexagonal honeycomb shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 231, badge: "Best Seller", originalPrice: 2543 },
+  { id: 40, name: "Minimal box wooden shelf", price: 2683, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/minimal-box-wooden-shelf.jpg", description: "Minimal box wooden shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 316, badge: "New", originalPrice: 3312 },
+  { id: 41, name: "Rustic ladder wall shelf", price: 2151, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/rustic-ladder-wall-shelf.jpg", description: "Rustic ladder wall shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 235, badge: "New", originalPrice: 2444 },
+  { id: 42, name: "Tiered wooden display shelf", price: 1266, category: "Home Decor", subcategory: "Shelves", image: "/products/home-decor/shelves/tiered-wooden-display-shelf.jpg", description: "Tiered wooden display shelf — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 413, badge: "New", originalPrice: 1623 },
+  { id: 43, name: "Abstract wooden wall sculpture", price: 4869, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/abstract-wooden-wall-sculpture.jpg", description: "Abstract wooden wall sculpture — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 337, badge: "New", originalPrice: 6011 },
+  { id: 44, name: "Floral cnc wall decor", price: 2993, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/floral-cnc-wall-decor.jpg", description: "Floral cnc wall decor — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 233, badge: "Trending", originalPrice: 3650 },
+  { id: 45, name: "Geometric wooden wall panel", price: 1498, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/geometric-wooden-wall-panel.jpg", description: "Geometric wooden wall panel — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 413, badge: "New", originalPrice: 1722 },
+  { id: 46, name: "Laser cut nature wall art", price: 3446, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/laser-cut-nature-wall-art.jpg", description: "Laser cut nature wall art — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 338, badge: "New", originalPrice: 3916 },
+  { id: 47, name: "Mandala wooden wall art", price: 3513, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/mandala-wooden-wall-art.jpg", description: "Mandala wooden wall art — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 128, badge: "New", originalPrice: 4182 },
+  { id: 48, name: "Tree of life wall panel", price: 1036, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/tree-of-life-wall-panel.jpg", description: "Tree of life wall panel — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 357, badge: "Limited Edition", originalPrice: 1205 },
+  { id: 49, name: "Wooden mountain wall art", price: 3669, category: "Home Decor", subcategory: "Wall Decor", image: "/products/home-decor/wall-decor/wooden-mountain-wall-art.jpg", description: "Wooden mountain wall art — premium handcrafted home decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 168, badge: "Best Seller", originalPrice: 4266 },
+  { id: 50, name: "Modern DIY Kits 49", price: 3943, category: "Home DIY", subcategory: "DIY Kits", image: "/products/home-diy/0bad4c89580b5506c896c503bf052c1e.jpg", description: "Modern DIY Kits 49 — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 468, badge: "New", originalPrice: 5055 },
+  { id: 51, name: "Premium DIY Kits", price: 2853, category: "Home DIY", subcategory: "DIY Kits", image: "/products/home-diy/21ca4253e6791715af502ae08162492f.jpg", description: "Premium DIY Kits — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 338, badge: "Trending", originalPrice: 3396 },
+  { id: 52, name: "Classic DIY Kits 1", price: 1965, category: "Home DIY", subcategory: "DIY Kits", image: "/products/home-diy/40d766606850d483c7dd140218802a0e.jpg", description: "Classic DIY Kits 1 — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 352, badge: "Trending", originalPrice: 2259 },
+  { id: 53, name: "Premium DIY Kits 2", price: 3297, category: "Home DIY", subcategory: "DIY Kits", image: "/products/home-diy/4339bd3bd99c9971500116168cd40aca.jpg", description: "Premium DIY Kits 2 — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 273, badge: "Best Seller", originalPrice: 4173 },
+  { id: 54, name: "Craft wooden cutout set", price: 2731, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/craft-wooden-cutout-set.jpg", description: "Craft wooden cutout set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 177, badge: "Limited Edition", originalPrice: 3547 },
+  { id: 55, name: "Decorative craft wood pieces", price: 2455, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/decorative-craft-wood-pieces.jpg", description: "Decorative craft wood pieces — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 339, badge: "Limited Edition", originalPrice: 2888 },
+  { id: 56, name: "Diy craft wooden shapes", price: 1064, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/diy-craft-wooden-shapes.jpg", description: "Diy craft wooden shapes — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 314, badge: "New", originalPrice: 1347 },
+  { id: 57, name: "Laser cut craft stencils", price: 4313, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/laser-cut-craft-stencils.jpg", description: "Laser cut craft stencils — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 348, badge: "Best Seller", originalPrice: 4846 },
+  { id: 58, name: "Premium craft accessory set", price: 1637, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/premium-craft-accessory-set.jpg", description: "Premium craft accessory set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 481, badge: "New", originalPrice: 1839 },
+  { id: 59, name: "Wooden craft embellishments", price: 4096, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/wooden-craft-embellishments.jpg", description: "Wooden craft embellishments — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 234, badge: "Limited Edition", originalPrice: 4551 },
+  { id: 60, name: "Wooden craft supply kit", price: 2775, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/wooden-craft-supply-kit.jpg", description: "Wooden craft supply kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 221, badge: "Limited Edition", originalPrice: 3558 },
+  { id: 61, name: "Wooden craft tool set", price: 4273, category: "Home DIY", subcategory: "Craft Accessories", image: "/products/home-diy/craft-accessories/wooden-craft-tool-set.jpg", description: "Wooden craft tool set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 147, badge: "Trending", originalPrice: 5409 },
+  { id: 62, name: "Bespoke diy wooden kit", price: 4200, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/bespoke-diy-wooden-kit.jpg", description: "Bespoke diy wooden kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 145, badge: "Limited Edition", originalPrice: 4884 },
+  { id: 63, name: "Custom laser cut diy kit", price: 2490, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/custom-laser-cut-diy-kit.jpg", description: "Custom laser cut diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 65, badge: "New", originalPrice: 3000 },
+  { id: 64, name: "Custom wooden diy project", price: 3709, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/custom-wooden-diy-project.jpg", description: "Custom wooden diy project — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 266, badge: "Trending", originalPrice: 4263 },
+  { id: 65, name: "Handcrafted custom diy set", price: 3898, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/handcrafted-custom-diy-set.jpg", description: "Handcrafted custom diy set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 397, badge: "Limited Edition", originalPrice: 4754 },
+  { id: 66, name: "Made to order diy kit", price: 3746, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/made-to-order-diy-kit.jpg", description: "Made to order diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 258, badge: "Limited Edition", originalPrice: 4568 },
+  { id: 67, name: "Personalized diy craft kit", price: 3916, category: "Home DIY", subcategory: "Custom Diy", image: "/products/home-diy/custom-diy/personalized-diy-craft-kit.jpg", description: "Personalized diy craft kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 415, badge: "Trending", originalPrice: 4957 },
+  { id: 68, name: "Beginner wooden diy kit", price: 2068, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/beginner-wooden-diy-kit.jpg", description: "Beginner wooden diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 326, badge: "Best Seller", originalPrice: 2462 },
+  { id: 69, name: "Complete wooden diy kit", price: 2492, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/complete-wooden-diy-kit.jpg", description: "Complete wooden diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 299, badge: "Best Seller", originalPrice: 3115 },
+  { id: 70, name: "Home decor diy kit", price: 2438, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/home-decor-diy-kit.jpg", description: "Home decor diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 200, badge: "Trending", originalPrice: 3208 },
+  { id: 71, name: "Laser cut diy project kit", price: 4734, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/laser-cut-diy-project-kit.jpg", description: "Laser cut diy project kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 170, badge: "Best Seller", originalPrice: 5844 },
+  { id: 72, name: "Premium wooden diy set", price: 1560, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/premium-wooden-diy-set.jpg", description: "Premium wooden diy set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 327, badge: "Trending", originalPrice: 2000 },
+  { id: 73, name: "Wooden diy craft kit", price: 1499, category: "Home DIY", subcategory: "Diy Kits", image: "/products/home-diy/diy-kits/wooden-diy-craft-kit.jpg", description: "Wooden diy craft kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 440, badge: "Trending", originalPrice: 1828 },
+  { id: 74, name: "Corner diy shelf project", price: 4744, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/corner-diy-shelf-project.jpg", description: "Corner diy shelf project — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 328, badge: "Trending", originalPrice: 6082 },
+  { id: 75, name: "Diy floating shelf kit", price: 2345, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/diy-floating-shelf-kit.jpg", description: "Diy floating shelf kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 358, badge: "Limited Edition", originalPrice: 2931 },
+  { id: 76, name: "Diy wall shelf set", price: 1305, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/diy-wall-shelf-set.jpg", description: "Diy wall shelf set — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 117, badge: "Trending", originalPrice: 1717 },
+  { id: 77, name: "Ladder diy shelving kit", price: 1042, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/ladder-diy-shelving-kit.jpg", description: "Ladder diy shelving kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 292, badge: "Best Seller", originalPrice: 1212 },
+  { id: 78, name: "Modular diy shelf kit", price: 4036, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/modular-diy-shelf-kit.jpg", description: "Modular diy shelf kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 361, badge: "New", originalPrice: 5311 },
+  { id: 79, name: "Premium diy shelf project", price: 4002, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/premium-diy-shelf-project.jpg", description: "Premium diy shelf project — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 372, badge: "Trending", originalPrice: 5131 },
+  { id: 80, name: "Wooden shelving project kit", price: 2214, category: "Home DIY", subcategory: "Shelving Projects", image: "/products/home-diy/shelving-projects/wooden-shelving-project-kit.jpg", description: "Wooden shelving project kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 156, badge: "Trending", originalPrice: 2700 },
+  { id: 81, name: "Cnc wall mount art kit", price: 1219, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/cnc-wall-mount-art-kit.jpg", description: "Cnc wall mount art kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 411, badge: "New", originalPrice: 1563 },
+  { id: 82, name: "Decorative wall mount kit", price: 4977, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/decorative-wall-mount-kit.jpg", description: "Decorative wall mount kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 271, badge: "Limited Edition", originalPrice: 5530 },
+  { id: 83, name: "Diy wall hanging kit", price: 1096, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/diy-wall-hanging-kit.jpg", description: "Diy wall hanging kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 462, badge: "Best Seller", originalPrice: 1305 },
+  { id: 84, name: "Diy wall mount art kit", price: 1978, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/diy-wall-mount-art-kit.jpg", description: "Diy wall mount art kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 268, badge: "Limited Edition", originalPrice: 2355 },
+  { id: 85, name: "Geometric wall mount project", price: 3685, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/geometric-wall-mount-project.jpg", description: "Geometric wall mount project — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 435, badge: "Trending", originalPrice: 4285 },
+  { id: 86, name: "Laser cut wall mount kit", price: 3949, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/laser-cut-wall-mount-kit.jpg", description: "Laser cut wall mount kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 261, badge: "Trending", originalPrice: 4388 },
+  { id: 87, name: "Premium wall mount diy kit", price: 2296, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/premium-wall-mount-diy-kit.jpg", description: "Premium wall mount diy kit — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 180, badge: "New", originalPrice: 2906 },
+  { id: 88, name: "Wooden wall mount project", price: 2384, category: "Home DIY", subcategory: "Wall Mount Projects", image: "/products/home-diy/wall-mount-projects/wooden-wall-mount-project.jpg", description: "Wooden wall mount project — premium handcrafted home diy from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 326, badge: "Limited Edition", originalPrice: 3096 },
+  { id: 89, name: "Handcrafted Table Lamps 38", price: 2121, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/24e747da5016ee0411960d94a3d10370.jpg", description: "Handcrafted Table Lamps 38 — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 231, badge: "Best Seller", originalPrice: 2525 },
+  { id: 90, name: "Handcrafted Table Lamps 39", price: 2975, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/810919d413a8b57e2ac881f0511b2225.jpg", description: "Handcrafted Table Lamps 39 — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 183, badge: "New", originalPrice: 3500 },
+  { id: 91, name: "Classic Table Lamps 40", price: 4993, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/a3e81642491ec0628baeaa689b793bce.jpg", description: "Classic Table Lamps 40 — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 281, badge: "New", originalPrice: 5874 },
+  { id: 92, name: "Modern Table Lamps 41", price: 2449, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/a6b6536275c6dc02cdacedcbc9c82008.jpg", description: "Modern Table Lamps 41 — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 385, badge: "Trending", originalPrice: 2951 },
+  { id: 93, name: "Artisan carved designer lamp", price: 2871, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/artisan-carved-designer-lamp.jpg", description: "Artisan carved designer lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 433, badge: "Trending", originalPrice: 3634 },
+  { id: 94, name: "Boho macrame wooden lamp", price: 1433, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/boho-macrame-wooden-lamp.jpg", description: "Boho macrame wooden lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 245, badge: "Trending", originalPrice: 1727 },
+  { id: 95, name: "Cnc lattice designer lamp", price: 3437, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/cnc-lattice-designer-lamp.jpg", description: "Cnc lattice designer lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 387, badge: "Best Seller", originalPrice: 4406 },
+  { id: 96, name: "Geometric prism designer lamp", price: 2502, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/geometric-prism-designer-lamp.jpg", description: "Geometric prism designer lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 399, badge: "Best Seller", originalPrice: 3089 },
+  { id: 97, name: "Luxury wooden designer lamp", price: 3046, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/luxury-wooden-designer-lamp.jpg", description: "Luxury wooden designer lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 215, badge: "Limited Edition", originalPrice: 3808 },
+  { id: 98, name: "Modern tripod wooden lamp", price: 1324, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/modern-tripod-wooden-lamp.jpg", description: "Modern tripod wooden lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 471, badge: "Best Seller", originalPrice: 1655 },
+  { id: 99, name: "Organic form wooden lamp", price: 2234, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/organic-form-wooden-lamp.jpg", description: "Organic form wooden lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 144, badge: "Best Seller", originalPrice: 2901 },
+  { id: 100, name: "Premium teak floor lamp", price: 4538, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/premium-teak-floor-lamp.jpg", description: "Premium teak floor lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 309, badge: "New", originalPrice: 5042 },
+  { id: 101, name: "Sculptural arc floor lamp", price: 1096, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/sculptural-arc-floor-lamp.jpg", description: "Sculptural arc floor lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 243, badge: "Best Seller", originalPrice: 1320 },
+  { id: 102, name: "Statement designer floor lamp", price: 2863, category: "Lamps", subcategory: "Designer Lamps", image: "/products/lamps/designer-lamps/statement-designer-floor-lamp.jpg", description: "Statement designer floor lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 309, badge: "Limited Edition", originalPrice: 3579 },
+  { id: 103, name: "Modern Table Lamps 2", price: 1330, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/fe897e7f01d08218b2b1122e5d4e7634.jpg", description: "Modern Table Lamps 2 — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 284, badge: "New", originalPrice: 1583 },
+  { id: 104, name: "Bamboo style pendant lamp", price: 2263, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/bamboo-style-pendant-lamp.jpg", description: "Bamboo style pendant lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 173, badge: "Limited Edition", originalPrice: 2901 },
+  { id: 105, name: "Bohemian wooden ceiling lamp", price: 3630, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/bohemian-wooden-ceiling-lamp.jpg", description: "Bohemian wooden ceiling lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 406, badge: "Best Seller", originalPrice: 4714 },
+  { id: 106, name: "Cluster wooden hanging lamp", price: 2747, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/cluster-wooden-hanging-lamp.jpg", description: "Cluster wooden hanging lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 483, badge: "Best Seller", originalPrice: 3194 },
+  { id: 107, name: "Geometric wooden pendant light", price: 2406, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/geometric-wooden-pendant-light.jpg", description: "Geometric wooden pendant light — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 303, badge: "Best Seller", originalPrice: 2766 },
+  { id: 108, name: "Laser cut pendant lamp", price: 4284, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/laser-cut-pendant-lamp.jpg", description: "Laser cut pendant lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 229, badge: "Limited Edition", originalPrice: 5564 },
+  { id: 109, name: "Modern arc hanging lamp", price: 4731, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/modern-arc-hanging-lamp.jpg", description: "Modern arc hanging lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 167, badge: "Limited Edition", originalPrice: 5632 },
+  { id: 110, name: "Pendant wooden hanging lamp", price: 1918, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/pendant-wooden-hanging-lamp.jpg", description: "Pendant wooden hanging lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 105, badge: "Trending", originalPrice: 2131 },
+  { id: 111, name: "Sculptural wooden pendant", price: 2040, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/sculptural-wooden-pendant.jpg", description: "Sculptural wooden pendant — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 343, badge: "Trending", originalPrice: 2550 },
+  { id: 112, name: "Woven rattan pendant lamp", price: 2946, category: "Lamps", subcategory: "Hanging Lamps", image: "/products/lamps/hanging-lamps/woven-rattan-pendant-lamp.jpg", description: "Woven rattan pendant lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 405, badge: "Best Seller", originalPrice: 3466 },
+  { id: 113, name: "Ambient led wooden lamp", price: 3086, category: "Lamps", subcategory: "Led Lamps", image: "/products/lamps/led-lamps/ambient-led-wooden-lamp.jpg", description: "Ambient led wooden lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 165, badge: "Trending", originalPrice: 3467 },
+  { id: 114, name: "Backlit wooden led panel", price: 4072, category: "Lamps", subcategory: "Led Lamps", image: "/products/lamps/led-lamps/backlit-wooden-led-panel.jpg", description: "Backlit wooden led panel — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 191, badge: "New", originalPrice: 4966 },
+  { id: 115, name: "Neon wooden frame lamp", price: 2045, category: "Lamps", subcategory: "Led Lamps", image: "/products/lamps/led-lamps/neon-wooden-frame-lamp.jpg", description: "Neon wooden frame lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 84, badge: "Limited Edition", originalPrice: 2691 },
+  { id: 116, name: "Rgb wooden led lamp", price: 1887, category: "Lamps", subcategory: "Led Lamps", image: "/products/lamps/led-lamps/rgb-wooden-led-lamp.jpg", description: "Rgb wooden led lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 158, badge: "Trending", originalPrice: 2273 },
+  { id: 117, name: "Strip led wooden base lamp", price: 2282, category: "Lamps", subcategory: "Led Lamps", image: "/products/lamps/led-lamps/strip-led-wooden-base-lamp.jpg", description: "Strip led wooden base lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 482, badge: "Trending", originalPrice: 2717 },
+  { id: 118, name: "Carved wooden night lamp", price: 4597, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/carved-wooden-night-lamp.jpg", description: "Carved wooden night lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 91, badge: "New", originalPrice: 5819 },
+  { id: 119, name: "Cloud shaped night light", price: 4480, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/cloud-shaped-night-light.jpg", description: "Cloud shaped night light — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 425, badge: "Limited Edition", originalPrice: 5895 },
+  { id: 120, name: "Moon glow night lamp", price: 3078, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/moon-glow-night-lamp.jpg", description: "Moon glow night lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 215, badge: "New", originalPrice: 3946 },
+  { id: 121, name: "Star pattern night lamp", price: 4029, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/star-pattern-night-lamp.jpg", description: "Star pattern night lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 483, badge: "Limited Edition", originalPrice: 4578 },
+  { id: 122, name: "Warm glow bedside lamp", price: 4866, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/warm-glow-bedside-lamp.jpg", description: "Warm glow bedside lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 83, badge: "Best Seller", originalPrice: 5863 },
+  { id: 123, name: "Wooden mushroom night lamp", price: 2186, category: "Lamps", subcategory: "Night Lamps", image: "/products/lamps/night-lamps/wooden-mushroom-night-lamp.jpg", description: "Wooden mushroom night lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 154, badge: "Trending", originalPrice: 2876 },
+  { id: 124, name: "Carved floral table lamp", price: 2966, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/carved-floral-table-lamp.jpg", description: "Carved floral table lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 264, badge: "Trending", originalPrice: 3296 },
+  { id: 125, name: "Geometric teak table lamp", price: 4730, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/geometric-teak-table-lamp.jpg", description: "Geometric teak table lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 166, badge: "Best Seller", originalPrice: 5565 },
+  { id: 126, name: "Minimal cylindrical table lamp", price: 3610, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/minimal-cylindrical-table-lamp.jpg", description: "Minimal cylindrical table lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 386, badge: "Best Seller", originalPrice: 4402 },
+  { id: 127, name: "Natural grain accent lamp", price: 1284, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/natural-grain-accent-lamp.jpg", description: "Natural grain accent lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 270, badge: "Trending", originalPrice: 1511 },
+  { id: 128, name: "Parametric wooden table lamp", price: 3593, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/parametric-wooden-table-lamp.jpg", description: "Parametric wooden table lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 92, badge: "Best Seller", originalPrice: 4130 },
+  { id: 129, name: "Rustic wooden bedside lamp", price: 3909, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/rustic-wooden-bedside-lamp.jpg", description: "Rustic wooden bedside lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 131, badge: "Limited Edition", originalPrice: 4392 },
+  { id: 130, name: "Voronoi wooden table lamp", price: 2576, category: "Lamps", subcategory: "Table Lamps", image: "/products/lamps/table-lamps/voronoi-wooden-table-lamp.jpg", description: "Voronoi wooden table lamp — premium handcrafted lamps from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 209, badge: "Trending", originalPrice: 3104 },
+  { id: 131, name: "Rustic Desk Organizer 30", price: 1246, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/27d9279c2663a359b5648dc0b7bec16b.jpg", description: "Rustic Desk Organizer 30 — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 129, badge: "Trending", originalPrice: 1483 },
+  { id: 132, name: "Elegant Desk Organizer 31", price: 2720, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/4ed7ebda3a95d2df80e0ef07201f2a8e.jpg", description: "Elegant Desk Organizer 31 — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 192, badge: "New", originalPrice: 3238 },
+  { id: 133, name: "Classic Desk Organizer 32", price: 1038, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/9cb97874a062f5db187618f404fa50c0.jpg", description: "Classic Desk Organizer 32 — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 430, badge: "New", originalPrice: 1331 },
+  { id: 134, name: "Rustic Desk Organizer 33", price: 2978, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/a25e6f86ec986674f0c403585edebfac.jpg", description: "Rustic Desk Organizer 33 — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 450, badge: "Best Seller", originalPrice: 3677 },
+  { id: 135, name: "Handcrafted Desk Organizer 34", price: 2000, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/c760f6bfcec0e7ad3903e6d9e53189ea.jpg", description: "Handcrafted Desk Organizer 34 — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 374, badge: "New", originalPrice: 2381 },
+  { id: 136, name: "Carved floral wall clock", price: 4599, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/carved-floral-wall-clock.jpg", description: "Carved floral wall clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 241, badge: "Limited Edition", originalPrice: 5475 },
+  { id: 137, name: "Cnc pattern wooden clock", price: 2069, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/cnc-pattern-wooden-clock.jpg", description: "Cnc pattern wooden clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 359, badge: "Best Seller", originalPrice: 2493 },
+  { id: 138, name: "Geometric teak desk clock", price: 2909, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/geometric-teak-desk-clock.jpg", description: "Geometric teak desk clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 239, badge: "Limited Edition", originalPrice: 3344 },
+  { id: 139, name: "Hexagonal wooden wall clock", price: 1905, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/hexagonal-wooden-wall-clock.jpg", description: "Hexagonal wooden wall clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 356, badge: "Limited Edition", originalPrice: 2190 },
+  { id: 140, name: "Laser cut wooden clock", price: 4775, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/laser-cut-wooden-clock.jpg", description: "Laser cut wooden clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 140, badge: "New", originalPrice: 6283 },
+  { id: 141, name: "Minimal wooden wall clock", price: 4192, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/minimal-wooden-wall-clock.jpg", description: "Minimal wooden wall clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 169, badge: "Best Seller", originalPrice: 5306 },
+  { id: 142, name: "Modern arc wooden clock", price: 2470, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/modern-arc-wooden-clock.jpg", description: "Modern arc wooden clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 425, badge: "Trending", originalPrice: 3127 },
+  { id: 143, name: "Natural grain office clock", price: 1796, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/natural-grain-office-clock.jpg", description: "Natural grain office clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 363, badge: "New", originalPrice: 2164 },
+  { id: 144, name: "Premium sheesham desk clock", price: 1810, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/premium-sheesham-desk-clock.jpg", description: "Premium sheesham desk clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 261, badge: "New", originalPrice: 2351 },
+  { id: 145, name: "Rustic wooden round clock", price: 2170, category: "Office Decor", subcategory: "Clock Designs", image: "/products/office-decor/clock-designs/rustic-wooden-round-clock.jpg", description: "Rustic wooden round clock — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 344, badge: "Trending", originalPrice: 2713 },
+  { id: 146, name: "Bamboo desktop organizer", price: 1359, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/desk-organizer/bamboo-desktop-organizer.jpg", description: "Bamboo desktop organizer — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 377, badge: "Limited Edition", originalPrice: 1599 },
+  { id: 147, name: "Minimal wooden desk tray", price: 2005, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/desk-organizer/minimal-wooden-desk-tray.jpg", description: "Minimal wooden desk tray — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 179, badge: "New", originalPrice: 2506 },
+  { id: 148, name: "Modular wooden desk organizer", price: 2859, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/desk-organizer/modular-wooden-desk-organizer.jpg", description: "Modular wooden desk organizer — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 60, badge: "Limited Edition", originalPrice: 3286 },
+  { id: 149, name: "Premium teak desk caddy", price: 1262, category: "Office Decor", subcategory: "Desk Organizer", image: "/products/office-decor/desk-organizer/premium-teak-desk-caddy.jpg", description: "Premium teak desk caddy — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 454, badge: "Limited Edition", originalPrice: 1578 },
+  { id: 150, name: "Carved wooden office plate", price: 4912, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/carved-wooden-office-plate.jpg", description: "Carved wooden office plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 103, badge: "New", originalPrice: 5712 },
+  { id: 151, name: "Engraved wooden name plate", price: 1274, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/engraved-wooden-name-plate.jpg", description: "Engraved wooden name plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 466, badge: "Limited Edition", originalPrice: 1535 },
+  { id: 152, name: "Executive mahogany name plate", price: 2658, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/executive-mahogany-name-plate.jpg", description: "Executive mahogany name plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 207, badge: "New", originalPrice: 3164 },
+  { id: 153, name: "Laser engraved desk plate", price: 2556, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/laser-engraved-desk-plate.jpg", description: "Laser engraved desk plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 60, badge: "Limited Edition", originalPrice: 3080 },
+  { id: 154, name: "Luxury brass wood name plate", price: 3297, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/luxury-brass-wood-name-plate.jpg", description: "Luxury brass wood name plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 60, badge: "Trending", originalPrice: 4021 },
+  { id: 155, name: "Modern wooden door plate", price: 1588, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/modern-wooden-door-plate.jpg", description: "Modern wooden door plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 52, badge: "Best Seller", originalPrice: 1825 },
+  { id: 156, name: "Premium teak name plate", price: 1811, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/premium-teak-name-plate.jpg", description: "Premium teak name plate — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 391, badge: "Limited Edition", originalPrice: 2236 },
+  { id: 157, name: "Rustic wooden name sign", price: 2994, category: "Office Decor", subcategory: "Name Plates", image: "/products/office-decor/name-plates/rustic-wooden-name-sign.jpg", description: "Rustic wooden name sign — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 221, badge: "Best Seller", originalPrice: 3607 },
+  { id: 158, name: "Abstract wooden office art", price: 2472, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/abstract-wooden-office-art.jpg", description: "Abstract wooden office art — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 414, badge: "Limited Edition", originalPrice: 3129 },
+  { id: 159, name: "Cnc wooden office wall art", price: 3446, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/cnc-wooden-office-wall-art.jpg", description: "Cnc wooden office wall art — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 93, badge: "New", originalPrice: 4534 },
+  { id: 160, name: "Corporate wooden wall decor", price: 3032, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/corporate-wooden-wall-decor.jpg", description: "Corporate wooden wall decor — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 407, badge: "Trending", originalPrice: 3698 },
+  { id: 161, name: "Geometric office wall panel", price: 4832, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/geometric-office-wall-panel.jpg", description: "Geometric office wall panel — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 461, badge: "New", originalPrice: 6195 },
+  { id: 162, name: "Laser cut office wall panel", price: 2759, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/laser-cut-office-wall-panel.jpg", description: "Laser cut office wall panel — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 192, badge: "Limited Edition", originalPrice: 3406 },
+  { id: 163, name: "Minimal wooden quote art", price: 2620, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/minimal-wooden-quote-art.jpg", description: "Minimal wooden quote art — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 285, badge: "New", originalPrice: 3119 },
+  { id: 164, name: "Motivational wooden wall art", price: 3328, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/motivational-wooden-wall-art.jpg", description: "Motivational wooden wall art — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 136, badge: "Limited Edition", originalPrice: 4213 },
+  { id: 165, name: "Nature inspired office art", price: 3071, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/nature-inspired-office-art.jpg", description: "Nature inspired office art — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 111, badge: "Best Seller", originalPrice: 3839 },
+  { id: 166, name: "Premium teak wall sculpture", price: 1878, category: "Office Decor", subcategory: "Office Wall Art", image: "/products/office-decor/office-wall-art/premium-teak-wall-sculpture.jpg", description: "Premium teak wall sculpture — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 97, badge: "New", originalPrice: 2209 },
+  { id: 167, name: "Carved wooden pen stand", price: 4391, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/carved-wooden-pen-stand.jpg", description: "Carved wooden pen stand — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 381, badge: "Trending", originalPrice: 4990 },
+  { id: 168, name: "Geometric teak pen holder", price: 4571, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/geometric-teak-pen-holder.jpg", description: "Geometric teak pen holder — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 387, badge: "New", originalPrice: 5378 },
+  { id: 169, name: "Laser cut pen stand", price: 4283, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/laser-cut-pen-stand.jpg", description: "Laser cut pen stand — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 170, badge: "Limited Edition", originalPrice: 5223 },
+  { id: 170, name: "Minimal wooden pen stand", price: 3020, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/minimal-wooden-pen-stand.jpg", description: "Minimal wooden pen stand — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 247, badge: "New", originalPrice: 3471 },
+  { id: 171, name: "Modern cylindrical pen stand", price: 1326, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/modern-cylindrical-pen-stand.jpg", description: "Modern cylindrical pen stand — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 402, badge: "Trending", originalPrice: 1579 },
+  { id: 172, name: "Premium sheesham pen stand", price: 4275, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/premium-sheesham-pen-stand.jpg", description: "Premium sheesham pen stand — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 426, badge: "Best Seller", originalPrice: 4803 },
+  { id: 173, name: "Rustic wooden desk pen holder", price: 2560, category: "Office Decor", subcategory: "Pen Stands", image: "/products/office-decor/pen-stands/rustic-wooden-desk-pen-holder.jpg", description: "Rustic wooden desk pen holder — premium handcrafted office decor from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 225, badge: "New", originalPrice: 3048 },
+  { id: 174, name: "Rustic Name Art 23", price: 2737, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/1091ce552808b1b89a1f2954c844b2ef.jpg", description: "Rustic Name Art 23 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 312, badge: "Limited Edition", originalPrice: 3601 },
+  { id: 175, name: "Rustic Name Art 24", price: 2919, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/1ea7e33335644b17e8656d3f85f8db98.jpg", description: "Rustic Name Art 24 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 494, badge: "Trending", originalPrice: 3280 },
+  { id: 176, name: "Handcrafted Name Art 25", price: 3834, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/22de42b94313008cd4eaaca91c090f4b.jpg", description: "Handcrafted Name Art 25 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 449, badge: "Trending", originalPrice: 4915 },
+  { id: 177, name: "Rustic Name Art 26", price: 2943, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/89d10517d31df0a36d0473354befdad2.jpg", description: "Rustic Name Art 26 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 460, badge: "Best Seller", originalPrice: 3504 },
+  { id: 178, name: "Elegant Name Art 27", price: 1183, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/930b48a0f8ebceb991fda01de4706a07.jpg", description: "Elegant Name Art 27 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 446, badge: "Limited Edition", originalPrice: 1517 },
+  { id: 179, name: "Carved birthday memory frame", price: 2486, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/carved-birthday-memory-frame.jpg", description: "Carved birthday memory frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 67, badge: "Limited Edition", originalPrice: 3271 },
+  { id: 180, name: "Custom birthday wall art", price: 4783, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/custom-birthday-wall-art.jpg", description: "Custom birthday wall art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 122, badge: "New", originalPrice: 5498 },
+  { id: 181, name: "Laser engraved birthday gift", price: 1710, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/laser-engraved-birthday-gift.jpg", description: "Laser engraved birthday gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 193, badge: "Limited Edition", originalPrice: 1966 },
+  { id: 182, name: "Personalized birthday gift box", price: 2909, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/personalized-birthday-gift-box.jpg", description: "Personalized birthday gift box — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 258, badge: "Best Seller", originalPrice: 3269 },
+  { id: 183, name: "Premium birthday wooden gift", price: 3586, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/premium-birthday-wooden-gift.jpg", description: "Premium birthday wooden gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 265, badge: "Limited Edition", originalPrice: 4170 },
+  { id: 184, name: "Rustic birthday gift set", price: 4635, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/rustic-birthday-gift-set.jpg", description: "Rustic birthday gift set — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 425, badge: "New", originalPrice: 5453 },
+  { id: 185, name: "Wooden birthday keepsake box", price: 2349, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/wooden-birthday-keepsake-box.jpg", description: "Wooden birthday keepsake box — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 381, badge: "Best Seller", originalPrice: 3012 },
+  { id: 186, name: "Wooden birthday name plaque", price: 2626, category: "Personalized Gifts", subcategory: "Birthday Gifts", image: "/products/personalized-gifts/birthday-gifts/wooden-birthday-name-plaque.jpg", description: "Wooden birthday name plaque — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 323, badge: "Trending", originalPrice: 3367 },
+  { id: 187, name: "Branded wooden desk gift", price: 1520, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/branded-wooden-desk-gift.jpg", description: "Branded wooden desk gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 351, badge: "Limited Edition", originalPrice: 1727 },
+  { id: 188, name: "Corporate wooden award plaque", price: 3796, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/corporate-wooden-award-plaque.jpg", description: "Corporate wooden award plaque — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 243, badge: "Trending", originalPrice: 4363 },
+  { id: 189, name: "Custom corporate name plate", price: 3651, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/custom-corporate-name-plate.jpg", description: "Custom corporate name plate — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 330, badge: "New", originalPrice: 4507 },
+  { id: 190, name: "Engraved corporate wooden gift", price: 3497, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/engraved-corporate-wooden-gift.jpg", description: "Engraved corporate wooden gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 279, badge: "New", originalPrice: 4427 },
+  { id: 191, name: "Executive wooden gift set", price: 4291, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/executive-wooden-gift-set.jpg", description: "Executive wooden gift set — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 300, badge: "New", originalPrice: 5048 },
+  { id: 192, name: "Luxury wooden corporate box", price: 3164, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/luxury-wooden-corporate-box.jpg", description: "Luxury wooden corporate box — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 236, badge: "Best Seller", originalPrice: 4109 },
+  { id: 193, name: "Premium corporate gift set", price: 4521, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/premium-corporate-gift-set.jpg", description: "Premium corporate gift set — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 414, badge: "New", originalPrice: 5138 },
+  { id: 194, name: "Premium wooden business gift", price: 1267, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/premium-wooden-business-gift.jpg", description: "Premium wooden business gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 478, badge: "Limited Edition", originalPrice: 1645 },
+  { id: 195, name: "Wooden corporate trophy", price: 2539, category: "Personalized Gifts", subcategory: "Corporate Gifts", image: "/products/personalized-gifts/corporate-gifts/wooden-corporate-trophy.jpg", description: "Wooden corporate trophy — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 468, badge: "Best Seller", originalPrice: 2853 },
+  { id: 196, name: "Anniversary wooden gift set", price: 1288, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/anniversary-wooden-gift-set.jpg", description: "Anniversary wooden gift set — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 61, badge: "New", originalPrice: 1533 },
+  { id: 197, name: "Carved couple love plaque", price: 1035, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/carved-couple-love-plaque.jpg", description: "Carved couple love plaque — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 491, badge: "Limited Edition", originalPrice: 1278 },
+  { id: 198, name: "Custom couple keepsake box", price: 4845, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/custom-couple-keepsake-box.jpg", description: "Custom couple keepsake box — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 184, badge: "Best Seller", originalPrice: 5700 },
+  { id: 199, name: "Interlocking hearts couple gift", price: 3360, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/interlocking-hearts-couple-gift.jpg", description: "Interlocking hearts couple gift — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 374, badge: "Limited Edition", originalPrice: 4200 },
+  { id: 200, name: "Personalized couple wall art", price: 4010, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/personalized-couple-wall-art.jpg", description: "Personalized couple wall art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 470, badge: "Limited Edition", originalPrice: 4951 },
+  { id: 201, name: "Romantic wooden gift box", price: 1561, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/romantic-wooden-gift-box.jpg", description: "Romantic wooden gift box — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 231, badge: "Limited Edition", originalPrice: 1794 },
+  { id: 202, name: "Wooden couple name frame", price: 4110, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/wooden-couple-name-frame.jpg", description: "Wooden couple name frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 132, badge: "Limited Edition", originalPrice: 4893 },
+  { id: 203, name: "Wooden couple photo frame", price: 1351, category: "Personalized Gifts", subcategory: "Couple Gifts", image: "/products/personalized-gifts/couple-gifts/wooden-couple-photo-frame.jpg", description: "Wooden couple photo frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 356, badge: "Limited Edition", originalPrice: 1689 },
+  { id: 204, name: "Rustic Name Art 3", price: 2552, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/d3ee7093b466ba8644174d678b5973d0.jpg", description: "Rustic Name Art 3 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 185, badge: "Trending", originalPrice: 3314 },
+  { id: 205, name: "Rustic Name Art 4", price: 4063, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/dd69e9ef1595d88b984f7cf2d420bf50.jpg", description: "Rustic Name Art 4 — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 227, badge: "Best Seller", originalPrice: 4565 },
+  { id: 206, name: "Carved wooden name sign", price: 4867, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/carved-wooden-name-sign.jpg", description: "Carved wooden name sign — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 58, badge: "Limited Edition", originalPrice: 5659 },
+  { id: 207, name: "Custom wooden name art", price: 3641, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/custom-wooden-name-art.jpg", description: "Custom wooden name art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 243, badge: "New", originalPrice: 4668 },
+  { id: 208, name: "Floral wooden name art", price: 2504, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/floral-wooden-name-art.jpg", description: "Floral wooden name art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 459, badge: "Limited Edition", originalPrice: 2782 },
+  { id: 209, name: "Geometric wooden name art", price: 2879, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/geometric-wooden-name-art.jpg", description: "Geometric wooden name art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 93, badge: "Limited Edition", originalPrice: 3599 },
+  { id: 210, name: "Laser engraved name plaque", price: 1695, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/laser-engraved-name-plaque.jpg", description: "Laser engraved name plaque — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 146, badge: "Trending", originalPrice: 1948 },
+  { id: 211, name: "Modern wooden name plaque", price: 3701, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/modern-wooden-name-plaque.jpg", description: "Modern wooden name plaque — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 464, badge: "Trending", originalPrice: 4459 },
+  { id: 212, name: "Personalized name wall art", price: 2206, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/personalized-name-wall-art.jpg", description: "Personalized name wall art — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 206, badge: "New", originalPrice: 2565 },
+  { id: 213, name: "Premium name art frame", price: 2353, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/premium-name-art-frame.jpg", description: "Premium name art frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 308, badge: "New", originalPrice: 3096 },
+  { id: 214, name: "Rustic wooden name board", price: 4154, category: "Personalized Gifts", subcategory: "Name Art", image: "/products/personalized-gifts/name-art/rustic-wooden-name-board.jpg", description: "Rustic wooden name board — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 131, badge: "New", originalPrice: 4775 },
+  { id: 215, name: "Engraved wooden memory frame", price: 3804, category: "Personalized Gifts", subcategory: "Photo Frame", image: "/products/personalized-gifts/photo-frame/engraved-wooden-memory-frame.jpg", description: "Engraved wooden memory frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 380, badge: "Limited Edition", originalPrice: 4529 },
+  { id: 216, name: "Personalized wooden photo frame", price: 3850, category: "Personalized Gifts", subcategory: "Photo Frame", image: "/products/personalized-gifts/photo-frame/personalized-wooden-photo-frame.jpg", description: "Personalized wooden photo frame — premium handcrafted personalized gifts from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 78, badge: "Limited Edition", originalPrice: 5000 },
+  { id: 217, name: "Modern Home Temples 16", price: 3299, category: "Temples", subcategory: "Home Temples", image: "/products/temples/c40c2d5ca3ec4239674ec0e64cd375a4.jpg", description: "Modern Home Temples 16 — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 275, badge: "New", originalPrice: 4284 },
+  { id: 218, name: "Cnc carved wooden temple", price: 4300, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/cnc-carved-wooden-temple.jpg", description: "Cnc carved wooden temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 71, badge: "Best Seller", originalPrice: 4886 },
+  { id: 219, name: "Floral cnc mandir carving", price: 1630, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/floral-cnc-mandir-carving.jpg", description: "Floral cnc mandir carving — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 442, badge: "Best Seller", originalPrice: 2012 },
+  { id: 220, name: "Geometric cnc temple design", price: 2009, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/geometric-cnc-temple-design.jpg", description: "Geometric cnc temple design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 196, badge: "New", originalPrice: 2257 },
+  { id: 221, name: "Intricate cnc temple panel", price: 3656, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/intricate-cnc-temple-panel.jpg", description: "Intricate cnc temple panel — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 155, badge: "Trending", originalPrice: 4352 },
+  { id: 222, name: "Modern cnc wooden shrine", price: 4706, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/modern-cnc-wooden-shrine.jpg", description: "Modern cnc wooden shrine — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 477, badge: "New", originalPrice: 5409 },
+  { id: 223, name: "Precision cnc mandir design", price: 1937, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/precision-cnc-mandir-design.jpg", description: "Precision cnc mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 124, badge: "New", originalPrice: 2252 },
+  { id: 224, name: "Premium cnc wooden temple", price: 3179, category: "Temples", subcategory: "Cnc Temples", image: "/products/temples/cnc-temples/premium-cnc-wooden-temple.jpg", description: "Premium cnc wooden temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 187, badge: "Limited Edition", originalPrice: 4129 },
+  { id: 225, name: "Bespoke carved mandir", price: 2113, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/bespoke-carved-mandir.jpg", description: "Bespoke carved mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 81, badge: "New", originalPrice: 2374 },
+  { id: 226, name: "Custom cnc temple design", price: 3556, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/custom-cnc-temple-design.jpg", description: "Custom cnc temple design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 390, badge: "Limited Edition", originalPrice: 4087 },
+  { id: 227, name: "Custom designed wooden temple", price: 1420, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/custom-designed-wooden-temple.jpg", description: "Custom designed wooden temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 438, badge: "New", originalPrice: 1690 },
+  { id: 228, name: "Custom laser cut mandir", price: 1982, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/custom-laser-cut-mandir.jpg", description: "Custom laser cut mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 227, badge: "New", originalPrice: 2417 },
+  { id: 229, name: "Handcrafted custom mandir", price: 3734, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/handcrafted-custom-mandir.jpg", description: "Handcrafted custom mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 452, badge: "Limited Edition", originalPrice: 4554 },
+  { id: 230, name: "Luxury custom temple design", price: 1964, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/luxury-custom-temple-design.jpg", description: "Luxury custom temple design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 254, badge: "Trending", originalPrice: 2366 },
+  { id: 231, name: "Made to order wooden temple", price: 1311, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/made-to-order-wooden-temple.jpg", description: "Made to order wooden temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 110, badge: "Limited Edition", originalPrice: 1507 },
+  { id: 232, name: "Personalized wooden shrine", price: 4072, category: "Temples", subcategory: "Custom Temples", image: "/products/temples/custom-temples/personalized-wooden-shrine.jpg", description: "Personalized wooden shrine — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.8, reviewCount: 223, badge: "Limited Edition", originalPrice: 4966 },
+  { id: 233, name: "Carved teak home temple", price: 3624, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/carved-teak-home-temple.jpg", description: "Carved teak home temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 297, badge: "Best Seller", originalPrice: 4072 },
+  { id: 234, name: "Classic wooden home temple", price: 3014, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/classic-wooden-home-temple.jpg", description: "Classic wooden home temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.7, reviewCount: 299, badge: "Trending", originalPrice: 3387 },
+  { id: 235, name: "Compact wooden home temple", price: 3192, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/compact-wooden-home-temple.jpg", description: "Compact wooden home temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 477, badge: "Limited Edition", originalPrice: 4200 },
+  { id: 236, name: "Elegant floor standing mandir", price: 2466, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/elegant-floor-standing-mandir.jpg", description: "Elegant floor standing mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 363, badge: "Best Seller", originalPrice: 2834 },
+  { id: 237, name: "Modern wooden home shrine", price: 1309, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/modern-wooden-home-shrine.jpg", description: "Modern wooden home shrine — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 456, badge: "Limited Edition", originalPrice: 1636 },
+  { id: 238, name: "Ornate wooden puja mandir", price: 1022, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/ornate-wooden-puja-mandir.jpg", description: "Ornate wooden puja mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 169, badge: "New", originalPrice: 1246 },
+  { id: 239, name: "Premium sheesham home mandir", price: 3547, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/premium-sheesham-home-mandir.jpg", description: "Premium sheesham home mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 207, badge: "Trending", originalPrice: 4547 },
+  { id: 240, name: "Traditional wooden mandir", price: 3204, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/traditional-wooden-mandir.jpg", description: "Traditional wooden mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 96, badge: "Best Seller", originalPrice: 3560 },
+  { id: 241, name: "Wall mounted home mandir", price: 2703, category: "Temples", subcategory: "Home Temples", image: "/products/temples/home-temples/wall-mounted-home-mandir.jpg", description: "Wall mounted home mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 162, badge: "Limited Edition", originalPrice: 3072 },
+  { id: 242, name: "Backlit laser cut mandir", price: 4095, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/backlit-laser-cut-mandir.jpg", description: "Backlit laser cut mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.9, reviewCount: 246, badge: "Best Seller", originalPrice: 4601 },
+  { id: 243, name: "Floral laser cut shrine", price: 2834, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/floral-laser-cut-shrine.jpg", description: "Floral laser cut shrine — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 396, badge: "New", originalPrice: 3295 },
+  { id: 244, name: "Geometric laser mandir", price: 1681, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/geometric-laser-mandir.jpg", description: "Geometric laser mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 203, badge: "Best Seller", originalPrice: 2101 },
+  { id: 245, name: "Intricate laser temple panel", price: 3986, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/intricate-laser-temple-panel.jpg", description: "Intricate laser temple panel — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 182, badge: "New", originalPrice: 5245 },
+  { id: 246, name: "Laser cut wooden temple", price: 3428, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/laser-cut-wooden-temple.jpg", description: "Laser cut wooden temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 88, badge: "Best Seller", originalPrice: 4452 },
+  { id: 247, name: "Mandala laser cut mandir", price: 3509, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/mandala-laser-cut-mandir.jpg", description: "Mandala laser cut mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 111, badge: "New", originalPrice: 3899 },
+  { id: 248, name: "Premium laser cut temple", price: 2141, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/premium-laser-cut-temple.jpg", description: "Premium laser cut temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 5, reviewCount: 489, badge: "Trending", originalPrice: 2611 },
+  { id: 249, name: "Shadow play laser temple", price: 1660, category: "Temples", subcategory: "Laser Cut Temples", image: "/products/temples/laser-cut-temples/shadow-play-laser-temple.jpg", description: "Shadow play laser temple — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.2, reviewCount: 459, badge: "New", originalPrice: 2000 },
+  { id: 250, name: "Classic sheesham mandir", price: 1398, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/classic-sheesham-mandir.jpg", description: "Classic sheesham mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 94, badge: "New", originalPrice: 1726 },
+  { id: 251, name: "Contemporary mandir design", price: 2417, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/contemporary-mandir-design.jpg", description: "Contemporary mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 372, badge: "New", originalPrice: 2778 },
+  { id: 252, name: "Floor standing mandir design", price: 4448, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/floor-standing-mandir-design.jpg", description: "Floor standing mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.4, reviewCount: 483, badge: "Trending", originalPrice: 4998 },
+  { id: 253, name: "Luxury corian mandir design", price: 3034, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/luxury-corian-mandir-design.jpg", description: "Luxury corian mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.1, reviewCount: 480, badge: "Best Seller", originalPrice: 3409 },
+  { id: 254, name: "Modern minimalist mandir", price: 1311, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/modern-minimalist-mandir.jpg", description: "Modern minimalist mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 342, badge: "Limited Edition", originalPrice: 1524 },
+  { id: 255, name: "Ornate wooden mandir design", price: 1878, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/ornate-wooden-mandir-design.jpg", description: "Ornate wooden mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4, reviewCount: 226, badge: "Best Seller", originalPrice: 2087 },
+  { id: 256, name: "Premium teak mandir design", price: 2898, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/premium-teak-mandir-design.jpg", description: "Premium teak mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.3, reviewCount: 460, badge: "New", originalPrice: 3534 },
+  { id: 257, name: "Traditional carved mandir", price: 2336, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/traditional-carved-mandir.jpg", description: "Traditional carved mandir — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.5, reviewCount: 407, badge: "Trending", originalPrice: 2748 },
+  { id: 258, name: "Wall panel mandir design", price: 1605, category: "Temples", subcategory: "Mandir Designs", image: "/products/temples/mandir-designs/wall-panel-mandir-design.jpg", description: "Wall panel mandir design — premium handcrafted temples from our Bundi workshop, precision finish and secure packaging.", rating: 4.6, reviewCount: 243, badge: "New", originalPrice: 1824 },
 ];
 
+export const RELATED_CATEGORIES: Record<string, string[]> = {
+  "Home Decor": [
+    "Office Decor",
+    "Lamps",
+    "Home DIY"
+  ],
+  "Lamps": [
+    "Home Decor",
+    "Office Decor",
+    "Home DIY"
+  ],
+  "Temples": [
+    "Home Decor",
+    "Personalized Gifts"
+  ],
+  "Office Decor": [
+    "Home Decor",
+    "Personalized Gifts",
+    "Lamps"
+  ],
+  "Personalized Gifts": [
+    "Home Decor",
+    "Office Decor",
+    "Temples"
+  ],
+  "Home DIY": [
+    "Home Decor",
+    "Lamps"
+  ]
+};
 
+export function getProductByNumericId(id: number): Product | undefined {
+  return products.find((p) => p.id === id);
+}
 
+export function slugToCategoryLabel(slug: string): string | undefined {
+  const map: Record<string, string> = {
+  "home-diy": "Home DIY",
+  "temples": "Temples",
+  "lamps": "Lamps",
+  "home-decor": "Home Decor",
+  "office-decor": "Office Decor",
+  "personalized-gifts": "Personalized Gifts"
+};
+  return map[slug];
+}
 
+export function slugToSubcategoryLabel(slug: string): string {
+  return slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
 
+export function filterProductsByCategoryPath(categoryPath: string): Product[] {
+  const parts = categoryPath.replace(/^\/categories\/?/, "").split("/").filter(Boolean);
+  if (parts.length === 0) return [...products];
 
+  const [categorySlug, subSlug] = parts;
+  const prefix = subSlug
+    ? `/products/${categorySlug}/${subSlug}/`
+    : `/products/${categorySlug}/`;
 
+  return products.filter((p) => {
+    const img = p.image ?? "";
+    if (!img.startsWith(`/products/${categorySlug}/`)) return false;
+    if (subSlug) return img.startsWith(prefix);
+    return true;
+  });
+}
 
-
-
-
-
-
-
-
-
-
-
-
-  // TEMPLES (IDs 1-8)
-  // { 
-  //   id: 1, 
-  //   name: "Premium Corian Backlit Temple", 
-  //   price: 25000, 
-  //   category: "Temples", 
-  //   color: "hsl(36, 30%, 72%)", 
-  //   image: "/temples/1.jpeg",
-  //   description: "A stunning premium corian temple featuring intricate backlit designs. Perfect for modern homes looking for a blend of tradition and contemporary style."
-  // },
-  // { 
-  //   id: 2, 
-  //   name: "Modern CNC Wooden Mandir", 
-  //   price: 18500, 
-  //   category: "Temples", 
-  //   color: "hsl(105, 21%, 45%)", 
-  //   image: "/temples/2.jpeg",
-  //   description: "Crafted with precision CNC machining, this wooden mandir brings warmth and devotion to your living space."
-  // },
-  // { 
-  //   id: 3, 
-  //   name: "Intricate Laser Cut Shrine", 
-  //   price: 15000, 
-  //   category: "Temples", 
-  //   color: "hsl(14, 40%, 60%)", 
-  //   image: "/temples/3.jpeg",
-  //   description: "Beautifully detailed laser-cut shrine that creates mesmerizing shadow patterns when lit from within."
-  // },
-  // { 
-  //   id: 4, 
-  //   name: "Classic Wall Mounted Temple", 
-  //   price: 8500, 
-  //   category: "Temples", 
-  //   color: "hsl(37, 40%, 60%)", 
-  //   image: "/temples/4.jpeg",
-  //   description: "Space-saving wall mounted temple design that doesn't compromise on aesthetic appeal."
-  // },
-  // { 
-  //   id: 5, 
-  //   name: "Elegant Corian Mandir", 
-  //   price: 12500, 
-  //   category: "Temples", 
-  //   color: "hsl(0, 30%, 50%)", 
-  //   image: "/temples/5.jpeg",
-  //   description: "Simple yet elegant corian mandir with smooth finishes and durable construction."
-  // },
-  // { 
-  //   id: 6, 
-  //   name: "Decorative Wooden Temple", 
-  //   price: 21000, 
-  //   category: "Temples", 
-  //   color: "hsl(105, 25%, 38%)", 
-  //   image: "/temples/6.jpeg",
-  //   description: "Traditional design elements meet modern craftsmanship in this decorative wooden temple."
-  // },
-  // { 
-  //   id: 7, 
-  //   name: "Wall Mounted Mandir", 
-  //   price: 17500, 
-  //   category: "Temples", 
-  //   color: "hsl(36, 25%, 65%)", 
-  //   image: "/temples/7.jpeg",
-  //   description: "Compact and beautiful wall mounted mandir ideal for apartments."
-  // },
-  // { 
-  //   id: 8, 
-  //   name: "Designer CNC Shrine", 
-  //   price: 22500, 
-  //   category: "Temples", 
-  //   color: "hsl(14, 50%, 50%)", 
-  //   image: "/temples/8.jpeg",
-  //   description: "Premium designer shrine with custom CNC patterns and rich finish."
-  // },
-
-  // // LAMPS (IDs 101-106)
-  // {
-  //   id: 101,
-  //   name: "Voronoi Wood Table Lamp",
-  //   price: 4500,
-  //   category: "Lamps",
-  //   color: "hsl(30, 40%, 40%)",
-  //   image: "/lamps/Voronoi_Wood_Table_Lamp.jfif",
-  //   description: "Experience the mesmerizing play of light and shadow with our Voronoi Wood Table Lamp. Precision-cut patterns create an organic, nature-inspired glow in any room."
-  // },
-  // {
-  //   id: 102,
-  //   name: "Luminarium Design Lamp",
-  //   price: 3800,
-  //   category: "Lamps",
-  //   color: "hsl(40, 50%, 45%)",
-  //   image: "/lamps/LuminariumDesigns_Etsy_Canada.jfif",
-  //   description: "A masterpiece of geometric precision, this Luminarium lamp serves as both a functional light source and a sophisticated piece of art."
-  // },
-  // {
-  //   id: 103,
-  //   name: "Artistic Laser-Cut Lamp",
-  //   price: 3200,
-  //   category: "Lamps",
-  //   color: "hsl(25, 35%, 50%)",
-  //   image: "/lamps/Cricut_Ideeën.jfif",
-  //   description: "Infuse your space with creativity. This artistic lamp features intricate laser-cut designs that transform light into a visual narrative."
-  // },
-  // {
-  //   id: 104,
-  //   name: "Parametric 3D Design Lamp",
-  //   price: 5500,
-  //   category: "Lamps",
-  //   color: "hsl(20, 45%, 35%)",
-  //   image: "/lamps/Parametric_3D_Models_Design_Explore_Options__BeeGraphy_Market.jfif",
-  //   description: "Futuristic and bold, our Parametric 3D Design Lamp pushes the boundaries of modern decor with its complex, flowing structures."
-  // },
-  // {
-  //   id: 105,
-  //   name: "Modern Accent Lamp",
-  //   price: 2900,
-  //   category: "Lamps",
-  //   color: "hsl(35, 30%, 55%)",
-  //   image: "/lamps/lamps.jfif",
-  //   description: "The perfect finishing touch for your side table. This modern accent lamp provides a warm, inviting ambience for cozy evenings."
-  // },
-  // {
-  //   id: 106,
-  //   name: "DIY Styled Decor Lamp",
-  //   price: 2500,
-  //   category: "Lamps",
-  //   color: "hsl(45, 40%, 60%)",
-  //   image: "/lamps/10_Stylish_Cardboard_DIY_Room_Decor_Ideas_for_Teens.jfif",
-  //   description: "Youthful and vibrant, this lamp brings a stylish DIY aesthetic to your bedroom or workspace without compromising on quality."
-  // },
-  // {
-  //   id: 107,
-  //   name: "DIY Styled Decor Lamp",
-  //   price: 2500,
-  //   category: "Lamps",
-  //   color: "hsl(45, 40%, 60%)",
-  //   image: "/lamps/10_Stylish_Cardboard_DIY_Room_Decor_Ideas_for_Teens.jfif",
-  //   description: "Youthful and vibrant, this lamp brings a stylish DIY aesthetic to your bedroom or workspace without compromising on quality."
-  // },
-  // {
-  //   id: 108,
-  //   name: "DIY Styled Decor Lamp",
-  //   price: 2500,
-  //   category: "Lamps",
-  //   color: "hsl(45, 40%, 60%)",
-  //   image: "/lamps/10_Stylish_Cardboard_DIY_Room_Decor_Ideas_for_Teens.jfif",
-  //   description: "Youthful and vibrant, this lamp brings a stylish DIY aesthetic to your bedroom or workspace without compromising on quality."
-  // },
-
-  // // DECOR & OBJECTS (IDs 201-206)
-  // {
-  //   id: 201,
-  //   name: "Monkey D. Luffy Silhouette Art",
-  //   price: 1800,
-  //   category: "Decor & Objects",
-  //   color: "hsl(0, 70%, 40%)",
-  //   image: "/Decor_and_Objects/Monkey_D_Luffy_One_Piece_Silhouette_2D.jfif",
-  //   description: "Celebrate your love for anime with this premium 2D silhouette of Monkey D. Luffy. A perfect statement piece for any fan's room."
-  // },
-  // {
-  //   id: 202,
-  //   name: "Geometric Precision Wall Art",
-  //   price: 4200,
-  //   category: "Decor & Objects",
-  //   color: "hsl(210, 20%, 30%)",
-  //   image: "/Decor_and_Objects/Unique_Wall_Art_Ideas_–_Instantly_Upgrade_Your_Home_Decor_USA.jfif",
-  //   description: "Upgrade your walls with geometric elegance. This precision-crafted wall art adds depth and modern sophistication to your home office or living room."
-  // },
-  // {
-  //   id: 203,
-  //   name: "Handcrafted Leaf Coasters (Set of 6)",
-  //   price: 1200,
-  //   category: "Decor & Objects",
-  //   color: "hsl(120, 30%, 40%)",
-  //   image: "/Decor_and_Objects/Handcrafted_Leaf_Design_Wooden_Set_Of_6_Tabletop_Coasters_For_Tea_coffee_Cup.jfif",
-  //   description: "Protect your surfaces with style. This set of 6 leaf-designed wooden coasters brings a touch of nature to your dining experience."
-  // },
-  // {
-  //   id: 204,
-  //   name: "360 Art Solution Sculpture",
-  //   price: 5800,
-  //   category: "Decor & Objects",
-  //   color: "hsl(280, 15%, 45%)",
-  //   image: "/Decor_and_Objects/Three_Sixty_Art_Solutions.jfif",
-  //   description: "A comprehensive artistic statement. This 360-degree sculpture is designed to be admired from every angle, showcasing master craftsmanship."
-  // },
-  // {
-  //   id: 205,
-  //   name: "Laser-Cut Storage & Jewelry Box",
-  //   price: 3500,
-  //   category: "Decor & Objects",
-  //   color: "hsl(340, 25%, 50%)",
-  //   image: "/Decor_and_Objects/Archivos_Únicos_de_Corte_Láser_para_Almacenaje_DIY_y_Cajas_de_Joyas.jfif",
-  //   description: "Elegant and functional. This laser-cut box is perfect for storing your jewelry or small keepsakes while adding beauty to your vanity."
-  // },
-  // {
-  //   id: 206,
-  //   name: "Artistic Minimalist Decor",
-  //   price: 2400,
-  //   category: "Decor & Objects",
-  //   color: "hsl(180, 20%, 60%)",
-  //   image: "/Decor_and_Objects/download.jfif",
-  //   description: "Less is more. This minimalist decor piece speaks volumes with its clean lines and artistic silhouette."
-  // },
-  // {
-  //   id: 207,
-  //   name: "Artistic Minimalist Decor",
-  //   price: 2400,
-  //   category: "Decor & Objects",
-  //   color: "hsl(180, 20%, 60%)",
-  //   image: "/Decor_and_Objects/download.jfif",
-  //   description: "Less is more. This minimalist decor piece speaks volumes with its clean lines and artistic silhouette."
-  // },
-  // {
-  //   id: 208,
-  //   name: "Artistic Minimalist Decor",
-  //   price: 2400,
-  //   category: "Decor & Objects",
-  //   color: "hsl(180, 20%, 60%)",
-  //   image: "/Decor_and_Objects/download.jfif",
-  //   description: "Less is more. This minimalist decor piece speaks volumes with its clean lines and artistic silhouette."
-  // },
-  // // PAINTING (IDs 301-303)
-  // {
-  //   id: 301,
-  //   name: "Modern Abstract Canvas",
-  //   price: 3500,
-  //   category: "Painting",
-  //   color: "hsl(200, 30%, 50%)",
-  //   image: "/painting.jfif",
-  //   description: "A vibrant abstract painting that brings life and color to any wall. Hand-painted with premium acrylics."
-  // },
-  // {
-  //   id: 302,
-  //   name: "Traditional Rajasthani Art",
-  //   price: 4800,
-  //   category: "Painting",
-  //   color: "hsl(30, 60%, 40%)",
-  //   image: "/painting.jfif",
-  //   description: "Exquisite traditional art from the heart of Rajasthan, showcasing rich heritage and intricate details."
-  // },
-  // {
-  //   id: 303,
-  //   name: "Contemporary Nature Scene",
-  //   price: 2900,
-  //   category: "Painting",
-  //   color: "hsl(140, 20%, 40%)",
-  //   image: "/painting.jfif",
-  //   description: "Bring the outdoors in with this contemporary nature scene, perfect for creating a calming atmosphere."
-  // },
-  // {
-  //   id: 304,
-  //   name: "Modern Abstract Canvas",
-  //   price: 3500,
-  //   category: "Painting",
-  //   color: "hsl(200, 30%, 50%)",
-  //   image: "/painting.jfif",
-  //   description: "A vibrant abstract painting that brings life and color to any wall. Hand-painted with premium acrylics."
-  // },
-  // {
-  //   id: 305,
-  //   name: "Traditional Rajasthani Art",
-  //   price: 4800,
-  //   category: "Painting",
-  //   color: "hsl(30, 60%, 40%)",
-  //   image: "/painting.jfif",
-  //   description: "Exquisite traditional art from the heart of Rajasthan, showcasing rich heritage and intricate details."
-  // },
-  // {
-  //   id: 306,
-  //   name: "Contemporary Nature Scene",
-  //   price: 2900,
-  //   category: "Painting",
-  //   color: "hsl(140, 20%, 40%)",
-  //   image: "/painting.jfif",
-  //   description: "Bring the outdoors in with this contemporary nature scene, perfect for creating a calming atmosphere."
-  // },
-  // {
-  //   id: 307,
-  //   name: "Modern Abstract Canvas",
-  //   price: 3500,
-  //   category: "Painting",
-  //   color: "hsl(200, 30%, 50%)",
-  //   image: "/painting.jfif",
-  //   description: "A vibrant abstract painting that brings life and color to any wall. Hand-painted with premium acrylics."
-  // },
-  // {
-  //   id: 308,
-  //   name: "Traditional Rajasthani Art",
-  //   price: 4800,
-  //   category: "Painting",
-  //   color: "hsl(30, 60%, 40%)",
-  //   image: "/painting.jfif",
-  //   description: "Exquisite traditional art from the heart of Rajasthan, showcasing rich heritage and intricate details."
-  // }
-
+export function getRecommendedProducts(
+  source: Product | undefined,
+  excludeIds: number[] = [],
+  limit = 8,
+): Product[] {
+  if (!source) return products.filter((p) => !excludeIds.includes(p.id)).slice(0, limit);
+  const exclude = new Set([source.id, ...excludeIds]);
+  const pool = products.filter((p) => !exclude.has(p.id));
+  const sameSub = pool.filter((p) => p.subcategory === source.subcategory && p.category === source.category);
+  const sameCat = pool.filter(
+    (p) => p.category === source.category && p.subcategory !== source.subcategory,
+  );
+  const relatedCats = RELATED_CATEGORIES[source.category] ?? [];
+  const related = pool.filter(
+    (p) => relatedCats.includes(p.category) && p.category !== source.category,
+  );
+  const rest = pool.filter(
+    (p) =>
+      !sameSub.includes(p) &&
+      !sameCat.includes(p) &&
+      !related.includes(p),
+  );
+  return [...sameSub, ...sameCat, ...related, ...rest].slice(0, limit);
+}

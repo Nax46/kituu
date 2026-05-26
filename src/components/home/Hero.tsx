@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Sparkles } from "lucide-react";
 
 const Hero = () => (
   <section className="relative min-h-[88vh] sm:min-h-[92vh] flex items-center overflow-hidden">
@@ -23,25 +22,6 @@ const Hero = () => (
         }}
       />
     </div>
-
-    {/* Floating decor */}
-    <motion.div
-      className="absolute top-[18%] left-[8%] w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-[#fdf9f6]/20 backdrop-blur-sm hidden sm:block"
-      animate={{ y: [0, -12, 0], rotate: [0, 5, 0] }}
-      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-    />
-    <motion.div
-      className="absolute bottom-[25%] right-[10%] w-12 h-12 sm:w-20 sm:h-20 rounded-2xl bg-[#8b1a1a]/20 border border-white/10 backdrop-blur-md"
-      animate={{ y: [0, 10, 0], rotate: [0, -8, 0] }}
-      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-    />
-    <motion.div
-      className="absolute top-[40%] right-[20%] text-[#fdf9f6]/15"
-      animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.1, 1] }}
-      transition={{ duration: 4, repeat: Infinity }}
-    >
-      <Sparkles className="w-8 h-8 sm:w-12 sm:h-12" />
-    </motion.div>
 
     <div className="relative z-10 page-container px-4 sm:px-6 lg:px-8 w-full py-20 flex justify-center text-center">
       <div className="max-w-3xl flex flex-col items-center justify-center">

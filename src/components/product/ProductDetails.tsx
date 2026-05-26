@@ -11,6 +11,7 @@ import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import WishlistHeart from "@/components/WishlistHeart";
 import { cn } from "@/lib/utils";
+import ProductDescriptionBlock from "./ProductDescriptionBlock";
 
 interface ProductDetailsProps {
   product: StoreProduct;
@@ -136,7 +137,7 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
             {product.inStock ? "In Stock, Ready to ship" : "Made to order"}
           </p>
 
-          <p className="text-[#4A2511]/75 font-body leading-relaxed mb-8">{product.description}</p>
+          <ProductDescriptionBlock description={product.description} />
 
           <ul className="space-y-2 mb-8">
             {product.features.map((f) => (

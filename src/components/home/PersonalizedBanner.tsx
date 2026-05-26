@@ -18,7 +18,7 @@ const PersonalizedBanner = () => (
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1a0505]/95 via-[#4a0d0d]/85 to-[#8b1a1a]/55" />
-        <div className="relative z-10 px-6 sm:px-14 py-12 sm:py-16 max-w-2xl mx-auto text-center flex flex-col items-center justify-center">
+        <div className="relative z-10 px-4 md:px-6 lg:px-8 py-12 sm:py-16 max-w-2xl mx-auto text-center flex flex-col items-center justify-center">
           <p className="text-xs tracking-[0.3em] uppercase text-[#fdf9f6]/70 font-body mb-3 text-center">Bespoke Craftsmanship</p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white italic mb-4 leading-tight text-center">
             Create Your Own Wooden Story

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from "react";
 import { toast } from "sonner";
+import { getProductById } from "@/lib/catalog";
 
 export interface CartItem {
   id: string;
@@ -12,7 +13,7 @@ export interface CartItem {
 
 interface CartContextType {
   items: CartItem[];
-  addItem: (item: Omit<CartItem, "qty">, qty?: number) => void;
+  addItem: (item: Omit<CartItem, "qty">, qty?: number, options?: { silent?: boolean }) => void;
   removeItem: (id: string) => void;
   updateQty: (id: string, qty: number) => void;
   isOpen: boolean;
@@ -79,14 +80,28 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const setIsOpenSafe = useCallback((open: boolean) => setIsOpen(open), []);
 
   const addItem = useCallback(
-    (item: Omit<CartItem, "qty">, qty = 1) => {
+    (item: Omit<CartItem, "qty">, qty = 1, options?: { silent?: boolean }) => {
+      const catalogProduct = getProductById(item.id);
+      if (!catalogProduct) {
+        toast.error("Product unavailable");
+        return;
+      }
+
+      const cartItem: Omit<CartItem, "qty"> = {
+        id: catalogProduct.id,
+        name: catalogProduct.name,
+        price: catalogProduct.price,
+        image: catalogProduct.image,
+        originalPrice: catalogProduct.originalPrice,
+      };
+
       setItems((prev) => {
-        const existing = prev.find((i) => i.id === item.id);
+        const existing = prev.find((i) => i.id === cartItem.id);
         const updated = existing
-          ? prev.map((i) => (i.id === item.id ? { ...i, qty: i.qty + qty } : i))
-          : [...prev, { ...item, qty }];
+          ? prev.map((i) => (i.id === cartItem.id ? { ...i, qty: i.qty + qty } : i))
+          : [...prev, { ...cartItem, qty }];
         saveCart(updated);
-        toast.success("Added to cart");
+        if (!options?.silent) toast.success("Added to cart");
         return updated;
       });
       setIsOpen(true);

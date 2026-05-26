@@ -60,7 +60,7 @@ const SiteHero = ({ config }: { config: SitePageConfig }) => (
       className="absolute inset-0 w-full h-full object-cover"
     />
     <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#8b1a1a]/40" />
-    <div className="relative z-10 px-6 sm:px-12 py-10 sm:py-14 max-w-2xl mx-auto text-center flex flex-col items-center">
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-10 sm:py-14 max-w-2xl mx-auto text-center flex flex-col items-center">
       <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">
         {config.hero.eyebrow ?? "OnCanvas, Handcrafted Wooden Art"}
       </p>
@@ -153,7 +153,7 @@ const RelatedSection = ({ config }: { config: SitePageConfig }) => (
 );
 
 const CustomerReviews = ({ config }: { config: SitePageConfig }) => (
-  <section className="py-12 sm:py-16 rounded-3xl bg-[#F9F7F5]/60 px-4 sm:px-8 -mx-4 sm:mx-0 sm:px-10">
+  <section className="py-12 sm:py-16 rounded-3xl bg-[#F9F7F5]/60 px-4 md:px-6 lg:px-8 -mx-4 sm:mx-0">
     <SectionHeader
       eyebrow="Trusted Across India"
       title="Customer Reviews"
@@ -200,7 +200,7 @@ const PremiumCta = ({ config }: { config: SitePageConfig }) => (
   >
     <img src={config.hero.bannerImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
     <div className="absolute inset-0 bg-gradient-to-r from-[#8b1a1a]/95 to-[#4A2511]/85" />
-    <div className="relative z-10 px-8 sm:px-14 py-10 sm:py-12 max-w-2xl">
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-10 sm:py-12 max-w-2xl">
       <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white italic mb-3">
         {config.cta.headline}
       </h2>

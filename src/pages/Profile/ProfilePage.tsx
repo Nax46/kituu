@@ -87,7 +87,7 @@ const ProfilePage = () => {
 
   if (!isAuthenticated || !user) {
     return (
-      <PageLayout meta={meta}>
+      <PageLayout meta={meta} className="min-h-[100dvh] overflow-hidden flex flex-col justify-center">
         <div className="mx-auto max-w-md rounded-2xl border border-[#7E1E1E]/12 bg-white p-8 text-center shadow-sm">
           <User className="mx-auto mb-4 h-12 w-12 text-[#7E1E1E]/40" />
           <h2 className="font-display text-xl font-semibold text-[#4A2511]">Your profile</h2>

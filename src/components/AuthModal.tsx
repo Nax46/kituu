@@ -54,6 +54,17 @@ const AuthModal = () => {
   React.useEffect(() => {
     if (isAuthModalOpen) setAuthTab(authModalTab);
   }, [isAuthModalOpen, authModalTab]);
+
+  React.useEffect(() => {
+    if (isAuthModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isAuthModalOpen]);
   const [showPassword, setShowPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);

@@ -1,21 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORY_GROUPS } from "@/config/navigation";
-
-const CATEGORY_IMAGES: Record<string, string> = {
-  "home-diy":
-    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
-  temples:
-    "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-  lamps:
-    "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
-  "home-decor":
-    "https://images.unsplash.com/photo-1616486338812-3d58e0e9e0c3?auto=format&fit=crop&w=800&q=80",
-  "office-decor":
-    "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-  "personalized-gifts":
-    "https://images.unsplash.com/photo-1518199266791-5375a575a556?auto=format&fit=crop&w=800&q=80",
-};
+import { CATEGORY_IMAGES, PLACEHOLDER_CATEGORY_IMAGE } from "@/lib/categoryImages";
 
 const CategoryCards = () => (
   <section className="py-12 sm:py-16">
@@ -28,33 +14,45 @@ const CategoryCards = () => (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {CATEGORY_GROUPS.map((cat) => {
           const slug = cat.path.replace("/categories/", "");
-          const image = CATEGORY_IMAGES[slug] ?? CATEGORY_IMAGES.temples;
+          const image = CATEGORY_IMAGES[slug] ?? PLACEHOLDER_CATEGORY_IMAGE;
           return (
             <Link
               key={cat.path}
               to={cat.path}
-              className="premium-card-overlay group block min-h-[220px] sm:min-h-[260px]"
+              className="group relative block overflow-hidden rounded-[28px] h-[360px] sm:h-[400px]"
             >
               <img
                 src={image}
                 alt={cat.label}
-                className="absolute inset-0 w-full h-full object-cover object-center"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                onError={(e) => {
+                  e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+                }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/92 via-[#2a1810]/25 to-transparent" />
-              <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6">
-                <div className="flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white italic mb-1 leading-tight">
-                      {cat.label}
-                    </h3>
-                    <p className="type-body text-white/80 text-sm line-clamp-2">
-                      {cat.description}
-                    </p>
-                  </div>
-                  <span className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
-                    <ArrowUpRight className="w-5 h-5" />
-                  </span>
-                </div>
+
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"
+                aria-hidden
+              />
+
+              <div className="absolute bottom-6 sm:bottom-7 left-6 sm:left-7 right-16 z-10">
+                <h2 className="text-[28px] font-serif font-medium text-white tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                  {cat.label}
+                </h2>
+                {cat.description && (
+                  <p className="mt-2 text-[15px] text-white/90 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] font-body">
+                    {cat.description}
+                  </p>
+                )}
+              </div>
+
+              <div
+                className="absolute bottom-6 sm:bottom-7 right-6 sm:right-7 w-12 h-12 rounded-full bg-[#A12A2A] text-white flex items-center justify-center z-10 transition-all duration-300 group-hover:scale-110"
+                aria-hidden
+              >
+                <ArrowUpRight className="w-5 h-5" />
               </div>
             </Link>
           );

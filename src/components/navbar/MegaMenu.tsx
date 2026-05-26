@@ -178,7 +178,7 @@ const MegaMenu = ({ item, isActive }: MegaMenuProps) => {
             <div className="page-container pointer-events-auto">
               <div className="mega-menu-panel overflow-hidden">
                 {item.path && item.variant !== "home" && (
-                  <div className="px-6 sm:px-8 pt-5 pb-0 flex items-center border-b border-[#7E1E1E]/10">
+                  <div className="px-4 md:px-6 lg:px-8 pt-5 pb-0 flex items-center border-b border-[#7E1E1E]/10">
                     <Link
                       to={item.path}
                       className="text-xs font-body uppercase tracking-[0.2em] text-[#4A2511]/55 hover:text-[#7E1E1E] transition-colors py-2"

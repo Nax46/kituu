@@ -24,9 +24,9 @@ const App = () => (
               <Toaster />
               <Sonner />
               <WishlistSelectModal />
-              <QuickViewModal />
               <BrowserRouter>
                 <ScrollToTop />
+                <QuickViewModal />
                 <AppRoutes />
               </BrowserRouter>
             </QuickViewProvider>

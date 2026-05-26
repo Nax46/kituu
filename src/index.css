@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    --brand-primary: #7e1e1e;
-    --brand-primary-hover: #5d1616;
-    --brand-shadow: 126, 30, 30;
+    --brand-primary: #8b1a1a;
+    --brand-primary-hover: #6c1212;
+    --brand-shadow: 139, 26, 26;
 
-    --nav-walnut: #2c1212;
+    --nav-walnut: #2C1212;
     --nav-walnut-deep: #1a1010;
     --nav-cream: #e8d5c4;
     --nav-cream-soft: #fdf9f6;
 
-    --background: 39 45% 92%;
+    --background: 26 58% 98%;
     --foreground: 30 10% 15%;
 
-    --card: 39 40% 90%;
+    --card: 26 58% 96%;
     --card-foreground: 30 10% 15%;
 
-    --popover: 39 45% 92%;
+    --popover: 26 58% 98%;
     --popover-foreground: 30 10% 15%;
 
-    --primary: 0 62% 31%;
-    --primary-foreground: 39 45% 92%;
+    --primary: 0 68% 32%;
+    --primary-foreground: 26 58% 98%;
 
-    --secondary: 0 62% 31%;
-    --secondary-foreground: 39 45% 92%;
+    --secondary: 0 68% 32%;
+    --secondary-foreground: 26 58% 98%;
 
     --muted: 36 30% 80%;
     --muted-foreground: 30 10% 40%;
@@ -37,19 +37,19 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 36 25% 78%;
-    --input: 36 25% 78%;
-    --ring: 0 62% 31%;
+    --border: 36 20% 82%;
+    --input: 36 20% 82%;
+    --ring: 0 68% 32%;
 
     --radius: 0.75rem;
 
     --olive: 105 21% 30%;
-    --olive-foreground: 39 45% 92%;
+    --olive-foreground: 26 58% 98%;
 
     --sand: 36 30% 80%;
     --gold: 37 40% 54%;
-    --parchment: 39 45% 92%;
-    --burgundy: 0 62% 31%;
+    --parchment: 26 58% 98%;
+    --burgundy: 0 68% 32%;
     --terracotta: 14 60% 40%;
     --ink: 30 20% 10%;
 
@@ -69,21 +69,19 @@
     @apply border-border;
   }
 
-  html {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
     overflow-x: hidden;
-    max-width: 100%;
   }
 
   body {
     @apply bg-background text-foreground font-body;
     position: relative;
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-
-  #root {
-    overflow-x: hidden;
-    max-width: 100%;
   }
 
   /* Noise texture overlay */
@@ -148,17 +146,17 @@
 
   .page-container {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     .page-container {
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
   }
 
@@ -217,7 +215,7 @@
   background: linear-gradient(
     90deg,
     #4E3B31 0%,
-    #7D624D 50%,
+    #8b1a1a 50%,
     #4E3B31 100%
   ) !important;
 
@@ -248,9 +246,9 @@
   /* optional premium wood gradient */
   background-image: linear-gradient(
     90deg,
-    #5D1616 0%,
-    #7E1E1E 50%,
-    #5D1616 100%
+    #6c1212 0%,
+    #8b1a1a 50%,
+    #6c1212 100%
   ) !important;
 
   color:#fdf9f6 !important;
@@ -282,11 +280,11 @@
 .nav-bar-solid{
     background: #FDF9F6;
 
-    border-bottom:1px solid rgba(126,30,30,.12);
+    border-bottom:1px solid rgba(139,26,26,.12);
 
     box-shadow:
     0 2px 8px rgba(0,0,0,.06),
-    0 4px 16px rgba(126,30,30,.04);
+    0 4px 16px rgba(139,26,26,.04);
 
     position:sticky;
     top:0;
@@ -310,10 +308,10 @@
 }
 
 .nav-link-premium:hover{
-    color:#7E1E1E;
+    color:#8b1a1a;
 
     text-shadow:
-    0 0 12px rgba(126,30,30,.15);
+    0 0 12px rgba(139,26,26,.15);
 
     transform:translateY(-1px);
 }
@@ -324,7 +322,7 @@
 
 .nav-link-active{
 
-color:#7E1E1E;
+color:#8b1a1a;
 
 font-weight:600;
 }
@@ -347,9 +345,9 @@ transition:.3s;
 
 .nav-icon-btn:hover{
 
-background:rgba(126,30,30,.08);
+background:rgba(139,26,26,.08);
 
-color:#7E1E1E;
+color:#8b1a1a;
 
 transform:translateY(-2px);
 }
@@ -396,7 +394,7 @@ transform:translateY(-2px);
 
 
   .nav-icon-btn:hover {
-    color: #7E1E1E;
+    color: #8b1a1a;
     background-color: rgba(126,30,30,.08);
   }
   .nav-icon-btn:active svg {
@@ -513,6 +511,29 @@ transform:translateY(-2px);
   }
   .auth-modal-form-scroll::-webkit-scrollbar-thumb:hover {
     background-color: rgba(var(--brand-shadow), 0.26);
+  }
+}
+
+@layer components {
+  /* Auth modal: scrollbar only on form area, subtle theme tint */
+  .auth-modal-form-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(126, 30, 30, 0.2) transparent;
+  }
+  .auth-modal-form-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .auth-modal-form-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .auth-modal-form-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(126, 30, 30, 0.14);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .auth-modal-form-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(126, 30, 30, 0.26);
   }
 }
 

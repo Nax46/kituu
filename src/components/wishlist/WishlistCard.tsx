@@ -30,31 +30,31 @@ const WishlistCard = ({ item }: WishlistCardProps) => {
           <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Heart className="w-8 h-8 text-[#7D624D]/20" />
+            <Heart className="w-8 h-8 text-[#8b1a1a]/20" />
           </div>
         )}
       </Link>
       <div className="flex-1 flex flex-col min-w-0">
         <Link to={`/product/${item.productId}`}>
-          <h3 className="font-body text-base sm:text-lg font-semibold text-[#4A2511] hover:text-[#7D624D] transition-colors line-clamp-2">
+          <h3 className="font-body text-base sm:text-lg font-semibold text-[#4A2511] hover:text-[#8b1a1a] transition-colors line-clamp-2">
             {item.name}
           </h3>
         </Link>
-        <p className="font-display text-xl font-bold text-[#7D624D] mt-2">
+        <p className="font-display text-xl font-bold text-[#8b1a1a] mt-2">
           ₹{item.price.toLocaleString("en-IN")}
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-4">
           <button
             type="button"
             onClick={handleAddToCart}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7D624D] text-white text-sm font-semibold font-body hover:bg-[#6B5342] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8b1a1a] text-white text-sm font-semibold font-body hover:bg-[#6c1212] transition-colors"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart
           </button>
           <button
             type="button"
             onClick={() => removeFromAllCollections(item.productId)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#7D624D]/15 text-[#7D624D]/70 text-sm font-body hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#8b1a1a]/15 text-[#8b1a1a]/70 text-sm font-body hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors"
           >
             <Trash2 className="w-4 h-4" /> Remove
           </button>

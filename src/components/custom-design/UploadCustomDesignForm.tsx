@@ -69,7 +69,7 @@ const UploadCustomDesignForm = () => {
                 className={`px-3 py-1.5 rounded-full text-xs font-body font-medium border transition-colors ${
                   preferences.includes(pref)
                     ? "bg-primary text-primary-foreground border-primary"
-                    : "border-[#7D624D]/20 text-[#4A2511]/80 hover:border-primary/40"
+                    : "border-[#8b1a1a]/20 text-[#4A2511]/80 hover:border-primary/40"
                 }`}
               >
                 {pref}

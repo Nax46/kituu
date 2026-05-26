@@ -2,10 +2,10 @@ import { Loader2, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const fieldClass =
-  "w-full h-11 px-4 rounded-xl border border-[#7D624D]/15 bg-white font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full h-11 px-4 rounded-xl border border-[#8b1a1a]/15 bg-white font-body text-sm focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 export const textareaClass =
-  "w-full px-4 py-3 rounded-xl border border-[#7D624D]/15 bg-white font-body text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-primary/35";
+  "w-full px-4 py-3 rounded-xl border border-[#8b1a1a]/15 bg-white font-body text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-primary/35";
 
 export const labelClass = "block text-xs uppercase tracking-wider text-primary/50 font-body mb-1.5";
 
@@ -86,7 +86,7 @@ export function FormSection({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)]", className)}>
+    <section className={cn("rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(139,26,26,0.06)]", className)}>
       <h2 className="font-display text-lg sm:text-xl font-bold text-primary italic mb-4">{title}</h2>
       {children}
     </section>

@@ -11,7 +11,7 @@ const Philosophy = () => {
         </blockquote>
         <p className="font-body text-sm sm:text-base text-sand/70 max-w-2xl mx-auto leading-relaxed">
           Canvas is born from the belief that everyday objects should carry meaning. Each piece is designed in our Bundi studio, 
-          precision CNC and laser cut with care, and finished by artisan hands — merging modern precision with tradition, form with feeling.
+          precision CNC and laser cut with care, and finished by artisan hands, merging modern precision with tradition, form with feeling.
         </p>
       </div>
     </section>

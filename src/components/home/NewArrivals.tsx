@@ -8,7 +8,7 @@ const NewArrivals = () => (
       <SectionHeader
         eyebrow="Just Landed"
         title="New Arrivals"
-        subtitle="Fresh designs from our Bundi workshop — limited batches."
+        subtitle="Fresh designs from our Bundi workshop, in limited batches."
         href="/home/new-arrivals"
       />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">

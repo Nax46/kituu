@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useQuickView } from "@/context/QuickViewContext";
 import { cn } from "@/lib/utils";
+import { onProductImageError } from "@/lib/productImage";
 
 interface ProductCardProps {
   product: MockProduct;
@@ -44,7 +45,8 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
   const handleQuickView = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    openQuickView(product.id);
+    e.nativeEvent.stopImmediatePropagation();
+    openQuickView(String(product.id));
   };
 
   const handleWishlist = (e: React.MouseEvent) => {
@@ -61,9 +63,16 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
   return (
     <article className={cn("product-card-reveal group h-full", className)}>
       <div className="premium-card">
-        <div className="premium-card-media aspect-[3/4] sm:aspect-[4/5]">
+        <div className="relative h-[320px] overflow-hidden rounded-xl bg-[#111] shrink-0">
           <Link to={`/product/${product.id}`} className="block absolute inset-0" aria-label={product.name}>
-            <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              onError={(e) => onProductImageError(e, product.image)}
+            />
           </Link>
 
           <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-1 p-2.5 pointer-events-none">
@@ -166,11 +175,11 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             </div>
           </Link>
 
-          <div className="md:hidden flex gap-2 mt-3 pt-3 border-t border-[#7D624D]/10">
+          <div className="md:hidden flex gap-2 mt-3 pt-3 border-t border-[#8b1a1a]/10">
             <button
               type="button"
               onClick={handleQuickView}
-              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#7D624D]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] min-h-[36px]"
+              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#8b1a1a]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] min-h-[36px]"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               View

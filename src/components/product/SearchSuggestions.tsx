@@ -47,7 +47,7 @@ const SearchSuggestions = ({
     return (
       <div className="p-4 space-y-6">
         <div>
-          <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#7D624D]/45 font-body mb-3">
+          <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/45 font-body mb-3">
             <TrendingUp className="w-3.5 h-3.5" /> Popular searches
           </p>
           <div className="flex flex-wrap gap-2">
@@ -56,7 +56,7 @@ const SearchSuggestions = ({
                 key={term}
                 type="button"
                 onClick={() => onSearchTerm(term)}
-                className="px-3 py-1.5 rounded-full bg-[#7D624D]/5 text-sm font-body text-[#7D624D]/80 hover:bg-[#7D624D]/10 transition-colors"
+                className="px-3 py-1.5 rounded-full bg-[#8b1a1a]/5 text-sm font-body text-[#8b1a1a]/80 hover:bg-[#8b1a1a]/10 transition-colors"
               >
                 {term}
               </button>
@@ -65,7 +65,7 @@ const SearchSuggestions = ({
         </div>
         {recent.length > 0 && (
           <div>
-            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#7D624D]/45 font-body mb-3">
+            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/45 font-body mb-3">
               <Clock className="w-3.5 h-3.5" /> Recent searches
             </p>
             <ul className="space-y-1">
@@ -74,7 +74,7 @@ const SearchSuggestions = ({
                   <button
                     type="button"
                     onClick={() => onSearchTerm(term)}
-                    className="w-full text-left px-3 py-2 rounded-lg text-sm font-body text-[#4A2511]/75 hover:bg-[#7D624D]/5"
+                    className="w-full text-left px-3 py-2 rounded-lg text-sm font-body text-[#4A2511]/75 hover:bg-[#8b1a1a]/5"
                   >
                     {term}
                   </button>
@@ -83,7 +83,7 @@ const SearchSuggestions = ({
             </ul>
           </div>
         )}
-        <p className="text-center text-sm text-[#7D624D]/45 font-body italic pt-2">
+        <p className="text-center text-sm text-[#8b1a1a]/45 font-body italic pt-2">
           Start typing to discover handcrafted wooden pieces
         </p>
       </div>
@@ -93,11 +93,11 @@ const SearchSuggestions = ({
   if (results.length === 0) {
     return (
       <div className="p-10 text-center">
-        <Search className="w-10 h-10 text-[#7D624D]/20 mx-auto mb-3" />
-        <p className="text-sm text-[#7D624D]/60 font-body">
+        <Search className="w-10 h-10 text-[#8b1a1a]/20 mx-auto mb-3" />
+        <p className="text-sm text-[#8b1a1a]/60 font-body">
           No results for &ldquo;{trimmed}&rdquo;
         </p>
-        <p className="text-xs text-[#7D624D]/40 font-body mt-2">Try a popular category above</p>
+        <p className="text-xs text-[#8b1a1a]/40 font-body mt-2">Try a popular category above</p>
       </div>
     );
   }
@@ -109,16 +109,16 @@ const SearchSuggestions = ({
           <button
             type="button"
             onClick={() => onSelect(product.id)}
-            className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#7D624D]/5 transition-colors text-left"
+            className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#8b1a1a]/5 transition-colors text-left"
           >
             <div className="w-12 h-12 rounded-lg bg-[#F9F7F5] overflow-hidden shrink-0">
               <img src={product.image} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-[#4A2511] truncate">{product.name}</p>
-              <p className="text-[10px] text-[#7D624D]/50 uppercase tracking-widest">{product.category}</p>
+              <p className="text-[10px] text-[#8b1a1a]/50 uppercase tracking-widest">{product.category}</p>
             </div>
-            <p className="text-sm font-semibold text-[#7D624D] shrink-0">
+            <p className="text-sm font-semibold text-[#8b1a1a] shrink-0">
               ₹{product.price.toLocaleString("en-IN")}
             </p>
           </button>

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import WishlistHeart from "@/components/WishlistHeart";
+import { onProductImageError } from "@/lib/productImage";
 
 interface ProductCardProps {
   product: Product;
@@ -47,7 +48,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
       price: product.price,
       image: product.image,
     });
-    toast.success("Added to cart");
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
@@ -75,21 +75,15 @@ const ProductCard = ({ product }: ProductCardProps) => {
       onClick={handleNavigateToDetail}
       className="group relative bg-white border border-border/40 hover:shadow-xl transition-all duration-500 rounded-sm p-3 cursor-pointer h-full flex flex-col"
     >
-      <div className="relative aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-[#F9F7F5]">
-        {product.image ? (
-          <img
-            src={product.image}
-            alt={product.name}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : (
-          <div
-            className="absolute inset-0 flex items-center justify-center opacity-20"
-            style={{ backgroundColor: product.color }}
-          >
-            <div className="w-20 h-20 rounded-full blur-2xl" style={{ backgroundColor: product.color }} />
-          </div>
-        )}
+      <div className="relative h-[320px] overflow-hidden rounded-xl bg-[#111] mb-4">
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => onProductImageError(e, product.image)}
+        />
 
         <div className="absolute top-3 right-3 z-10">
           <WishlistHeart isWished={isWished} onClick={handleWishlistClick} size="sm" />

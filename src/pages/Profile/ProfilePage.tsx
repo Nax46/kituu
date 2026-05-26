@@ -18,6 +18,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { getPageMeta } from "@/config/pageRegistry";
 import { useAuth } from "@/context/AuthContext";
 import { authFetch } from "@/lib/api";
+import { MOCK_SAVED_DESIGNS } from "@/lib/mockProfile";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -86,7 +87,7 @@ const ProfilePage = () => {
 
   if (!isAuthenticated || !user) {
     return (
-      <PageLayout meta={meta}>
+      <PageLayout meta={meta} className="min-h-[100dvh] overflow-hidden flex flex-col justify-center">
         <div className="mx-auto max-w-md rounded-2xl border border-[#7E1E1E]/12 bg-white p-8 text-center shadow-sm">
           <User className="mx-auto mb-4 h-12 w-12 text-[#7E1E1E]/40" />
           <h2 className="font-display text-xl font-semibold text-[#4A2511]">Your profile</h2>
@@ -133,19 +134,14 @@ const ProfilePage = () => {
         <motion.aside
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
-          className="h-fit rounded-2xl border border-[#7E1E1E]/12 bg-white p-6 shadow-[0_12px_40px_rgba(126,30,30,0.06)] lg:sticky lg:top-[calc(var(--site-header-height,5.5rem)+1.5rem)]"
+          className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-6 shadow-[0_12px_40px_rgba(139,26,26,0.06)] h-fit lg:sticky lg:top-[calc(var(--site-header-height,5.5rem)+1.5rem)]"
         >
-          <div className="mb-6 flex flex-col items-center text-center">
-            <Avatar className="mb-4 h-24 w-24 border-4 border-[#7E1E1E]/15">
-              <AvatarImage src={user.profile?.avatar} alt={user.name} />
-              <AvatarFallback className="bg-[#7E1E1E] text-lg text-[#FDF9F6]">
-                {initials}
-              </AvatarFallback>
-            </Avatar>
-            <h2 className="font-display text-xl font-bold italic text-[#7E1E1E]">{user.name}</h2>
-            <p className="mt-1 font-body text-xs text-[#4A2511]/65">
-              Member since {formatMemberSince(user.createdAt)}
-            </p>
+          <div className="flex flex-col items-center text-center mb-6">
+            <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-[#8b1a1a]/15 mb-4">
+              <img src={p.avatar} alt={p.name} className="w-full h-full object-cover" />
+            </div>
+            <h2 className="font-display text-xl font-bold text-[#8b1a1a] italic">{p.name}</h2>
+            <p className="text-xs text-[#8b1a1a]/50 font-body mt-1">Member since {p.memberSince}</p>
           </div>
           <div className="mb-6 space-y-3 font-body text-sm text-[#4A2511]">
             {user.email && (
@@ -155,12 +151,13 @@ const ProfilePage = () => {
               </p>
             )}
             <p className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-[#7E1E1E]/50" />
-              {user.mobileNumber}
+              <Mail className="w-4 h-4 text-[#8b1a1a]/40" /> {p.email}
             </p>
-            <p className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7E1E1E]/50" />
-              <span>{location}</span>
+            <p className="flex items-center gap-2">
+              <Phone className="w-4 h-4 text-[#8b1a1a]/40" /> {p.mobile}
+            </p>
+            <p className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#8b1a1a]/40" /> {p.location}
             </p>
           </div>
           <nav className="space-y-1">
@@ -172,8 +169,8 @@ const ProfilePage = () => {
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-body text-sm transition-colors",
                   tab === id
-                    ? "bg-[#7E1E1E] text-white"
-                    : "text-[#4A2511]/80 hover:bg-[#7E1E1E]/8",
+                    ? "bg-[#8b1a1a] text-white"
+                    : "text-[#4A2511]/75 hover:bg-[#8b1a1a]/5",
                 )}
               >
                 <Icon className="h-4 w-4" /> {label}
@@ -208,20 +205,17 @@ const ProfilePage = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-[#7E1E1E]/10 bg-white p-5 transition-shadow hover:shadow-md"
+                  className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 hover:shadow-md transition-shadow"
                 >
-                  <p className="font-body text-xs uppercase tracking-wider text-[#7E1E1E]/50">
+                  <p className="text-xs uppercase tracking-wider text-[#8b1a1a]/45 font-body">
                     {stat.label}
                   </p>
                   {stat.href ? (
-                    <Link
-                      to={stat.href}
-                      className="mt-1 font-display text-2xl font-bold text-[#7E1E1E]"
-                    >
+                    <Link to={stat.href} className="font-display text-2xl font-bold text-[#8b1a1a] mt-1">
                       {stat.value} →
                     </Link>
                   ) : (
-                    <p className="mt-1 font-display text-2xl font-bold text-[#7E1E1E]">{stat.value}</p>
+                    <p className="font-display text-2xl font-bold text-[#8b1a1a] mt-1">{stat.value}</p>
                   )}
                 </div>
               ))}
@@ -232,7 +226,7 @@ const ProfilePage = () => {
             <div className="space-y-4">
               {ordersLoading && (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="h-7 w-7 animate-spin text-[#7E1E1E]/50" />
+                  <Loader2 className="h-8 w-8 animate-spin text-[#8b1a1a]" />
                 </div>
               )}
               {!ordersLoading && orders.length === 0 && (
@@ -282,12 +276,22 @@ const ProfilePage = () => {
           )}
 
           {tab === "designs" && (
-            <div className="rounded-2xl border border-[#7E1E1E]/10 bg-white p-8 text-center">
-              <Palette className="mx-auto mb-4 h-10 w-10 text-[#7E1E1E]/30" />
-              <p className="font-body text-[#4A2511]/75">No saved designs yet.</p>
+            <div className="space-y-4">
+              {MOCK_SAVED_DESIGNS.map((d) => (
+                <div
+                  key={d.id}
+                  className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 flex justify-between items-center"
+                >
+                  <div>
+                    <p className="font-body font-semibold text-[#4A2511]">{d.title}</p>
+                    <p className="text-xs text-[#8b1a1a]/50 font-body">{d.date}</p>
+                  </div>
+                  <span className="text-xs font-bold uppercase text-[#8b1a1a]">{d.status}</span>
+                </div>
+              ))}
               <Link
                 to="/custom-design"
-                className="mt-4 inline-flex items-center gap-2 font-body text-sm font-semibold text-[#7E1E1E] hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#8b1a1a] font-body hover:gap-3 transition-all"
               >
                 Request custom design <ChevronRight className="h-4 w-4" />
               </Link>
@@ -295,12 +299,12 @@ const ProfilePage = () => {
           )}
 
           {tab === "wishlist" && (
-            <div className="rounded-2xl border border-[#7E1E1E]/10 bg-white p-8 text-center">
-              <Heart className="mx-auto mb-4 h-12 w-12 text-[#7E1E1E]/25" />
-              <p className="mb-4 font-body text-[#4A2511]/75">View and manage your saved products</p>
+            <div className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-8 text-center">
+              <Heart className="w-12 h-12 text-[#8b1a1a]/25 mx-auto mb-4" />
+              <p className="font-body text-[#4A2511]/70 mb-4">View and manage your saved products</p>
               <Link
                 to="/wishlist"
-                className="inline-flex rounded-xl bg-[#7E1E1E] px-6 py-3 font-body text-sm font-semibold text-white"
+                className="inline-flex px-6 py-3 rounded-xl bg-[#8b1a1a] text-white font-body font-semibold text-sm"
               >
                 Open Wishlist
               </Link>
@@ -308,28 +312,22 @@ const ProfilePage = () => {
           )}
 
           {tab === "settings" && (
-            <div className="space-y-3 rounded-2xl border border-[#7E1E1E]/10 bg-white p-6">
-              <Link
-                to="/account?tab=profile"
-                className="flex w-full items-center justify-between border-b border-[#7E1E1E]/8 py-3 font-body text-sm text-[#4A2511] hover:text-[#7E1E1E]"
-              >
-                Edit profile
-                <ChevronRight className="h-4 w-4 text-[#7E1E1E]/30" />
-              </Link>
-              <Link
-                to="/account?tab=address"
-                className="flex w-full items-center justify-between border-b border-[#7E1E1E]/8 py-3 font-body text-sm text-[#4A2511] hover:text-[#7E1E1E]"
-              >
-                Delivery address
-                <ChevronRight className="h-4 w-4 text-[#7E1E1E]/30" />
-              </Link>
-              <Link
-                to="/account?tab=security"
-                className="flex w-full items-center justify-between py-3 font-body text-sm text-[#4A2511] hover:text-[#7E1E1E]"
-              >
-                Change password
-                <ChevronRight className="h-4 w-4 text-[#7E1E1E]/30" />
-              </Link>
+            <div className="rounded-2xl border border-[#8b1a1a]/10 bg-white p-6 space-y-4">
+              {["Edit profile", "Change password", "Notification preferences", "Privacy"].map(
+                (item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className="w-full flex items-center justify-between py-3 border-b border-[#8b1a1a]/8 last:border-0 text-left font-body text-sm text-[#4A2511] hover:text-[#8b1a1a]"
+                  >
+                    {item}
+                    <ChevronRight className="w-4 h-4 text-[#8b1a1a]/30" />
+                  </button>
+                ),
+              )}
+              <p className="text-xs text-[#8b1a1a]/40 font-body pt-2">
+                Settings sync with your account when backend is connected.
+              </p>
             </div>
           )}
         </motion.div>

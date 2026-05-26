@@ -1,4 +1,4 @@
-/** Blog articles and sections — frontend only */
+/** Blog articles and sections, frontend only */
 
 export type BlogSectionId =
   | "latest"
@@ -66,7 +66,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "6 min read",
     author: "OnCanvas Studio",
     content: [
-      "Natural wood introduces warmth that paint alone cannot replicate. Start with one statement wall piece — a forest panel or geometric triptych — then echo its tone in smaller accents.",
+      "Natural wood introduces warmth that paint alone cannot replicate. Start with one statement wall piece, a forest panel or geometric triptych, then echo its tone in smaller accents.",
       "Pair matte wood with soft textiles: linen throws, cream cushions, and a single brass or copper accent. Avoid mixing too many wood species in one view; two complementary tones are ideal.",
       "Lighting matters. A wooden table lamp with a warm bulb anchors evening gatherings. Keep overhead light dimmable so grain detail remains visible after sunset.",
     ],
@@ -75,7 +75,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "choosing-wooden-wall-art-size",
     title: "How to Choose the Right Size for Wooden Wall Art",
     excerpt:
-      "Proportion rules, viewing distance, and furniture alignment — a practical guide for statement panels.",
+      "Proportion rules, viewing distance, and furniture alignment, a practical guide for statement panels.",
     date: "May 10, 2026",
     category: "Decor Ideas",
     section: "decor-ideas",
@@ -84,7 +84,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "5 min read",
     author: "OnCanvas Studio",
     content: [
-      "For sofas, aim for art that spans roughly two-thirds of the furniture width. Center at eye level — typically 57–60 inches from the floor to the middle of the piece.",
+      "For sofas, aim for art that spans roughly two-thirds of the furniture width. Center at eye level, typically 57–60 inches from the floor to the middle of the piece.",
       "In dining areas, align art with the table rather than the full wall. Narrow vertical pieces suit entryways; wide horizontal panels suit media walls.",
       "When in doubt, paper templates on the wall help you visualize before ordering custom sizes from our workshop.",
     ],
@@ -93,7 +93,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "cnc-wood-care-guide",
     title: "Caring for CNC-Carved Wooden Decor",
     excerpt:
-      "Dust gently, avoid direct sun, and maintain finish — keep handcrafted pieces beautiful for years.",
+      "Dust gently, avoid direct sun, and maintain finish, keep handcrafted pieces beautiful for years.",
     date: "May 02, 2026",
     category: "DIY & Care",
     section: "diy",
@@ -111,7 +111,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "trending-minimal-wood-clocks",
     title: "Trending Now: Minimal Wooden Clocks",
     excerpt:
-      "Quiet dials and slim profiles dominate 2026 interiors — why collectors love less noise, more grain.",
+      "Quiet dials and slim profiles dominate 2026 interiors, why collectors love less noise, more grain.",
     date: "April 28, 2026",
     category: "Trending",
     section: "trending-designs",
@@ -122,14 +122,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content: [
       "Minimal clocks strip away numerals and excess ornament so wood grain becomes the hero. Dot markers and single-hand designs suit bedrooms and studios.",
       "Teak and walnut remain favorites for their contrast against cream and grey walls. Silent sweep movements are essential for sleep spaces.",
-      "Pair a minimal clock with one shelf and a single lamp — the trio creates balance without visual competition.",
+      "Pair a minimal clock with one shelf and a single lamp, the trio creates balance without visual competition.",
     ],
   },
   {
     slug: "personalized-gifts-that-last",
     title: "Personalized Wooden Gifts That Last a Lifetime",
     excerpt:
-      "Name art, photo frames, and anniversary boards — meaningful gifts crafted to order in Bundi.",
+      "Name art, photo frames, and anniversary boards, meaningful gifts crafted to order in Bundi.",
     date: "April 20, 2026",
     category: "Latest",
     section: "latest",
@@ -147,7 +147,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "office-wood-accents-productivity",
     title: "Office Wood Accents That Elevate Focus",
     excerpt:
-      "Desk organizers, motivational panels, and pen stands — professional spaces with artisan character.",
+      "Desk organizers, motivational panels, and pen stands, professional spaces with artisan character.",
     date: "April 12, 2026",
     category: "Home Styling",
     section: "styling-tips",
@@ -165,7 +165,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "diy-floating-shelf-install",
     title: "DIY: Installing Floating Wooden Shelves Safely",
     excerpt:
-      "Stud finding, level alignment, and weight limits — mount shelves securely on plaster or brick.",
+      "Stud finding, level alignment, and weight limits, mount shelves securely on plaster or brick.",
     date: "April 05, 2026",
     category: "DIY & Care",
     section: "diy",
@@ -183,7 +183,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "festival-season-wood-decor",
     title: "Festival Season: Decorating with Handcrafted Wood",
     excerpt:
-      "Mandala panels, warm lamps, and gift-ready frames — celebrate with pieces made to endure beyond the season.",
+      "Mandala panels, warm lamps, and gift-ready frames, celebrate with pieces made to endure beyond the season.",
     date: "March 28, 2026",
     category: "Trending",
     section: "trending-designs",
@@ -194,7 +194,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content: [
       "Festival decor should feel meaningful, not disposable. Wooden mandala and quote panels return year after year.",
       "Layer warm light with wooden lamps rather than plastic string lights alone. The combination feels premium and calm.",
-      "Gift personalized frames and name boards early — workshop lead times extend during peak festival weeks.",
+      "Gift personalized frames and name boards early, workshop lead times extend during peak festival weeks.",
     ],
   },
 ];

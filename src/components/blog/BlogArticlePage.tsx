@@ -14,11 +14,11 @@ const BlogArticlePage = () => {
   const article = slug ? getArticleBySlug(slug) : undefined;
   const relatedProducts = getFeaturedProducts().slice(0, 4);
 
+  usePageTitle(article ? `${article.title} | OnCanvas Blog` : "Blog | OnCanvas");
+
   if (!article) {
     return <NotFound />;
   }
-
-  usePageTitle(`${article.title} | OnCanvas Blog`);
 
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">
@@ -80,14 +80,14 @@ const BlogArticlePage = () => {
 
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#7D624D] font-body hover:gap-3 transition-all"
+            className="inline-flex items-center gap-2 mt-12 text-sm font-semibold text-[#8b1a1a] font-body hover:gap-3 transition-all"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
         </div>
       </article>
 
-      <section className="page-container px-4 sm:px-6 lg:px-8 py-12 border-t border-[#7D624D]/10">
+      <section className="page-container px-4 sm:px-6 lg:px-8 py-12 border-t border-[#8b1a1a]/10">
         <SectionHeader
           eyebrow="Shop The Story"
           title="Related Products"

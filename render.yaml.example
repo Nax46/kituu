@@ -1,0 +1,41 @@
+# =============================================================================
+# RENDER DEPLOYMENT (commented until you finish setup)
+# Rename to render.yaml and uncomment sections when ready.
+# Tell your developer/agent to enable these when Render is configured.
+# =============================================================================
+#
+# services:
+#   - type: web
+#     name: aryans-art-api
+#     env: node
+#     rootDir: server
+#     buildCommand: npm install && npm run build
+#     startCommand: npm start
+#     envVars:
+#       - key: NODE_ENV
+#         value: production
+#       - key: PORT
+#         value: 10000
+#       - key: MONGO_URI
+#         sync: false
+#       - key: JWT_SECRET
+#         sync: false
+#       - key: CLIENT_URL
+#         sync: false
+#       - key: RAZORPAY_KEY_ID
+#         sync: false
+#       - key: RAZORPAY_KEY_SECRET
+#         sync: false
+#       - key: RESEND_API_KEY
+#         sync: false
+#       - key: ADMIN_EMAIL
+#         sync: false
+#
+#   - type: web
+#     name: aryans-art-frontend
+#     env: static
+#     buildCommand: npm install && npm run build
+#     staticPublishPath: dist
+#     envVars:
+#       - key: VITE_API_URL
+#         value: https://aryans-art-api.onrender.com/api

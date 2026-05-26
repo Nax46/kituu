@@ -1,31 +1,119 @@
+/**
+ * Legacy Express backend (MongoDB + auth email alerts).
+ * Primary API lives in /server (TypeScript). Use: npm run server:dev
+ *
+ * --- Render deployment (commented until setup) ---
+ * 1. Create a Web Service on Render, root directory: backend
+ * 2. Build: npm install
+ * 3. Start: node server.js
+ * 4. Set env: MONGODB_URI, PORT, JWT_SECRET, EMAIL_USER, EMAIL_PASS
+ * 5. In frontend .env set: VITE_API_URL=https://your-service.onrender.com/api
+ */
+
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const nodemailer = require("nodemailer");
 
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    // Uncomment when Render frontend is ready:
+    // process.env.CLIENT_URL,
+  ].filter(Boolean),
+  credentials: true,
+}));
 
 app.use(express.json());
 
-mongoose.connect(process.env.MONGODB_URI)
-.then(() => {
-    console.log("MongoDB Connected");
-})
-.catch((err) => {
-    console.log(err);
+// Email Validation Regex
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Mail Setup
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
 });
 
+app.get("/health", (_req, res) => {
+  res.json({ success: true, status: "ok" });
+});
 
-// Routes
+// API Route for Admin Email Notification
+app.post("/send-user-details", async (req, res) => {
+  const { name, email, phone } = req.body;
+
+  // Empty Field Validation
+  if (!name || !email || !phone) {
+    return res.status(400).json({
+      success: false,
+      message: "All fields are required",
+    });
+  }
+
+  // Email Validation
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid Email",
+    });
+  }
+
+  try {
+    // Send Email
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      // Admin Email
+      to: process.env.EMAIL_USER,
+      subject: "New User Registered",
+      html: `
+        <div style="font-family: Arial; padding:20px;">
+          <h2 style="color:blue;">
+            New Website User
+          </h2>
+          <hr>
+          <p><b>Name:</b> ${name}</p>
+          <p><b>Email:</b> ${email}</p>
+          <p><b>Phone:</b> ${phone}</p>
+        </div>
+      `,
+    });
+
+    res.json({
+      success: true,
+      message: "Mail Sent Successfully",
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      success: false,
+      message: "Mail Failed",
+    });
+  }
+});
+
+if (process.env.MONGODB_URI) {
+  mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => console.log("MongoDB Connected"))
+    .catch((err) => console.log("MongoDB error:", err.message));
+} else {
+  console.warn("MONGODB_URI not set. Auth routes may fail until configured.");
+}
+
 app.use("/api/auth", require("./routes/auth"));
 
-
-app.listen(process.env.PORT, () => {
-
-  console.log(`Server Running On ${process.env.PORT}`);
-
+// Render: bind to 0.0.0.0 in production
+app.listen(PORT, () => {
+  console.log(`Legacy backend running on port ${PORT}`);
 });

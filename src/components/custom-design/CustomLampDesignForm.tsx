@@ -45,7 +45,7 @@ const CustomLampDesignForm = () => {
                 "px-4 py-3 rounded-xl border text-sm font-body font-medium text-left transition-colors",
                 lampType === type
                   ? "border-primary bg-primary/8 text-primary"
-                  : "border-[#7D624D]/15 hover:border-primary/30",
+                  : "border-[#8b1a1a]/15 hover:border-primary/30",
               )}
             >
               {type}

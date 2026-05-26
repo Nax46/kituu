@@ -20,7 +20,7 @@ interface MobileMenuProps {
 }
 
 const itemLinkClass =
-  "block py-3 px-4 text-sm font-body text-[#4A2511] hover:text-[#7E1E1E] hover:bg-[#7E1E1E]/8 transition-colors duration-200 rounded-lg";
+  "block py-3 px-4 text-sm font-body text-[#4A2511] hover:text-[#8b1a1a] hover:bg-[#8b1a1a]/8 transition-colors duration-200 rounded-lg";
 
 const AccordionSection = ({
   title,
@@ -35,22 +35,22 @@ const AccordionSection = ({
   children: React.ReactNode;
   depth?: number;
 }) => (
-  <div className={cn(depth > 0 && "ml-2 border-l border-[#7E1E1E]/15")}>
+  <div className={cn(depth > 0 && "ml-2 border-l border-[#8b1a1a]/15")}>
     <button
       type="button"
       onClick={onToggle}
       className={cn(
         "flex items-center justify-between w-full py-3 pr-4 text-left font-body transition-colors duration-200 rounded-lg",
         depth === 0
-          ? "text-[#4A2511] font-semibold pl-4 hover:text-[#7E1E1E] hover:bg-[#7E1E1E]/8"
-          : "text-[#4A2511]/90 text-sm pl-6 hover:text-[#7E1E1E] hover:bg-[#7E1E1E]/8",
+          ? "text-[#4A2511] font-semibold pl-4 hover:text-[#8b1a1a] hover:bg-[#8b1a1a]/8"
+          : "text-[#4A2511]/90 text-sm pl-6 hover:text-[#8b1a1a] hover:bg-[#8b1a1a]/8",
       )}
       aria-expanded={open}
     >
       <span>{title}</span>
       <ChevronDown
         className={cn(
-          "w-4 h-4 text-[#7E1E1E]/55 shrink-0 transition-transform duration-200",
+          "w-4 h-4 text-[#8b1a1a]/55 shrink-0 transition-transform duration-200",
           open && "rotate-180",
         )}
       />
@@ -94,7 +94,7 @@ const MobileCategoryGroup = ({
       <Link
         to={group.path}
         onClick={onClose}
-        className="block py-2.5 pl-10 pr-4 text-xs uppercase tracking-wider text-[#7E1E1E] font-medium font-body rounded-lg hover:bg-[#7E1E1E]/8 transition-colors duration-200"
+        className="block py-2.5 pl-10 pr-4 text-xs uppercase tracking-wider text-[#8b1a1a] font-medium font-body rounded-lg hover:bg-[#8b1a1a]/8 transition-colors duration-200"
       >
         View all {group.label}
       </Link>
@@ -128,7 +128,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
           <Link
             to={item.path}
             onClick={onClose}
-            className="block py-2.5 pl-8 pr-4 text-xs uppercase tracking-wider text-[#7E1E1E] font-medium font-body rounded-lg hover:bg-[#7E1E1E]/8 transition-colors duration-200"
+            className="block py-2.5 pl-8 pr-4 text-xs uppercase tracking-wider text-[#8b1a1a] font-medium font-body rounded-lg hover:bg-[#8b1a1a]/8 transition-colors duration-200"
           >
             All Categories
           </Link>
@@ -159,7 +159,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
         <Link
           to={item.path}
           onClick={onClose}
-          className="block py-2.5 pl-8 pr-4 text-xs uppercase tracking-wider text-[#7E1E1E] font-medium font-body rounded-lg hover:bg-[#7E1E1E]/8 transition-colors duration-200"
+          className="block py-2.5 pl-8 pr-4 text-xs uppercase tracking-wider text-[#8b1a1a] font-medium font-body rounded-lg hover:bg-[#8b1a1a]/8 transition-colors duration-200"
         >
           View all
         </Link>
@@ -201,7 +201,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
       <div
         className={cn(
           "absolute top-0 right-0 flex h-[100dvh] w-[min(100%,min(340px,100vw))] flex-col",
-          "bg-[#FDF9F6] border-l border-[#7E1E1E]/12",
+          "bg-[#FDF9F6] border-l border-[#8b1a1a]/12",
           "shadow-[-12px_0_40px_rgba(26,14,8,0.15)]",
           "animate-slide-in-right",
         )}
@@ -209,8 +209,8 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
         aria-modal="true"
         aria-label="Mobile navigation"
       >
-        <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#7E1E1E]/12 shrink-0 safe-area-top">
-          <span className="font-display text-lg font-bold text-[#7E1E1E] italic">Menu</span>
+        <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#8b1a1a]/12 shrink-0 safe-area-top">
+          <span className="font-display text-lg font-bold text-[#8b1a1a] italic">Menu</span>
           <button
             type="button"
             onClick={onClose}
@@ -231,20 +231,20 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
               }}
               className={cn(itemLinkClass, "flex items-center gap-2.5 w-full text-left font-medium mb-1")}
             >
-              <Search className="w-4 h-4 shrink-0 text-[#7E1E1E]" />
+              <Search className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
               Search products
             </button>
           )}
 
           <nav className="space-y-0.5">
             {TOP_NAV.map((item) => (
-              <div key={item.id} className="border-b border-[#7E1E1E]/10 last:border-0 pb-1">
+              <div key={item.id} className="border-b border-[#8b1a1a]/10 last:border-0 pb-1">
                 <MobileNavSection item={item} onClose={onClose} />
               </div>
             ))}
           </nav>
 
-          <div className="mt-3 pt-3 px-1 border-t border-[#7E1E1E]/12 space-y-0.5">
+          <div className="mt-3 pt-3 px-1 border-t border-[#8b1a1a]/12 space-y-0.5">
             <Link to="/home/new-arrivals" onClick={onClose} className={itemLinkClass}>
               New Arrivals
             </Link>
@@ -256,10 +256,10 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
               }}
               className={cn(itemLinkClass, "flex items-center gap-2 w-full text-left")}
             >
-              <Heart className="w-4 h-4 shrink-0 text-[#7E1E1E]" />
+              <Heart className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
               Wishlist
               {totalItemCount > 0 && (
-                <span className="ml-auto bg-[#7E1E1E] text-[#FDF9F6] text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="ml-auto bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold px-1.5 py-0.5 rounded-full" >
                   {totalItemCount}
                 </span>
               )}
@@ -268,7 +268,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
               Cart
             </Link>
             <Link to="/profile" onClick={onClose} className={cn(itemLinkClass, "flex items-center gap-2")}>
-              <User className="w-4 h-4 shrink-0 text-[#7E1E1E]" />
+              <User className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
               Profile
             </Link>
             {isAuthenticated ? (
@@ -281,7 +281,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
                   }}
                   className={cn(itemLinkClass, "flex items-center gap-2 w-full text-left")}
                 >
-                  <Package className="w-4 h-4 shrink-0 text-[#7E1E1E]" />
+                  <Package className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
                   My Orders
                 </button>
                 <button
@@ -292,7 +292,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
                   }}
                   className={cn(itemLinkClass, "flex items-center gap-2 w-full text-left")}
                 >
-                  <Settings className="w-4 h-4 shrink-0 text-[#7E1E1E]" />
+                  <Settings className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
                   Settings
                 </button>
               </>

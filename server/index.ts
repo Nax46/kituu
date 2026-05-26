@@ -11,6 +11,8 @@ import authRouter from './routes/auth';
 import paymentRouter from './routes/payment';
 import wishlistRouter from './routes/wishlist';
 import userOrdersRouter from './routes/userOrders';
+import newsletterRouter from './routes/newsletter';
+import contactRouter from './routes/contact';
 
 import connectDB from './lib/db';
 
@@ -34,8 +36,11 @@ const allowedOrigins = [
   'http://127.0.0.1:8080',
   'https://www.oncanvas.in',
   'https://oncanvas.in',
-  'https://aryan-sart-production.up.railway.app'
-];
+  'https://aryan-sart-production.up.railway.app',
+  // Uncomment when Render frontend is live:
+  // process.env.CLIENT_URL,
+  // 'https://your-app.onrender.com',
+].filter(Boolean) as string[];
 
 const corsOptions = {
   origin: function (origin: string | undefined, callback: any) {
@@ -80,6 +85,8 @@ app.use('/api/auth', authRouter);
 app.use('/api/payment', paymentRouter);
 app.use('/api/wishlists', wishlistRouter);
 app.use('/api/user-orders', userOrdersRouter);
+app.use('/api/newsletter', newsletterRouter);
+app.use('/api/contact', contactRouter);
 
 // Export the app for Vercel Serverless Functions
 export default app;

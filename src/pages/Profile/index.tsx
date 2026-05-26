@@ -1,1 +1,3 @@
-export { default } from "./ProfilePage";
+import { createPlaceholderPage } from "@/lib/createPlaceholderPage";
+
+export default createPlaceholderPage("/profile");

@@ -37,17 +37,17 @@ const ProductListingPage = ({
         animate={{ opacity: 1, y: 0 }}
         className="mb-8 sm:mb-10"
       >
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#7D624D] italic">{title}</h1>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#8b1a1a] italic">{title}</h1>
         {subtitle && (
           <p className="mt-2 text-sm text-[#4A2511]/65 font-body max-w-2xl">{subtitle}</p>
         )}
-        <p className="mt-3 text-xs font-body text-[#7D624D]/50">{products.length} products</p>
+        <p className="mt-3 text-xs font-body text-[#8b1a1a]/50">{products.length} products</p>
       </motion.header>
 
       <button
         type="button"
         onClick={() => setMobileFilters((v) => !v)}
-        className="lg:hidden flex items-center gap-2 mb-4 px-4 py-2.5 rounded-xl border border-[#7D624D]/15 text-sm font-body text-[#7D624D]"
+        className="lg:hidden flex items-center gap-2 mb-4 px-4 py-2.5 rounded-xl border border-[#8b1a1a]/15 text-sm font-body text-[#8b1a1a]"
       >
         <SlidersHorizontal className="w-4 h-4" /> Filters & Sort
       </button>
@@ -65,8 +65,8 @@ const ProductListingPage = ({
         />
 
         {products.length === 0 ? (
-          <div className="flex-1 py-20 text-center rounded-2xl border border-dashed border-[#7D624D]/20">
-            <p className="font-display text-xl text-[#7D624D]/60 italic">No products match your filters</p>
+          <div className="flex-1 py-20 text-center rounded-2xl border border-dashed border-[#8b1a1a]/20">
+            <p className="font-display text-xl text-[#8b1a1a]/60 italic">No products match your filters</p>
           </div>
         ) : (
           <div className="flex-1 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

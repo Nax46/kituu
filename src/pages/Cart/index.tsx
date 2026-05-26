@@ -1,1 +1,3 @@
-export { default } from "./CartPage";
+import { createPlaceholderPage } from "@/lib/createPlaceholderPage";
+
+export default createPlaceholderPage("/cart");

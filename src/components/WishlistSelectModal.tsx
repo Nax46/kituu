@@ -61,7 +61,7 @@ const WishlistSelectModal = () => {
         onClick={closeSelectModal}
       />
 
-      {/* Bottom sheet — Flipkart-style */}
+      {/* Bottom sheet, Flipkart-style */}
       <div className="fixed bottom-0 left-0 right-0 z-[90] animate-in slide-in-from-bottom duration-300">
         <div className="mx-auto max-w-lg bg-background rounded-t-2xl shadow-2xl border border-border/60 overflow-hidden">
           {/* Handle bar */}

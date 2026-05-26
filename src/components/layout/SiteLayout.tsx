@@ -13,12 +13,12 @@ const SiteLayout = () => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden max-w-[100vw]">
+    <div className="min-h-[100dvh] bg-background flex flex-col overflow-x-hidden max-w-[100vw]">
       <RouteLoadingBar />
       <FixedSiteHeader />
       <HeaderSpacer />
       <main className="flex-1 w-full">
-        <div className="page-container py-8 sm:py-10 lg:py-12">
+        <div className="w-full max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
           <AnimatePresence mode="wait">
             <PageTransition key={location.pathname}>
               <Outlet />

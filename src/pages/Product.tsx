@@ -8,7 +8,6 @@ import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import AuthModal from "@/components/AuthModal";
 import ProductRecommendations from "@/components/ProductRecommendations";
-import QuickViewModal from "@/components/product/QuickViewModal";
 import ProductDetails from "@/components/product/ProductDetails";
 import { getProductById } from "@/lib/catalog";
 import { usePageTitle } from "@/components/layout/usePageTitle";
@@ -25,8 +24,8 @@ const ProductPage = () => {
         <FixedSiteHeader />
         <HeaderSpacer />
         <div className="pt-8">
-        <p className="font-display text-xl text-[#7D624D] mb-4">Product not found</p>
-        <Link to="/" className="text-[#7D624D] font-body underline">
+        <p className="font-display text-xl text-[#8b1a1a] mb-4">Product not found</p>
+        <Link to="/" className="text-[#8b1a1a] font-body underline">
           Back to home
         </Link>
         </div>
@@ -48,7 +47,6 @@ const ProductPage = () => {
       <CartDrawer />
       <WishlistDrawer />
       <AuthModal />
-      <QuickViewModal />
     </div>
   );
 };

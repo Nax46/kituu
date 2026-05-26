@@ -73,7 +73,7 @@ const PersonalizedWoodenArtForm = () => {
                       "px-4 py-3 rounded-xl border text-left text-sm transition-colors",
                       fontId === f.id
                         ? "border-primary bg-primary/8 text-primary font-semibold"
-                        : "border-[#7D624D]/15 hover:border-primary/30",
+                        : "border-[#8b1a1a]/15 hover:border-primary/30",
                     )}
                   >
                     <span className={f.className}>{f.label}</span>
@@ -90,7 +90,7 @@ const PersonalizedWoodenArtForm = () => {
         </FormSection>
 
         <FormSection title="Preview">
-          <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-[#F3EDE8] to-[#E8D5C4]/40 border border-[#7D624D]/15 flex flex-col items-center justify-center p-6 text-center">
+          <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-[#F3EDE8] to-[#E8D5C4]/40 border border-[#8b1a1a]/15 flex flex-col items-center justify-center p-6 text-center">
             <p className="text-[10px] uppercase tracking-widest text-primary/45 font-body mb-3">
               {material} · {color}
             </p>

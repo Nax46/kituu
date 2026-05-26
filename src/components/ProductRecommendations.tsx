@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
-import { products, type Product } from "@/lib/data";
+import { getProductByNumericId, getRecommendedProducts, type Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -10,18 +10,14 @@ import { useIsMobile } from "@/hooks/use-mobile";
 const VISIBLE_AT_ONCE = 5;
 const SLIDE_SIZE = `${100 / VISIBLE_AT_ONCE}%`;
 
-function getRecommendations(currentId: number): Product[] {
-  const current = products.find((p) => p.id === currentId);
-  const others = products.filter((p) => p.id !== currentId);
-  if (!current) return others;
-
-  const sameCategory = others.filter((p) => p.category === current.category);
-  const otherCategories = others.filter((p) => p.category !== current.category);
-  return [...sameCategory, ...otherCategories];
+function getRecommendations(currentId: string | number): Product[] {
+  const numericId = typeof currentId === "string" ? Number(currentId) : currentId;
+  const current = getProductByNumericId(numericId);
+  return getRecommendedProducts(current, [numericId], 12);
 }
 
 interface ProductRecommendationsProps {
-  currentProductId: number;
+  currentProductId: string | number;
 }
 
 const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProps) => {
@@ -151,8 +147,8 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
         </h2>
         <p className="text-sm font-body text-muted-foreground max-w-md mx-auto leading-relaxed">
           {isMobile
-            ? "Swipe to see more — five pieces at a time."
-            : "Five at a time — swipe, arrow keys, or buttons for the rest."}
+            ? "Swipe to see more, five pieces at a time."
+            : "Five at a time, swipe, arrow keys, or buttons for the rest."}
         </p>
       </div>
 

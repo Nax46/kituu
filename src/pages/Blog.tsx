@@ -80,7 +80,7 @@ const Blog = () => {
               <article key={post.id} className="premium-card group cursor-pointer">
                 <div className="premium-card-media aspect-[4/3]">
                   <img src={post.image} alt={post.title} loading="lazy" />
-                  <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 border border-[#7D624D]/10">
+                  <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-white/95 border border-[#8b1a1a]/10">
                     <span className="type-eyebrow normal-case tracking-wider text-primary mb-0">
                       {post.category}
                     </span>
@@ -117,7 +117,7 @@ const Blog = () => {
           </div>
           
           <div className="mt-20 flex justify-center">
-            <button className="type-btn px-8 py-3 border border-[#7D624D]/20 text-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2">
+            <button className="type-btn px-8 py-3 border border-[#8b1a1a]/20 text-primary rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2">
               Load More Articles
             </button>
           </div>

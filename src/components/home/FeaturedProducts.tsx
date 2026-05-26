@@ -6,7 +6,7 @@ const FeaturedProducts = () => {
   const products = getFeaturedProducts();
 
   return (
-    <section id="featured" className="py-12 sm:py-16 bg-[#F9F7F5]/50">
+    <section id="featured" className="py-12 sm:py-16 bg-[#fdf9f6]/80">
       <div className="page-container">
         <SectionHeader
           eyebrow="Curated Selection"

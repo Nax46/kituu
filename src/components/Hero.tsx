@@ -23,7 +23,7 @@ const Hero = () => (
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: '0.4s' }}>
         <a
           href="#arrivals"
-          className="px-8 py-3 bg-[#7D624D] text-white font-body text-sm tracking-wider uppercase rounded-lg hover:bg-[#7D624D]/90 transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 duration-300"
+          className="px-8 py-3 bg-[#8b1a1a] text-white font-body text-sm tracking-wider uppercase rounded-lg hover:bg-[#8b1a1a]/90 transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 duration-300"
         >
           Explore Collection
         </a>

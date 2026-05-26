@@ -14,6 +14,7 @@ import {
   isSubcategoryPath,
   type CategoryPageConfig,
 } from "@/lib/categoryCatalogData";
+import { PLACEHOLDER_CATEGORY_IMAGE } from "@/lib/categoryImages";
 import {
   getFeaturedForPath,
   getRecommendedForPath,
@@ -50,8 +51,8 @@ const CategoryHero = ({ config }: { config: CategoryPageConfig }) => (
       alt=""
       className="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#7D624D]/40" />
-    <div className="relative z-10 px-5 sm:px-10 lg:px-12 py-8 sm:py-12 max-w-2xl">
+    <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#8b1a1a]/40" />
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-12 max-w-2xl mx-auto text-center flex flex-col items-center">
       <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">
         {config.hero.eyebrow ?? "Handcrafted Collection"}
       </p>
@@ -81,7 +82,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
       <SectionHeader
         eyebrow="Explore Styles"
         title="Shop by Subcategory"
-        subtitle={`Choose a ${group.label.toLowerCase()} style — each collection is crafted in our Bundi workshop.`}
+        subtitle={`Choose a ${group.label.toLowerCase()} style, each collection is crafted in our Bundi workshop.`}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         {group.children.map((child) => {
@@ -89,7 +90,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
           const image = getSubcategoryImage(parentSlug, slug);
           const description =
             child.description ??
-            `Handcrafted ${child.label.toLowerCase()} — premium wood finishes and precision detailing.`;
+            `Handcrafted ${child.label.toLowerCase()}, premium wood finishes and precision detailing.`;
 
           return (
             <div key={child.path}>
@@ -98,7 +99,14 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
                 className="premium-card group flex flex-col h-full overflow-hidden"
               >
                 <div className="premium-card-media aspect-[16/10]">
-                  <img src={image} alt="" />
+                  <img
+                    src={image}
+                    alt={child.label}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+                    }}
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/75 via-[#2a1810]/15 to-transparent" />
                   <span className="absolute bottom-3 left-3 right-3 font-display text-lg font-bold text-white italic z-10">
                     {child.label}
@@ -121,7 +129,7 @@ const SubcategoryCards = ({ parentPath }: { parentPath: string }) => {
 };
 
 const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
-  <section className="py-10 sm:py-12 rounded-2xl sm:rounded-3xl bg-[#F9F7F5]/60 px-4 sm:px-8 lg:px-10">
+  <section className="py-10 sm:py-12 rounded-2xl sm:rounded-3xl bg-[#F9F7F5]/60 px-4 md:px-6 lg:px-8">
     <SectionHeader
       eyebrow="Trusted Across India"
       title="Customer Reviews"
@@ -131,9 +139,9 @@ const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
       {config.reviews.map((t) => (
         <div
           key={t.name}
-          className="relative rounded-2xl border border-[#7D624D]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(125,98,77,0.06)]"
+          className="relative rounded-2xl border border-[#8b1a1a]/10 bg-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(139,26,26,0.06)]"
         >
-          <Quote className="w-7 h-7 text-[#7D624D]/12 absolute top-5 right-5" />
+          <Quote className="w-7 h-7 text-[#8b1a1a]/12 absolute top-5 right-5" />
           <div className="flex gap-0.5 mb-3">
             {Array.from({ length: t.rating }).map((_, j) => (
               <Star key={j} className="w-4 h-4 fill-amber-500 text-amber-500" />
@@ -141,12 +149,12 @@ const CustomerReviews = ({ config }: { config: CategoryPageConfig }) => (
           </div>
           <p className="font-body text-[#4A2511]/80 text-sm leading-relaxed mb-5">{t.review}</p>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7D624D] to-[#4A2511] flex items-center justify-center text-white font-display text-xs font-bold">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8b1a1a] to-[#4A2511] flex items-center justify-center text-white font-display text-xs font-bold">
               {t.initials}
             </div>
             <div>
               <p className="font-body font-semibold text-[#4A2511] text-sm">{t.name}</p>
-              <p className="text-[11px] text-[#7D624D]/50 font-body">{t.location}</p>
+              <p className="text-[11px] text-[#8b1a1a]/50 font-body">{t.location}</p>
             </div>
           </div>
         </div>
@@ -162,15 +170,15 @@ const PremiumCta = ({ config }: { config: CategoryPageConfig }) => (
       alt=""
       className="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div className="absolute inset-0 bg-gradient-to-r from-[#7D624D]/95 to-[#4A2511]/85" />
-    <div className="relative z-10 px-6 sm:px-12 py-8 sm:py-10 max-w-2xl">
+    <div className="absolute inset-0 bg-gradient-to-r from-[#8b1a1a]/95 to-[#4A2511]/85" />
+    <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-10 max-w-2xl">
       <h2 className="font-display text-xl sm:text-3xl font-bold text-white italic mb-2 sm:mb-3">
         {config.cta.headline}
       </h2>
       <p className="text-white/85 font-body text-sm sm:text-base mb-5 sm:mb-6">{config.cta.subtext}</p>
       <Link
         to={config.cta.buttonPath}
-        className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-white text-[#7D624D] font-body font-semibold text-sm rounded-xl hover:bg-[#F9F7F5] transition-all hover:-translate-y-0.5 shadow-lg min-h-[44px]"
+        className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-white text-[#8b1a1a] font-body font-semibold text-sm rounded-xl hover:bg-[#F9F7F5] transition-all hover:-translate-y-0.5 shadow-lg min-h-[44px]"
       >
         {config.cta.buttonLabel}
         <ArrowRight className="w-4 h-4" />
@@ -184,7 +192,7 @@ const CategoriesOverview = () => (
     <SectionHeader
       eyebrow="Browse By Craft"
       title="Shop Categories"
-      subtitle="Six curated families of premium wooden decor — each with dedicated subcollections."
+      subtitle="Six curated families of premium wooden decor, each with dedicated subcollections."
     />
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       {CATEGORY_GROUPS.map((group) => (
@@ -193,7 +201,7 @@ const CategoriesOverview = () => (
           className="premium-card p-5 sm:p-6"
         >
           <Link to={group.path} className="block group">
-            <h3 className="font-display text-lg sm:text-xl font-bold text-[#7D624D] italic mb-2 group-hover:text-[#6B5342] transition-colors">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#8b1a1a] italic mb-2 group-hover:text-[#6c1212] transition-colors">
               {group.label}
             </h3>
             {group.description && (
@@ -205,7 +213,7 @@ const CategoriesOverview = () => (
               <li key={child.path}>
                 <Link
                   to={child.path}
-                  className="text-sm font-body text-[#7D624D]/70 hover:text-[#7D624D] flex items-center gap-1.5 transition-colors py-0.5"
+                  className="text-sm font-body text-[#8b1a1a]/70 hover:text-[#8b1a1a] flex items-center gap-1.5 transition-colors py-0.5"
                 >
                   <ArrowRight className="w-3 h-3 opacity-50 shrink-0" />
                   {child.label}
@@ -236,14 +244,14 @@ const ProductSections = ({
         <SectionHeader
           eyebrow="Curated Selection"
           title="Featured Products"
-          subtitle={`${featured.length} handcrafted pieces — precision CNC detailing and premium wood finishes from Bundi.`}
+          subtitle={`${featured.length} handcrafted pieces, precision CNC detailing and premium wood finishes from Bundi.`}
         />
         <ProductGrid products={featured} />
       </section>
     )}
 
     {trending.length > 0 && (
-      <section className="py-6 sm:py-8 border-t border-[#7D624D]/8">
+      <section className="py-6 sm:py-8 border-t border-[#8b1a1a]/8">
         <SectionHeader
           eyebrow="Collector Favorites"
           title="Trending Products"
@@ -254,7 +262,7 @@ const ProductSections = ({
     )}
 
     {recommended.length > 0 && (
-      <section className="py-6 sm:py-8 border-t border-[#7D624D]/8">
+      <section className="py-6 sm:py-8 border-t border-[#8b1a1a]/8">
         <SectionHeader
           eyebrow="Picked For You"
           title="Recommended Products"
@@ -279,7 +287,7 @@ const CategoryCatalogPage = ({ path }: CategoryCatalogPageProps) => {
 
   const featured = getFeaturedForPath(path, 12);
   const trending = getTrendingForPath(path, 4);
-  const recommended = getRecommendedForPath(path, 4);
+  const recommended = getRecommendedForPath(path, 8);
 
   return (
     <div className="w-full">

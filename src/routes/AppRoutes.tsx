@@ -8,6 +8,7 @@ import CategoryPage from "@/pages/CategoryPage";
 import BlogPage from "@/pages/Blog/index";
 import BlogArticlePage from "@/components/blog/BlogArticlePage";
 import AccountPage from "@/pages/Account";
+import SearchResults from "@/pages/SearchResults";
 import NotFound from "@/pages/NotFound";
 import { PLACEHOLDER_ROUTES } from "./placeholderRoutes";
 import { SITE_PATH_ALIASES } from "@/lib/siteCatalogData";
@@ -20,6 +21,7 @@ const AppRoutes = () => (
 
     <Route path="/product/:id" element={<ProductPage />} />
     <Route path="/category/:id" element={<CategoryPage />} />
+    <Route path="/search" element={<SearchResults />} />
     <Route path="/account" element={<AccountPage />} />
 
     <Route element={<SiteLayout />}>

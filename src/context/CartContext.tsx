@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from "react";
 import { toast } from "sonner";
 import { getProductById } from "@/lib/catalog";
+import { useAuth } from "@/context/AuthContext";
 
 export interface CartItem {
   id: string;
@@ -63,11 +64,11 @@ export const useCart = () => {
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated, isLoading, openAuthModal } = useAuth();
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [promoCode, setPromoCode] = useState("");
   const [promoDiscount, setPromoDiscount] = useState(0);
-
   useEffect(() => {
     setItems(loadCart());
   }, []);
@@ -77,10 +78,35 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     saveCart(next);
   }, []);
 
-  const setIsOpenSafe = useCallback((open: boolean) => setIsOpen(open), []);
+  useEffect(() => {
+    if (isLoading) return;
+    if (!isAuthenticated) {
+      if (items.length > 0) persist([]);
+      setIsOpen(false);
+      setPromoDiscount(0);
+      setPromoCode("");
+    }
+  }, [isAuthenticated, isLoading, items.length, persist]);
+
+  const requireAuth = useCallback(() => {
+    if (isAuthenticated) return true;
+    toast.info("Please log in to use your cart");
+    openAuthModal("login");
+    return false;
+  }, [isAuthenticated, openAuthModal]);
+
+  const setIsOpenSafe = useCallback(
+    (open: boolean) => {
+      if (open && !requireAuth()) return;
+      setIsOpen(open);
+    },
+    [requireAuth],
+  );
 
   const addItem = useCallback(
     (item: Omit<CartItem, "qty">, qty = 1, options?: { silent?: boolean }) => {
+      if (!requireAuth()) return;
+
       const catalogProduct = getProductById(item.id);
       if (!catalogProduct) {
         toast.error("Product unavailable");
@@ -106,11 +132,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
       setIsOpen(true);
     },
-    [],
+    [requireAuth],
   );
 
   const removeItem = useCallback(
     (id: string) => {
+      if (!requireAuth()) return;
       setItems((prev) => {
         const updated = prev.filter((i) => i.id !== id);
         saveCart(updated);
@@ -118,11 +145,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return updated;
       });
     },
-    [],
+    [requireAuth],
   );
 
   const updateQty = useCallback(
     (id: string, qty: number) => {
+      if (!requireAuth()) return;
       if (qty < 1) {
         removeItem(id);
         return;
@@ -133,14 +161,15 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return updated;
       });
     },
-    [removeItem],
+    [removeItem, requireAuth],
   );
 
   const clearCart = useCallback(() => {
+    if (!requireAuth()) return;
     persist([]);
     setPromoDiscount(0);
     setPromoCode("");
-  }, [persist]);
+  }, [persist, requireAuth]);
 
   const subtotal = useMemo(() => items.reduce((s, i) => s + i.price * i.qty, 0), [items]);
   const shipping = useMemo(() => (subtotal === 0 ? 0 : subtotal >= 5000 ? 0 : 199), [subtotal]);

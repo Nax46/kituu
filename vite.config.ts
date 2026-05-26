@@ -4,11 +4,20 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  publicDir: "public",
   server: {
     host: "::",
     port: 8080,
     hmr: {
       overlay: false,
+    },
+  },
+  preview: {
+    // Serve public/ files (sitemap.xml, robots.txt) before SPA fallback in local preview
+    headers: {
+      "/sitemap.xml": {
+        "Content-Type": "application/xml; charset=utf-8",
+      },
     },
   },
   plugins: [react()].filter(Boolean),

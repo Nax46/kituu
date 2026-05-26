@@ -69,21 +69,19 @@
     @apply border-border;
   }
 
-  html {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
     overflow-x: hidden;
-    max-width: 100%;
   }
 
   body {
     @apply bg-background text-foreground font-body;
     position: relative;
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-
-  #root {
-    overflow-x: hidden;
-    max-width: 100%;
   }
 
   /* Noise texture overlay */

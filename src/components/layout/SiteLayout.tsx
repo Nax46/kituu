@@ -13,7 +13,7 @@ const SiteLayout = () => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden max-w-[100vw]">
+    <div className="min-h-[100dvh] bg-background flex flex-col overflow-x-hidden max-w-[100vw]">
       <RouteLoadingBar />
       <FixedSiteHeader />
       <HeaderSpacer />

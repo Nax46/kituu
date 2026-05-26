@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Heart, ShoppingBag, Star, Minus, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -16,6 +17,7 @@ const QuickViewModal = () => {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [qty, setQty] = useState(1);
   const wished = product ? isInWishlist(product.id) : false;
+  const isOpen = Boolean(productId && product);
 
   useEffect(() => {
     if (productId && !product) {
@@ -24,18 +26,18 @@ const QuickViewModal = () => {
   }, [productId, product, closeQuickView]);
 
   useEffect(() => {
-    if (productId && product) {
+    if (isOpen) {
       document.body.style.overflow = "hidden";
       setQty(1);
     } else {
-      document.body.style.overflow = "";
+      document.body.style.overflow = "auto";
     }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = "auto";
     };
-  }, [productId, product]);
+  }, [isOpen]);
 
-  if (!productId || !product) {
+  if (!isOpen || !product) {
     return null;
   }
 
@@ -63,14 +65,14 @@ const QuickViewModal = () => {
     });
   };
 
-  return (
+  const modal = (
     <AnimatePresence>
       <motion.div
         key="quick-view-backdrop"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
         onClick={closeQuickView}
         role="presentation"
       >
@@ -80,7 +82,7 @@ const QuickViewModal = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 8 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-[0_32px_80px_rgba(139,26,26,0.25)] border border-[#8b1a1a]/10"
+          className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl z-[10000] bg-white shadow-[0_32px_80px_rgba(139,26,26,0.25)] border border-[#8b1a1a]/10"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-view-title"
@@ -207,6 +209,8 @@ const QuickViewModal = () => {
       </motion.div>
     </AnimatePresence>
   );
+
+  return createPortal(modal, document.body);
 };
 
 export default QuickViewModal;

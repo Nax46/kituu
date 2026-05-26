@@ -33,7 +33,7 @@ const CustomDesignHub = () => (
     <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[280px] sm:min-h-[360px] mb-8 sm:mb-10">
       <img src={HERO_BANNER} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#8b1a1a]/45" />
-      <div className="relative z-10 px-5 sm:px-10 lg:px-12 py-10 sm:py-14 max-w-2xl">
+      <div className="relative z-10 px-4 md:px-6 lg:px-8 py-10 sm:py-14 max-w-2xl">
         <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">
           Bespoke Workshop · Bundi
         </p>
@@ -109,7 +109,7 @@ const SubPageHero = ({ path }: { path: string }) => {
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#8b1a1a]/40" />
-      <div className="relative z-10 px-5 sm:px-10 py-8 sm:py-12 max-w-2xl">
+      <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-12 max-w-2xl">
         <p className="text-[10px] tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-2">
           {copy.eyebrow}
         </p>

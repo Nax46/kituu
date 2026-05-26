@@ -82,7 +82,7 @@ const ContactHero = ({ path }: { path: string }) => {
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#8b1a1a]/45" />
-      <div className="relative z-10 px-5 sm:px-10 py-8 sm:py-12 max-w-2xl">
+      <div className="relative z-10 px-4 md:px-6 lg:px-8 py-8 sm:py-12 max-w-2xl">
         <p className="text-[10px] tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-2">
           OnCanvas Workshop
         </p>

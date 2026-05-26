@@ -104,6 +104,8 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const next = items.filter((i) => i.productId !== item.productId);
         persist(next);
         toast.success("Removed from wishlist");
+      } else if (items.some((i) => i.productId === item.productId)) {
+        return;
       } else {
         const next = [
           ...items,
@@ -132,9 +134,15 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [removeFromAllCollections],
   );
 
-  const openSelectModal = useCallback((item: PendingWishlistItem) => {
-    toggleWishlist(item);
-  }, [toggleWishlist]);
+  const openSelectModal = useCallback(
+    (item: PendingWishlistItem) => {
+      if (isInWishlist(item.productId)) return;
+      const next = [...items, { ...item, addedAt: new Date().toISOString() }];
+      persist(next);
+      toast.success("Added to wishlist");
+    },
+    [items, isInWishlist, persist],
+  );
 
   const closeSelectModal = useCallback(() => {
     setSelectModalOpen(false);
@@ -144,11 +152,16 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const addToCollections = useCallback(
     async (_collectionIds: string[], item: PendingWishlistItem) => {
       if (!isInWishlist(item.productId)) {
-        toggleWishlist(item);
+        const next = [
+          ...items,
+          { ...item, addedAt: new Date().toISOString() },
+        ];
+        persist(next);
+        toast.success("Added to wishlist");
       }
       closeSelectModal();
     },
-    [isInWishlist, toggleWishlist, closeSelectModal],
+    [isInWishlist, items, persist, closeSelectModal],
   );
 
   const createCollection = useCallback(async (name: string) => {

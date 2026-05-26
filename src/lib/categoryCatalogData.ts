@@ -1,6 +1,7 @@
 /** Category & subcategory page content, hero, reviews, related collections, CTA */
 
 import { CATEGORY_GROUPS } from "@/config/navigation";
+import { getSubcategoryCoverImage } from "@/lib/categoryImages";
 import type {
   CategoryHero,
   CategoryPageConfig,
@@ -313,14 +314,5 @@ export function getCategoryGroupForPath(path: string) {
 }
 
 export function getSubcategoryImage(parentSlug: string, childSlug: string): string {
-  const variants = [
-    BANNERS[parentSlug],
-    "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1563861826100-9cb518e86a24?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
-  ].filter(Boolean) as string[];
-  const idx = childSlug.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % variants.length;
-  return variants[idx] ?? BANNERS.categories;
+  return getSubcategoryCoverImage(parentSlug, childSlug);
 }

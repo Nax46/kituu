@@ -6,6 +6,7 @@ import {
   type ProductBadge,
 } from "@/lib/data";
 import { getProductsForPagePath } from "@/lib/categoryProducts";
+import { rankProductsBySearch, type SearchOptions } from "@/lib/search";
 
 export type { ProductBadge };
 
@@ -155,14 +156,14 @@ export function filterAndSortProducts(
   return list;
 }
 
-export function searchProducts(query: string): StoreProduct[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return [];
-  return CATALOG.filter(
-    (p) =>
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.subcategory?.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q),
-  ).slice(0, 12);
+export function searchProducts(query: string, options?: SearchOptions): StoreProduct[] {
+  return rankProductsBySearch(CATALOG, query, { limit: options?.limit ?? 12 });
+}
+
+export function searchAllProducts(query: string): StoreProduct[] {
+  return rankProductsBySearch(CATALOG, query);
+}
+
+export function countSearchResults(query: string): number {
+  return rankProductsBySearch(CATALOG, query).length;
 }

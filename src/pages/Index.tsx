@@ -14,6 +14,7 @@ import CustomOrderForm from "@/components/CustomOrderForm";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import AuthModal from "@/components/AuthModal";
+
 const Index = () => {
   return (
     <div className="min-h-[100dvh] bg-background overflow-x-hidden">

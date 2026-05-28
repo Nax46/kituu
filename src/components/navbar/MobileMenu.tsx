@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Heart, Package, Search, Settings, User, X } from "lucide-react";
+import { ChevronDown, Heart, Package, Search, Settings, ShoppingBag, User, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   TOP_NAV,
@@ -9,6 +9,7 @@ import {
   type NavLeaf,
 } from "@/config/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
@@ -173,6 +174,7 @@ const MobileNavSection = ({ item, onClose }: { item: TopNavItem; onClose: () => 
 
 const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
   const { isAuthenticated, openAuthModal } = useAuth();
+  const { count: cartCount, setIsOpen: setCartOpen } = useCart();
   const { totalItemCount, setIsOpen: setWishlistOpen } = useWishlist();
   const navigate = useNavigate();
 
@@ -236,6 +238,47 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
             </button>
           )}
 
+          <div className="grid grid-cols-2 gap-2 mb-3 px-1">
+            <button
+              type="button"
+              onClick={() => {
+                setWishlistOpen(true);
+                onClose();
+              }}
+              className={cn(
+                itemLinkClass,
+                "flex items-center justify-center gap-2 py-3.5 font-semibold border border-[#8b1a1a]/15 bg-white/60",
+              )}
+            >
+              <Heart className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
+              Wishlist
+              {totalItemCount > 0 && (
+                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                  {totalItemCount > 99 ? "99+" : totalItemCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCartOpen(true);
+                onClose();
+              }}
+              className={cn(
+                itemLinkClass,
+                "flex items-center justify-center gap-2 py-3.5 font-semibold border border-[#8b1a1a]/15 bg-white/60",
+              )}
+            >
+              <ShoppingBag className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
+              Cart
+              {cartCount > 0 && (
+                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </button>
+          </div>
+
           <nav className="space-y-0.5">
             {TOP_NAV.map((item) => (
               <div key={item.id} className="border-b border-[#8b1a1a]/10 last:border-0 pb-1">
@@ -247,25 +290,6 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
           <div className="mt-3 pt-3 px-1 border-t border-[#8b1a1a]/12 space-y-0.5">
             <Link to="/home/new-arrivals" onClick={onClose} className={itemLinkClass}>
               New Arrivals
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setWishlistOpen(true);
-                onClose();
-              }}
-              className={cn(itemLinkClass, "flex items-center gap-2 w-full text-left")}
-            >
-              <Heart className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
-              Wishlist
-              {totalItemCount > 0 && (
-                <span className="ml-auto bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold px-1.5 py-0.5 rounded-full" >
-                  {totalItemCount}
-                </span>
-              )}
-            </button>
-            <Link to="/cart" onClick={onClose} className={itemLinkClass}>
-              Cart
             </Link>
             <Link to="/profile" onClick={onClose} className={cn(itemLinkClass, "flex items-center gap-2")}>
               <User className="w-4 h-4 shrink-0 text-[#8b1a1a]" />

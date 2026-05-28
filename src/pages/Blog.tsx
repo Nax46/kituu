@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Search, CalendarDays, Clock3, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { usePageTitle } from "@/components/layout/usePageTitle";
 import { BLOG_ARTICLES, BLOG_SECTIONS } from "@/lib/blogData";
-import { fetchBlogs } from "@/lib/blogApi";
 import { cn } from "@/lib/utils";
 
 const POSTS_PER_PAGE = 6;
@@ -15,22 +14,17 @@ const Blog = () => {
   const [query, setQuery] = useState("");
   const [activeSection, setActiveSection] = useState<"all" | (typeof BLOG_SECTIONS)[number]["id"]>("all");
   const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
-  const [blogs, setBlogs] = useState(BLOG_ARTICLES);
-
-  useEffect(() => {
-    fetchBlogs().then(setBlogs);
-  }, []);
 
   const allCategories = useMemo(
-    () => Array.from(new Set(blogs.map((post) => post.category))),
-    [blogs]
+    () => Array.from(new Set(BLOG_ARTICLES.map((post) => post.category))),
+    []
   );
 
-  const featuredPost = blogs[0];
+  const featuredPost = BLOG_ARTICLES[0];
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return blogs.filter((post) => {
+    return BLOG_ARTICLES.filter((post) => {
       const sectionMatch = activeSection === "all" || post.section === activeSection;
       const textMatch =
         !q ||
@@ -39,7 +33,7 @@ const Blog = () => {
         post.category.toLowerCase().includes(q);
       return sectionMatch && textMatch;
     });
-  }, [query, activeSection, blogs]);
+  }, [query, activeSection]);
 
   const visiblePosts = filteredPosts.slice(0, visibleCount);
   const hasMore = filteredPosts.length > visibleCount;
@@ -67,12 +61,6 @@ const Blog = () => {
         />
       </div>
       <main className="pb-20">
-        {!featuredPost ? (
-          <div className="page-container px-4 sm:px-6 lg:px-8 py-20">
-            <p className="font-body text-center text-[#4A2511]/70">Loading blog articles...</p>
-          </div>
-        ) : (
-          <>
         <div className="relative h-[42vh] min-h-[320px] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
@@ -251,8 +239,6 @@ const Blog = () => {
             </div>
           )}
         </div>
-          </>
-        )}
       </main>
     </div>
   );

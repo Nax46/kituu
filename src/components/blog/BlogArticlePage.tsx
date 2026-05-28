@@ -1,52 +1,21 @@
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Clock, CalendarDays, UserRound } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { usePageTitle } from "@/components/layout/usePageTitle";
 import ProductCard from "@/components/products/ProductCard";
 import SectionHeader from "@/components/home/SectionHeader";
-import type { BlogArticle } from "@/lib/blogData";
-import { fetchBlogBySlug } from "@/lib/blogApi";
+import { getArticleBySlug } from "@/lib/blogData";
 import { getFeaturedProducts } from "@/lib/mockProducts";
 import NotFound from "@/pages/NotFound";
 
 const BlogArticlePage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [article, setArticle] = useState<BlogArticle | undefined>();
-  const [isLoading, setIsLoading] = useState(true);
+  const article = slug ? getArticleBySlug(slug) : undefined;
   const relatedProducts = getFeaturedProducts().slice(0, 4);
 
-  useEffect(() => {
-    let isMounted = true;
-    if (!slug) {
-      setArticle(undefined);
-      setIsLoading(false);
-      return;
-    }
-    setIsLoading(true);
-    fetchBlogBySlug(slug)
-      .then((data) => {
-        if (isMounted) setArticle(data);
-      })
-      .finally(() => {
-        if (isMounted) setIsLoading(false);
-      });
-    return () => {
-      isMounted = false;
-    };
-  }, [slug]);
-
   usePageTitle(article ? `${article.title} | OnCanvas Blog` : "Blog | OnCanvas");
-
-  if (isLoading) {
-    return (
-      <div className="min-h-[45vh] flex items-center justify-center font-body text-[#4A2511]/70">
-        Loading article...
-      </div>
-    );
-  }
 
   if (!article) {
     return <NotFound />;

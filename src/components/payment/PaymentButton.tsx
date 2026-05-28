@@ -95,6 +95,8 @@ const PaymentButton = ({ amount, items, disabled = false, className = "", onSucc
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
+                amount,
+                items,
               }),
             })) as { success?: boolean; message?: string };
 

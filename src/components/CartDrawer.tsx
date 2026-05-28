@@ -116,7 +116,7 @@ const CartDrawer = () => {
       });
 
       const orderData = await orderResponse.json();
-      if (!orderResponse.ok) throw new Error(orderData.error || "Failed to create order");
+      if (!orderResponse.ok) throw new Error(orderData.message || orderData.error || "Failed to create order");
 
       const options = {
         key: orderData?.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
@@ -135,6 +135,8 @@ const CartDrawer = () => {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
+                amount: total + (total >= 999 ? 0 : 99),
+                items,
               }),
             });
             const verifyData = await verifyRes.json();
@@ -148,7 +150,7 @@ const CartDrawer = () => {
               setShowPaymentModal(false);
               setIsOpen(false);
             } else {
-              toast.error(verifyData.error || "Payment verification failed");
+              toast.error(verifyData.message || verifyData.error || "Payment verification failed");
             }
           } catch {
             toast.error("Payment verification error");

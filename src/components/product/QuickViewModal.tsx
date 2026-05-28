@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Heart, ShoppingBag, Star, Minus, Plus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useQuickView } from "@/context/QuickViewContext";
 import { resolveProduct } from "@/lib/resolveProduct";
 import { onProductImageError } from "@/lib/productImage";
@@ -11,7 +11,9 @@ import { useWishlist } from "@/context/WishlistContext";
 import { cn } from "@/lib/utils";
 
 const QuickViewModal = () => {
-  const { productId, closeQuickView } = useQuickView();
+  const { productId, closeQuickView, resetQuickView } = useQuickView();
+  const location = useLocation();
+  const pathnameRef = useRef(location.pathname);
   const product = resolveProduct(productId);
   const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -36,6 +38,21 @@ const QuickViewModal = () => {
       document.body.style.overflow = "auto";
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!productId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeQuickView();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [productId, closeQuickView]);
+
+  useEffect(() => {
+    if (pathnameRef.current === location.pathname) return;
+    pathnameRef.current = location.pathname;
+    resetQuickView();
+  }, [location.pathname, resetQuickView]);
 
   if (!isOpen || !product) {
     return null;

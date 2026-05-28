@@ -4,6 +4,8 @@ const Razorpay = require("razorpay");
 const mongoose = require("mongoose");
 const { resolvePaymentUserId, attachPaymentUser } = require("../middleware/paymentAuth");
 const Order = require("../models/Order");
+const User = require("../models/User");
+const { pushStatusHistory, generateTrackingId, normalizeStatus } = require("../lib/orderUtils");
 
 const router = express.Router();
 
@@ -42,6 +44,22 @@ const mapItems = (items) =>
     quantity: Number(item.qty || item.quantity || 1),
     image: String(item.image || ""),
   }));
+
+const addDays = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d;
+};
+
+const applyOrderTracking = (order, status = "confirmed") => {
+  const normalized = normalizeStatus(status);
+  order.status = normalized;
+  order.trackingId = order.trackingId || generateTrackingId();
+  order.estimatedDelivery = order.estimatedDelivery || addDays(5);
+  if (!order.statusHistory?.length) {
+    pushStatusHistory(order, normalized, "Order placed successfully");
+  }
+};
 
 router.get("/status", (_req, res) => {
   const { keyId, keySecret } = getRazorpayKeys();
@@ -93,7 +111,7 @@ router.post("/create-order", attachPaymentUser, async (req, res) => {
     const userId = req.user?.id || resolvePaymentUserId(req);
     if (userId && mongoose.connection.readyState === 1) {
       try {
-        await Order.create({
+        const draft = new Order({
           userId,
           orderNumber: generateOrderNumber(),
           items: mapItems(items),
@@ -104,6 +122,8 @@ router.post("/create-order", attachPaymentUser, async (req, res) => {
           paymentStatus: "pending",
           razorpayOrderId: order.id,
         });
+        pushStatusHistory(draft, "pending", "Awaiting payment");
+        await draft.save();
       } catch (dbError) {
         console.error("Draft order save skipped:", dbError?.message || dbError);
       }
@@ -156,30 +176,41 @@ router.post("/verify", attachPaymentUser, async (req, res) => {
     const userId = req.user?.id || resolvePaymentUserId(req);
 
     if (userId && mongoose.connection.readyState === 1) {
-      let savedOrder = await Order.findOneAndUpdate(
-        { razorpayOrderId: razorpay_order_id },
-        {
-          userId,
-          status: "confirmed",
-          paymentStatus: "paid",
-          paymentId: razorpay_payment_id,
-        },
-        { new: true }
-      );
+      const user = await User.findById(userId);
+      const shippingAddress = {
+        name: user?.name || "",
+        phone: user?.phone || "",
+        address: user?.profile?.address || "",
+        city: user?.profile?.city || "",
+        state: user?.profile?.state || "",
+        pincode: user?.profile?.pincode || "",
+        landmark: user?.profile?.landmark || "",
+      };
 
-      if (!savedOrder && items.length > 0 && amount > 0) {
-        savedOrder = await Order.create({
+      let savedOrder = await Order.findOne({ razorpayOrderId: razorpay_order_id });
+
+      if (savedOrder) {
+        savedOrder.userId = userId;
+        savedOrder.paymentStatus = "paid";
+        savedOrder.paymentId = razorpay_payment_id;
+        savedOrder.shippingAddress = shippingAddress;
+        applyOrderTracking(savedOrder, "confirmed");
+        await savedOrder.save();
+      } else if (items.length > 0 && amount > 0) {
+        savedOrder = new Order({
           userId,
           orderNumber: generateOrderNumber(),
           items: mapItems(items),
           amount,
           totalAmount: amount,
-          status: "confirmed",
           paymentMethod: "online",
           paymentStatus: "paid",
           razorpayOrderId: razorpay_order_id,
           paymentId: razorpay_payment_id,
+          shippingAddress,
         });
+        applyOrderTracking(savedOrder, "confirmed");
+        await savedOrder.save();
       }
 
       return res.json({

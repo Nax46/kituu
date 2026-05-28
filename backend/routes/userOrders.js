@@ -1,22 +1,129 @@
 const express = require("express");
 const Order = require("../models/Order");
-const { requireAuth } = require("../middleware/auth");
+const User = require("../models/User");
+const { requireUser } = require("../middleware/attachUser");
+const {
+  normalizeStatus,
+  pushStatusHistory,
+  generateTrackingId,
+  formatOrderResponse,
+  CANCELLABLE,
+} = require("../lib/orderUtils");
 
 const router = express.Router();
 
 const generateOrderNumber = () => `OC${Date.now()}${Math.floor(Math.random() * 900 + 100)}`;
 
-router.get("/", requireAuth, async (req, res) => {
+const addDays = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d;
+};
+
+const buildShippingFromUser = (user, override = {}) => ({
+  name: override.name || user?.name || "",
+  phone: override.phone || user?.phone || "",
+  address: override.address || user?.profile?.address || "",
+  city: override.city || user?.profile?.city || "",
+  state: override.state || user?.profile?.state || "",
+  pincode: override.pincode || user?.profile?.pincode || "",
+  landmark: override.landmark || user?.profile?.landmark || "",
+});
+
+const seedOrderMeta = (order, initialStatus = "confirmed") => {
+  const status = normalizeStatus(initialStatus);
+  order.status = status;
+  order.trackingId = order.trackingId || generateTrackingId();
+  order.estimatedDelivery = order.estimatedDelivery || addDays(5);
+  pushStatusHistory(order, status, "Order placed successfully");
+  return order;
+};
+
+router.get("/", requireUser, async (req, res) => {
   try {
     const orders = await Order.find({ userId: req.user.id }).sort({ createdAt: -1 }).lean();
-    return res.json({ success: true, data: orders });
+    return res.json({
+      success: true,
+      data: orders.map((o) => formatOrderResponse(o)),
+    });
   } catch (error) {
     console.error("Fetch user orders error:", error);
     return res.status(500).json({ success: false, message: "Unable to fetch orders" });
   }
 });
 
-router.post("/", requireAuth, async (req, res) => {
+router.get("/:orderId", requireUser, async (req, res) => {
+  try {
+    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id });
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+    return res.json({ success: true, data: formatOrderResponse(order) });
+  } catch (error) {
+    console.error("Fetch order detail error:", error);
+    return res.status(500).json({ success: false, message: "Unable to fetch order" });
+  }
+});
+
+router.get("/:orderId/track", requireUser, async (req, res) => {
+  try {
+    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id }).lean();
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+    const formatted = formatOrderResponse(order);
+    return res.json({
+      success: true,
+      data: {
+        orderNumber: formatted.orderNumber,
+        trackingId: formatted.trackingId,
+        carrier: formatted.carrier || "OnCanvas Delivery",
+        status: formatted.status,
+        timeline: formatted.timeline,
+        statusHistory: formatted.statusHistory || [],
+        estimatedDelivery: formatted.estimatedDelivery,
+      },
+    });
+  } catch (error) {
+    console.error("Track order error:", error);
+    return res.status(500).json({ success: false, message: "Unable to load tracking" });
+  }
+});
+
+router.post("/:orderId/cancel", requireUser, async (req, res) => {
+  try {
+    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id });
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+
+    const status = normalizeStatus(order.status);
+    if (!CANCELLABLE.has(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "This order can no longer be cancelled",
+      });
+    }
+
+    const reason = String(req.body?.reason || "Cancelled by customer").trim().slice(0, 200);
+    order.status = "cancelled";
+    order.cancelledAt = new Date();
+    order.cancelReason = reason;
+    pushStatusHistory(order, "cancelled", reason);
+    await order.save();
+
+    return res.json({
+      success: true,
+      message: "Order cancelled successfully",
+      data: formatOrderResponse(order),
+    });
+  } catch (error) {
+    console.error("Cancel order error:", error);
+    return res.status(500).json({ success: false, message: "Unable to cancel order" });
+  }
+});
+
+router.post("/", requireUser, async (req, res) => {
   try {
     const items = Array.isArray(req.body?.items) ? req.body.items : [];
     const paymentMethod = req.body?.paymentMethod === "cod" ? "cod" : "online";
@@ -37,7 +144,10 @@ router.post("/", requireAuth, async (req, res) => {
       return res.status(400).json({ success: false, message: "Invalid order amount" });
     }
 
-    const created = await Order.create({
+    const user = await User.findById(req.user.id);
+    const initialStatus = paymentMethod === "cod" ? "confirmed" : "confirmed";
+
+    const order = new Order({
       userId: req.user.id,
       orderNumber: generateOrderNumber(),
       items: items.map((item) => ({
@@ -49,14 +159,21 @@ router.post("/", requireAuth, async (req, res) => {
       })),
       amount: totalAmount,
       totalAmount,
-      status: paymentMethod === "cod" ? "confirmed" : "pending",
       paymentMethod,
       paymentStatus: paymentMethod === "cod" ? "pending" : "paid",
       razorpayOrderId,
       paymentId: razorpayPaymentId,
+      shippingAddress: buildShippingFromUser(user, req.body?.shippingAddress),
     });
 
-    return res.status(201).json({ success: true, data: created, message: "Order placed successfully" });
+    seedOrderMeta(order, initialStatus);
+    await order.save();
+
+    return res.status(201).json({
+      success: true,
+      data: formatOrderResponse(order),
+      message: "Order placed successfully",
+    });
   } catch (error) {
     console.error("Create user order error:", error);
     return res.status(500).json({ success: false, message: "Unable to place order" });

@@ -32,36 +32,12 @@ import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { authFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import OrderCard from "@/components/orders/OrderCard";
+import type { UserOrder } from "@/lib/orders";
 
 type AccountTab = "profile" | "orders" | "address" | "security";
 
-interface OrderItem {
-  productId: number;
-  name: string;
-  price: number;
-  quantity: number;
-  image?: string;
-}
-
-interface UserOrder {
-  _id: string;
-  orderNumber: string;
-  items: OrderItem[];
-  totalAmount: number;
-  status: string;
-  paymentMethod: string;
-  paymentStatus: string;
-  createdAt: string;
-}
-
-const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800 border-amber-200",
-  confirmed: "bg-blue-100 text-blue-800 border-blue-200",
-  processing: "bg-indigo-100 text-indigo-800 border-indigo-200",
-  shipped: "bg-purple-100 text-purple-800 border-purple-200",
-  delivered: "bg-green-100 text-green-800 border-green-200",
-  cancelled: "bg-red-100 text-red-800 border-red-200",
-};
+type OrderFilter = "all" | "active" | "delivered" | "cancelled";
 
 const NAV_ITEMS: { id: AccountTab; label: string; icon: typeof User; desc: string }[] = [
   { id: "profile", label: "Profile", icon: User, desc: "Personal details" },
@@ -145,6 +121,7 @@ const AccountPage = () => {
 
   const [orders, setOrders] = useState<UserOrder[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [orderFilter, setOrderFilter] = useState<OrderFilter>("all");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -181,15 +158,30 @@ const AccountPage = () => {
     }
   }, [user]);
 
+  const loadOrders = () => {
+    setOrdersLoading(true);
+    authFetch("/user-orders")
+      .then((res) => setOrders((res.data as UserOrder[]) || []))
+      .catch(() => setOrders([]))
+      .finally(() => setOrdersLoading(false));
+  };
+
   useEffect(() => {
     if (activeTab === "orders" && isAuthenticated) {
-      setOrdersLoading(true);
-      authFetch("/user-orders")
-        .then((res) => setOrders(res.data || []))
-        .catch(() => setOrders([]))
-        .finally(() => setOrdersLoading(false));
+      loadOrders();
     }
   }, [activeTab, isAuthenticated]);
+
+  const filteredOrders = orders.filter((order) => {
+    if (orderFilter === "all") return true;
+    if (orderFilter === "cancelled") return order.status === "cancelled";
+    if (orderFilter === "delivered") return order.status === "delivered";
+    return !["delivered", "cancelled"].includes(order.status);
+  });
+
+  const handleOrderUpdated = (updated: UserOrder) => {
+    setOrders((prev) => prev.map((o) => (o._id === updated._id ? updated : o)));
+  };
 
   const setTab = (tab: AccountTab) => setSearchParams({ tab });
 
@@ -447,7 +439,39 @@ const AccountPage = () => {
 
             {activeTab === "orders" && (
               <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
-                <SectionHeader icon={Package} title="My Orders" subtitle="Track and view your order history" />
+                <SectionHeader
+                  icon={Package}
+                  title="My Orders"
+                  subtitle="Track, cancel, and view your complete order history"
+                />
+
+                {orders.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {(
+                      [
+                        { id: "all", label: "All" },
+                        { id: "active", label: "Active" },
+                        { id: "delivered", label: "Delivered" },
+                        { id: "cancelled", label: "Cancelled" },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setOrderFilter(tab.id)}
+                        className={cn(
+                          "px-4 py-2 rounded-full text-xs font-semibold border transition-colors",
+                          orderFilter === tab.id
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-background border-border text-muted-foreground hover:border-primary/30"
+                        )}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 {ordersLoading ? (
                   <div className="flex justify-center py-16">
                     <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -458,7 +482,9 @@ const AccountPage = () => {
                       <ShoppingBag className="w-8 h-8 text-primary/30" />
                     </div>
                     <p className="font-display text-lg text-foreground/80 mb-1">No orders yet</p>
-                    <p className="font-body text-sm text-muted-foreground mb-6">Orders appear here after checkout</p>
+                    <p className="font-body text-sm text-muted-foreground mb-6">
+                      Orders appear here after checkout
+                    </p>
                     <Link
                       to="/#arrivals"
                       className="inline-flex px-6 py-2.5 bg-primary text-primary-foreground rounded-xl font-body text-sm font-medium"
@@ -466,53 +492,14 @@ const AccountPage = () => {
                       Start Shopping
                     </Link>
                   </div>
+                ) : filteredOrders.length === 0 ? (
+                  <p className="text-center py-12 text-sm text-muted-foreground font-body">
+                    No orders in this category.
+                  </p>
                 ) : (
-                  <div className="space-y-4">
-                    {orders.map((order) => (
-                      <div key={order._id} className="border border-border/50 rounded-xl p-4">
-                        <div className="flex flex-wrap justify-between gap-2 mb-3">
-                          <div>
-                            <p className="font-body text-sm font-semibold">#{order.orderNumber}</p>
-                            <p className="text-[11px] text-muted-foreground">
-                              {new Date(order.createdAt).toLocaleDateString("en-IN", {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                              })}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={cn(
-                                "text-[10px] font-medium uppercase px-2 py-0.5 rounded-full border",
-                                STATUS_STYLES[order.status] || STATUS_STYLES.pending
-                              )}
-                            >
-                              {order.status}
-                            </span>
-                            <span className="font-display font-semibold text-primary">
-                              ₹{order.totalAmount.toLocaleString("en-IN")}
-                            </span>
-                          </div>
-                        </div>
-                        {order.items.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-3 text-sm py-1">
-                            <div className="w-10 h-10 rounded-lg bg-[#F9F7F5] overflow-hidden border border-border/30">
-                              {item.image && <img src={item.image} alt="" className="w-full h-full object-cover" />}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-body truncate">{item.name}</p>
-                              <p className="text-[11px] text-muted-foreground">Qty: {item.quantity}</p>
-                            </div>
-                            <p className="font-body font-medium">
-                              ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                            </p>
-                          </div>
-                        ))}
-                        <div className="mt-2 pt-2 border-t border-border/40 text-[11px] text-muted-foreground capitalize">
-                          {order.paymentMethod === "cod" ? "Cash on Delivery" : "Paid Online"} · {order.paymentStatus}
-                        </div>
-                      </div>
+                  <div className="space-y-5">
+                    {filteredOrders.map((order) => (
+                      <OrderCard key={order._id} order={order} onUpdated={handleOrderUpdated} />
                     ))}
                   </div>
                 )}

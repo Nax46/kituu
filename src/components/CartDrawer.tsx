@@ -51,6 +51,18 @@ const CartDrawer = () => {
         paymentMethod,
         razorpayOrderId,
         razorpayPaymentId,
+        userId: user?.id,
+        shippingAddress: user?.profile
+          ? {
+              name: user.name,
+              phone: user.mobileNumber,
+              address: user.profile.address,
+              city: user.profile.city,
+              state: user.profile.state,
+              pincode: user.profile.pincode,
+              landmark: user.profile.landmark,
+            }
+          : undefined,
       }),
     });
 

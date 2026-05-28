@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { authFetch, getApiUrl } from "@/lib/api";
 
 /** Set true when backend auth server is running (Render/local API). */
-const USE_AUTH_BACKEND = false;
+const USE_AUTH_BACKEND = true;
 
 const LOCAL_AUTH_TOKEN = "local_token";
 const LOCAL_USER_KEY = "canvas_user";

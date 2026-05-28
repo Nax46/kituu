@@ -112,6 +112,7 @@ if (process.env.MONGODB_URI) {
 }
 
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/payment", require("./routes/payment"));
 
 // Render: bind to 0.0.0.0 in production
 app.listen(PORT, () => {

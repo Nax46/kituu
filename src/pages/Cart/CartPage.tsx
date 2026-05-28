@@ -8,16 +8,21 @@ import CartSummary from "@/components/cart/CartSummary";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
+import PaymentButton from "@/components/payment/PaymentButton";
 
 const meta = getPageMeta("/cart");
 
 const CartPage = () => {
-  const { items } = useCart();
-  const { setIsAuthModalOpen } = useAuth();
+  const { items, grandTotal, clearCart } = useCart();
+  const { openAuthModal, isAuthenticated } = useAuth();
 
   const handleCheckout = () => {
-    toast.info("Checkout opens from cart drawer when logged in with delivery address.");
-    setIsAuthModalOpen(true);
+    if (!isAuthenticated) {
+      toast.error("Please login to continue");
+      openAuthModal("login");
+      return;
+    }
+    toast.info("Complete payment using Razorpay below.");
   };
 
   if (items.length === 0) {
@@ -57,6 +62,12 @@ const CartPage = () => {
         <div className="lg:col-span-1">
           <div className="sticky top-28">
             <CartSummary onCheckout={handleCheckout} />
+            <PaymentButton
+              amount={grandTotal}
+              items={items}
+              onSuccess={clearCart}
+              className="mt-3 w-full py-3.5 rounded-xl bg-[#8b1a1a] text-white font-body font-semibold text-sm hover:bg-[#6c1212] transition-colors shadow-[0_8px_24px_rgba(139,26,26,0.25)] disabled:opacity-70 disabled:cursor-not-allowed"
+            />
           </div>
         </div>
       </div>

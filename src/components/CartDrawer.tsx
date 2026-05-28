@@ -108,23 +108,27 @@ const CartDrawer = () => {
       const orderResponse = await fetch(`${API_URL}/payment/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ amount: total * 100, currency: "INR" }),
+        body: JSON.stringify({
+          amount: total + (total >= 999 ? 0 : 99),
+          currency: "INR",
+          items,
+        }),
       });
 
       const orderData = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(orderData.error || "Failed to create order");
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_ShhaN6FBWROkMh",
-        amount: orderData.amount,
-        currency: orderData.currency,
+        key: orderData?.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        amount: orderData?.order?.amount,
+        currency: orderData?.order?.currency,
         name: "OnCanvas",
         description: "Purchase from OnCanvas by Aryans Art",
         image: "/ON_CANVAS_FULL_Logo-removebg-preview.png",
-        order_id: orderData.order_id,
+        order_id: orderData?.order?.id,
         handler: async (response: any) => {
           try {
-            const verifyRes = await fetch(`${API_URL}/payment/verify-payment`, {
+            const verifyRes = await fetch(`${API_URL}/payment/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
               body: JSON.stringify({

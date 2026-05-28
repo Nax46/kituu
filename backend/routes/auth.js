@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const nodemailer = require("nodemailer");
+const jwt = require("jsonwebtoken");
 
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
@@ -19,9 +20,23 @@ const transporter = nodemailer.createTransport({
 
 });
 
+const signToken = (userId) => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT secret is not configured");
+  }
+  return jwt.sign({ id: String(userId) }, secret, { expiresIn: "7d" });
+};
+
+const sendMailSafe = (payload) => {
+  transporter.sendMail(payload).catch((error) => {
+    console.error("Mail send failed:", error?.message || error);
+  });
+};
+
 
 // SIGNUP
-router.post("/signup", async (req, res) => {
+const handleSignup = async (req, res) => {
 
   try {
 
@@ -57,8 +72,10 @@ router.post("/signup", async (req, res) => {
 
     await newUser.save();
 
-    // EMAIL SEND
-    await transporter.sendMail({
+    const token = signToken(newUser._id);
+
+    // Send email async: signup must not fail because of mail provider delay/error
+    sendMailSafe({
 
       from: process.env.EMAIL_USER,
 
@@ -100,6 +117,7 @@ router.post("/signup", async (req, res) => {
           email: email || undefined,
           role: "customer",
         },
+        token,
       },
     });
 
@@ -114,11 +132,14 @@ router.post("/signup", async (req, res) => {
 
   }
 
-});
+};
+
+router.post("/signup", handleSignup);
+router.post("/register", handleSignup);
 
 
 // LOGIN
-router.post("/login", async (req, res) => {
+const handleLogin = async (req, res) => {
 
   try {
 
@@ -165,8 +186,10 @@ router.post("/login", async (req, res) => {
 
     }
 
-    // LOGIN EMAIL
-    await transporter.sendMail({
+    const token = signToken(user._id);
+
+    // Send login alert async: login response should be fast
+    sendMailSafe({
 
       from: process.env.EMAIL_USER,
 
@@ -201,6 +224,7 @@ router.post("/login", async (req, res) => {
           email: user.email,
           role: "customer",
         },
+        token,
       },
     });
 
@@ -215,6 +239,8 @@ router.post("/login", async (req, res) => {
 
   }
 
-});
+};
+
+router.post("/login", handleLogin);
 
 module.exports = router;

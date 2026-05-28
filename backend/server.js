@@ -127,6 +127,12 @@ app.use("/api/user-orders", userOrdersRoutes);
 app.use("/user-orders", userOrdersRoutes);
 
 // Render: bind to 0.0.0.0 in production
-app.listen(PORT, () => {
-  console.log(`Legacy backend running on port ${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend running on port ${PORT}`);
+  const { keyId, keySecret } = {
+    keyId: process.env.RAZORPAY_KEY_ID,
+    keySecret: process.env.RAZORPAY_KEY_SECRET,
+  };
+  console.log(`Razorpay: ${keyId && keySecret ? "configured" : "NOT configured"}`);
+  console.log(`JWT: ${process.env.JWT_SECRET ? "configured" : "NOT configured"}`);
 });

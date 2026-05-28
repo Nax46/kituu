@@ -127,12 +127,18 @@ const CartDrawer = () => {
       });
 
       const orderData = await orderResponse.json();
-      if (!orderResponse.ok) {
+      if (!orderResponse.ok || !orderData?.success) {
         throw new Error(orderData.message || orderData.error || "Failed to create order");
       }
+      if (!orderData?.order?.id) {
+        throw new Error("Payment order was not created. Check Razorpay keys on server.");
+      }
+
+      const razorpayKey =
+        orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb";
 
       const options = {
-        key: orderData?.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        key: razorpayKey,
         amount: orderData?.order?.amount,
         currency: orderData?.order?.currency,
         name: "OnCanvas",

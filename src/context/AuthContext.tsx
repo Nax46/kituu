@@ -222,6 +222,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const { user: userData, token: authToken } = result.data;
+      if (!authToken || authToken === "undefined") {
+        throw new Error("Login failed: server did not return auth token. Check JWT_SECRET on backend.");
+      }
       setUser(normalizeUser(userData));
       setToken(authToken);
       if (rememberMe) {
@@ -295,6 +298,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const { user: userData, token: authToken } = result.data;
+      if (!authToken || authToken === "undefined") {
+        throw new Error("Signup failed: server did not return auth token. Check JWT_SECRET on backend.");
+      }
       setUser(normalizeUser(userData));
       setToken(authToken);
       localStorage.setItem("canvas_token", authToken);

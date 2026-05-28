@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { authFetch } from "@/lib/api";
+import { authFetch, getAuthToken } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import type { CartItem } from "@/context/CartContext";
 
@@ -48,6 +48,13 @@ const PaymentButton = ({ amount, items, disabled = false, className = "", onSucc
       return;
     }
 
+    const token = getAuthToken();
+    if (!token || token === "local_token" || !user.id) {
+      toast.error("Session expired. Please log out and log in again.");
+      openAuthModal("login");
+      return;
+    }
+
     if (!items.length || amount <= 0) {
       toast.error("Your cart is empty");
       return;
@@ -62,7 +69,7 @@ const PaymentButton = ({ amount, items, disabled = false, className = "", onSucc
 
       const orderResult = (await authFetch("/payment/create-order", {
         method: "POST",
-        body: JSON.stringify({ amount, currency: "INR", items }),
+        body: JSON.stringify({ amount, currency: "INR", items, userId: user.id }),
       })) as {
         success?: boolean;
         keyId?: string;
@@ -97,6 +104,7 @@ const PaymentButton = ({ amount, items, disabled = false, className = "", onSucc
                 razorpay_signature: response.razorpay_signature,
                 amount,
                 items,
+                userId: user.id,
               }),
             })) as { success?: boolean; message?: string };
 

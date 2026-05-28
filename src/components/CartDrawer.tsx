@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useDrawerLayer } from "@/hooks/useDrawerLayer";
-import { getApiUrl, authFetch } from "@/lib/api";
+import { getApiUrl, authFetch, getAuthToken } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 
@@ -93,6 +93,15 @@ const CartDrawer = () => {
       setShowPaymentModal(false);
       return;
     }
+
+    const token = getAuthToken();
+    if (!token || token === "local_token" || !user.id) {
+      toast.error("Session expired. Please log out and log in again.");
+      setIsAuthModalOpen(true);
+      setShowPaymentModal(false);
+      return;
+    }
+
     setIsProcessing(true);
     const loaded = await loadScript("https://checkout.razorpay.com/v1/checkout.js");
     if (!loaded) {
@@ -101,22 +110,26 @@ const CartDrawer = () => {
       return;
     }
 
+    const payableAmount = total + (total >= 999 ? 0 : 99);
+
     try {
       const API_URL = getApiUrl();
-      const token = localStorage.getItem("canvas_token");
 
       const orderResponse = await fetch(`${API_URL}/payment/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({
-          amount: total + (total >= 999 ? 0 : 99),
+          amount: payableAmount,
           currency: "INR",
           items,
+          userId: user.id,
         }),
       });
 
       const orderData = await orderResponse.json();
-      if (!orderResponse.ok) throw new Error(orderData.message || orderData.error || "Failed to create order");
+      if (!orderResponse.ok) {
+        throw new Error(orderData.message || orderData.error || "Failed to create order");
+      }
 
       const options = {
         key: orderData?.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
@@ -135,18 +148,15 @@ const CartDrawer = () => {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
-                amount: total + (total >= 999 ? 0 : 99),
+                amount: payableAmount,
                 items,
+                userId: user.id,
               }),
             });
             const verifyData = await verifyRes.json();
             if (verifyRes.ok && verifyData.success) {
-              try {
-                await placeOrder("online", response.razorpay_order_id, response.razorpay_payment_id);
-                toast.success(`Payment successful! Order confirmed.`);
-              } catch {
-                toast.success(`Payment received. Contact support if order is missing.`);
-              }
+              clearCart();
+              toast.success("Payment successful! Order confirmed.");
               setShowPaymentModal(false);
               setIsOpen(false);
             } else {

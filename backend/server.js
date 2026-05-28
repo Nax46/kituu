@@ -113,8 +113,14 @@ if (process.env.MONGODB_URI) {
   console.warn("MONGODB_URI not set. Auth routes may fail until configured.");
 }
 
-app.use("/api/auth", require("./routes/auth"));
-app.use("/api/payment", require("./routes/payment"));
+const authRoutes = require("./routes/auth");
+const paymentRoutes = require("./routes/payment");
+
+app.use("/api/auth", authRoutes);
+app.use("/auth", authRoutes);
+
+app.use("/api/payment", paymentRoutes);
+app.use("/payment", paymentRoutes);
 
 // Render: bind to 0.0.0.0 in production
 app.listen(PORT, () => {

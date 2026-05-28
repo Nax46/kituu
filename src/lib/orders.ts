@@ -86,3 +86,32 @@ export const formatDeliveryDate = (date?: string | null) => {
     month: "short",
   });
 };
+
+/** Flipkart-style cancellation reasons */
+export const CANCEL_REASON_OPTIONS = [
+  { id: "mistake", label: "Ordered by mistake" },
+  { id: "slow_delivery", label: "Expected faster delivery" },
+  { id: "better_price", label: "Found a better price elsewhere" },
+  { id: "changed_mind", label: "Changed my mind / don't need it anymore" },
+  { id: "wrong_address", label: "Wrong delivery address" },
+  { id: "duplicate", label: "Duplicate order" },
+  { id: "quality_concern", label: "Not sure about product quality" },
+  { id: "other", label: "Other reason" },
+] as const;
+
+export type CancelReasonId = (typeof CANCEL_REASON_OPTIONS)[number]["id"];
+
+export const buildCancelReasonText = (
+  reasonId: CancelReasonId | "",
+  otherText: string
+): string | null => {
+  if (!reasonId) return null;
+  const option = CANCEL_REASON_OPTIONS.find((o) => o.id === reasonId);
+  if (!option) return null;
+  if (reasonId === "other") {
+    const detail = otherText.trim();
+    if (detail.length < 10) return null;
+    return `Other: ${detail}`;
+  }
+  return option.label;
+};

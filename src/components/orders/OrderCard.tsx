@@ -9,12 +9,10 @@ import {
   XCircle,
   CheckCircle2,
   Circle,
-  Loader2,
   Copy,
   RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
-import { authFetch } from "@/lib/api";
 import {
   type UserOrder,
   STATUS_LABELS,
@@ -23,6 +21,7 @@ import {
   formatDeliveryDate,
 } from "@/lib/orders";
 import { cn } from "@/lib/utils";
+import CancelOrderDialog from "@/components/orders/CancelOrderDialog";
 
 interface OrderCardProps {
   order: UserOrder;
@@ -32,29 +31,11 @@ interface OrderCardProps {
 const OrderCard = ({ order, onUpdated }: OrderCardProps) => {
   const [expanded, setExpanded] = useState(false);
   const [showTrack, setShowTrack] = useState(false);
-  const [cancelling, setCancelling] = useState(false);
-  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+  const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
 
   const statusLabel = STATUS_LABELS[order.status] || order.status;
   const statusStyle = STATUS_STYLES[order.status] || STATUS_STYLES.pending;
   const timeline = order.timeline || [];
-
-  const handleCancel = async () => {
-    setCancelling(true);
-    try {
-      const res = (await authFetch(`/user-orders/${order._id}/cancel`, {
-        method: "POST",
-        body: JSON.stringify({ reason: "Cancelled by customer" }),
-      })) as { success?: boolean; data?: UserOrder; message?: string };
-      if (res.data) onUpdated(res.data);
-      toast.success(res.message || "Order cancelled");
-      setShowCancelConfirm(false);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Could not cancel order");
-    } finally {
-      setCancelling(false);
-    }
-  };
 
   const copyTracking = () => {
     if (!order.trackingId) return;
@@ -246,30 +227,6 @@ const OrderCard = ({ order, onUpdated }: OrderCardProps) => {
         </div>
       )}
 
-      {/* Cancel confirm */}
-      {showCancelConfirm && (
-        <div className="mx-4 sm:mx-5 mb-3 p-4 rounded-xl border border-red-200 bg-red-50">
-          <p className="text-sm font-medium text-red-800 mb-3">Cancel this order?</p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={cancelling}
-              onClick={handleCancel}
-              className="flex-1 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 disabled:opacity-60"
-            >
-              {cancelling ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : "Yes, cancel"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowCancelConfirm(false)}
-              className="flex-1 py-2 rounded-lg border border-red-200 text-sm font-semibold text-red-800"
-            >
-              No
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Actions */}
       <div className="flex flex-wrap gap-2 px-4 sm:px-5 py-4 bg-[#faf8f6] border-t border-[#8b1a1a]/8">
         {order.canTrack !== false && order.status !== "cancelled" && (
@@ -285,7 +242,7 @@ const OrderCard = ({ order, onUpdated }: OrderCardProps) => {
         {order.canCancel && (
           <button
             type="button"
-            onClick={() => setShowCancelConfirm(true)}
+            onClick={() => setCancelDialogOpen(true)}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-red-200 text-sm font-semibold text-red-700 hover:bg-red-50"
           >
             <XCircle className="w-4 h-4" />
@@ -302,6 +259,13 @@ const OrderCard = ({ order, onUpdated }: OrderCardProps) => {
           </Link>
         )}
       </div>
+
+      <CancelOrderDialog
+        order={order}
+        open={cancelDialogOpen}
+        onOpenChange={setCancelDialogOpen}
+        onCancelled={onUpdated}
+      />
     </article>
   );
 };

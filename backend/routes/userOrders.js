@@ -105,7 +105,13 @@ router.post("/:orderId/cancel", requireUser, async (req, res) => {
       });
     }
 
-    const reason = String(req.body?.reason || "Cancelled by customer").trim().slice(0, 200);
+    const reason = String(req.body?.reason || "").trim().slice(0, 200);
+    if (reason.length < 5) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select or describe a reason for cancellation",
+      });
+    }
     order.status = "cancelled";
     order.cancelledAt = new Date();
     order.cancelReason = reason;

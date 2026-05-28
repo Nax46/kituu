@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
 
 export interface WishlistItem {
   productId: string;
@@ -76,6 +77,7 @@ export const useWishlist = () => {
 };
 
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isAuthenticated, isLoading, openAuthModal } = useAuth();
   const [items, setItems] = useState<WishlistItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [activeCollectionId, setActiveCollectionId] = useState<string | null>(DEFAULT_COLLECTION_ID);
@@ -91,6 +93,31 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     saveItems(next);
   }, []);
 
+  useEffect(() => {
+    if (isLoading) return;
+    if (!isAuthenticated) {
+      if (items.length > 0) persist([]);
+      setIsOpen(false);
+      setSelectModalOpen(false);
+      setPendingItem(null);
+    }
+  }, [isAuthenticated, isLoading, items.length, persist]);
+
+  const requireAuth = useCallback(() => {
+    if (isAuthenticated) return true;
+    toast.info("Please log in to use your wishlist");
+    openAuthModal("login");
+    return false;
+  }, [isAuthenticated, openAuthModal]);
+
+  const setIsOpenSafe = useCallback(
+    (open: boolean) => {
+      if (open && !requireAuth()) return;
+      setIsOpen(open);
+    },
+    [requireAuth],
+  );
+
   const collections = useMemo(() => itemsToCollections(items), [items]);
 
   const isInWishlist = useCallback(
@@ -100,6 +127,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const toggleWishlist = useCallback(
     (item: PendingWishlistItem) => {
+      if (!requireAuth()) return;
       if (isInWishlist(item.productId)) {
         const next = items.filter((i) => i.productId !== item.productId);
         persist(next);
@@ -115,16 +143,17 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toast.success("Added to wishlist");
       }
     },
-    [items, isInWishlist, persist],
+    [items, isInWishlist, persist, requireAuth],
   );
 
   const removeFromAllCollections = useCallback(
     (productId: string) => {
+      if (!requireAuth()) return;
       const next = items.filter((i) => i.productId !== productId);
       persist(next);
       toast.success("Removed from wishlist");
     },
-    [items, persist],
+    [items, persist, requireAuth],
   );
 
   const removeFromCollection = useCallback(
@@ -136,12 +165,13 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const openSelectModal = useCallback(
     (item: PendingWishlistItem) => {
+      if (!requireAuth()) return;
       if (isInWishlist(item.productId)) return;
       const next = [...items, { ...item, addedAt: new Date().toISOString() }];
       persist(next);
       toast.success("Added to wishlist");
     },
-    [items, isInWishlist, persist],
+    [items, isInWishlist, persist, requireAuth],
   );
 
   const closeSelectModal = useCallback(() => {
@@ -151,6 +181,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const addToCollections = useCallback(
     async (_collectionIds: string[], item: PendingWishlistItem) => {
+      if (!requireAuth()) return;
       if (!isInWishlist(item.productId)) {
         const next = [
           ...items,
@@ -161,17 +192,19 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
       closeSelectModal();
     },
-    [isInWishlist, items, persist, closeSelectModal],
+    [isInWishlist, items, persist, closeSelectModal, requireAuth],
   );
 
   const createCollection = useCallback(async (name: string) => {
+    if (!requireAuth()) return null;
     toast.info(`Collection "${name}" will be available with account sync.`);
     return { _id: DEFAULT_COLLECTION_ID, name, isDefault: false, items };
-  }, []);
+  }, [items, requireAuth]);
 
   const deleteCollection = useCallback(async () => {
+    if (!requireAuth()) return;
     toast.info("Collections sync coming soon.");
-  }, []);
+  }, [requireAuth]);
 
   return (
     <WishlistContext.Provider
@@ -179,7 +212,7 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         collections,
         items,
         isOpen,
-        setIsOpen,
+        setIsOpen: setIsOpenSafe,
         activeCollectionId,
         setActiveCollectionId,
         isLoading: false,

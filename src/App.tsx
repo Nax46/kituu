@@ -20,16 +20,16 @@ const App = () => (
       <AuthProvider>
         <CartProvider>
           <WishlistProvider>
-            <QuickViewProvider>
               <Toaster />
               <Sonner />
               <WishlistSelectModal />
               <BrowserRouter>
-                <ScrollToTop />
-                <QuickViewModal />
-                <AppRoutes />
+                <QuickViewProvider>
+                  <ScrollToTop />
+                  <AppRoutes />
+                  <QuickViewModal />
+                </QuickViewProvider>
               </BrowserRouter>
-            </QuickViewProvider>
           </WishlistProvider>
         </CartProvider>
       </AuthProvider>

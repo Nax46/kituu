@@ -1,5 +1,6 @@
-import { Clock, Search, TrendingUp } from "lucide-react";
+import { ArrowRight, Clock, Search, TrendingUp } from "lucide-react";
 import type { StoreProduct } from "@/lib/catalog";
+import { onProductImageError } from "@/lib/productImage";
 
 const POPULAR_SEARCHES = [
   "Wooden Lamp",
@@ -30,15 +31,19 @@ export function saveRecentSearch(query: string) {
 interface SearchSuggestionsProps {
   query: string;
   results: StoreProduct[];
+  totalCount: number;
   onSelect: (productId: string) => void;
-  onSearchTerm: (term: string) => void;
+  onApplySearch: (term: string) => void;
+  onViewAll: () => void;
 }
 
 const SearchSuggestions = ({
   query,
   results,
+  totalCount,
   onSelect,
-  onSearchTerm,
+  onApplySearch,
+  onViewAll,
 }: SearchSuggestionsProps) => {
   const recent = getRecentSearches();
   const trimmed = query.trim();
@@ -55,7 +60,7 @@ const SearchSuggestions = ({
               <button
                 key={term}
                 type="button"
-                onClick={() => onSearchTerm(term)}
+                onClick={() => onApplySearch(term)}
                 className="px-3 py-1.5 rounded-full bg-[#8b1a1a]/5 text-sm font-body text-[#8b1a1a]/80 hover:bg-[#8b1a1a]/10 transition-colors"
               >
                 {term}
@@ -73,7 +78,7 @@ const SearchSuggestions = ({
                 <li key={term}>
                   <button
                     type="button"
-                    onClick={() => onSearchTerm(term)}
+                    onClick={() => onApplySearch(term)}
                     className="w-full text-left px-3 py-2 rounded-lg text-sm font-body text-[#4A2511]/75 hover:bg-[#8b1a1a]/5"
                   >
                     {term}
@@ -97,34 +102,73 @@ const SearchSuggestions = ({
         <p className="text-sm text-[#8b1a1a]/60 font-body">
           No results for &ldquo;{trimmed}&rdquo;
         </p>
-        <p className="text-xs text-[#8b1a1a]/40 font-body mt-2">Try a popular category above</p>
+        <p className="text-xs text-[#8b1a1a]/40 font-body mt-2">
+          Try &ldquo;lamp&rdquo;, &ldquo;wall art&rdquo;, or &ldquo;clock&rdquo;
+        </p>
       </div>
     );
   }
 
   return (
-    <ul className="p-2 sm:p-3 max-h-[50vh] overflow-y-auto">
-      {results.map((product) => (
-        <li key={product.id}>
+    <div>
+      <p className="px-4 pt-3 text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/45 font-body">
+        {totalCount} match{totalCount === 1 ? "" : "es"} · top suggestions
+      </p>
+      <ul className="p-2 sm:p-3 max-h-[50vh] overflow-y-auto">
+        {results.map((product) => (
+          <li key={product.id}>
+            <button
+              type="button"
+              onClick={() => onSelect(product.id)}
+              className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#8b1a1a]/5 transition-colors text-left"
+            >
+              <div className="w-12 h-12 rounded-lg bg-[#F9F7F5] overflow-hidden shrink-0">
+                <img
+                  src={product.image}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  onError={(e) => onProductImageError(e, product.image)}
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-[#4A2511] truncate">{product.name}</p>
+                <p className="text-[10px] text-[#8b1a1a]/50 uppercase tracking-widest">
+                  {product.category}
+                  {product.subcategory ? ` · ${product.subcategory}` : ""}
+                </p>
+              </div>
+              <p className="text-sm font-semibold text-[#8b1a1a] shrink-0">
+                ₹{product.price.toLocaleString("en-IN")}
+              </p>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {totalCount > results.length && (
+        <div className="px-3 pb-3 border-t border-[#8b1a1a]/10">
           <button
             type="button"
-            onClick={() => onSelect(product.id)}
-            className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#8b1a1a]/5 transition-colors text-left"
+            onClick={onViewAll}
+            className="w-full mt-2 flex items-center justify-center gap-2 py-3 rounded-xl bg-[#8b1a1a] text-white text-sm font-body font-semibold hover:bg-[#6c1212] transition-colors"
           >
-            <div className="w-12 h-12 rounded-lg bg-[#F9F7F5] overflow-hidden shrink-0">
-              <img src={product.image} alt="" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#4A2511] truncate">{product.name}</p>
-              <p className="text-[10px] text-[#8b1a1a]/50 uppercase tracking-widest">{product.category}</p>
-            </div>
-            <p className="text-sm font-semibold text-[#8b1a1a] shrink-0">
-              ₹{product.price.toLocaleString("en-IN")}
-            </p>
+            See all {totalCount} results
+            <ArrowRight className="w-4 h-4" />
           </button>
-        </li>
-      ))}
-    </ul>
+        </div>
+      )}
+      {totalCount <= results.length && totalCount > 0 && (
+        <div className="px-3 pb-3 border-t border-[#8b1a1a]/10">
+          <button
+            type="button"
+            onClick={onViewAll}
+            className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-body font-semibold text-[#8b1a1a] hover:bg-[#8b1a1a]/5 transition-colors"
+          >
+            View full results page
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </div>
   );
 };
 

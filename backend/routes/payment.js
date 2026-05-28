@@ -6,6 +6,8 @@ const Order = require("../models/Order");
 
 const router = express.Router();
 
+const generateOrderNumber = () => `OC${Date.now()}${Math.floor(Math.random() * 900 + 100)}`;
+
 const getRazorpay = () => {
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
@@ -41,6 +43,7 @@ router.post("/create-order", requireAuth, async (req, res) => {
 
     await Order.create({
       userId: req.user.id,
+      orderNumber: generateOrderNumber(),
       items: items.map((item) => ({
         productId: String(item.id || item.productId || ""),
         name: String(item.name || ""),
@@ -49,7 +52,10 @@ router.post("/create-order", requireAuth, async (req, res) => {
         image: String(item.image || ""),
       })),
       amount: Number(order.amount) / 100,
-      status: "created",
+      totalAmount: Number(order.amount) / 100,
+      status: "pending",
+      paymentMethod: "online",
+      paymentStatus: "pending",
       razorpayOrderId: order.id,
     });
 
@@ -89,14 +95,14 @@ router.post("/verify", requireAuth, async (req, res) => {
     if (expectedSignature !== razorpay_signature) {
       await Order.findOneAndUpdate(
         { razorpayOrderId: razorpay_order_id, userId: req.user.id },
-        { status: "failed" }
+        { status: "failed", paymentStatus: "failed" }
       );
       return res.status(400).json({ success: false, message: "Payment signature mismatch" });
     }
 
     const savedOrder = await Order.findOneAndUpdate(
       { razorpayOrderId: razorpay_order_id, userId: req.user.id },
-      { status: "paid", paymentId: razorpay_payment_id },
+      { status: "confirmed", paymentStatus: "paid", paymentId: razorpay_payment_id },
       { new: true }
     );
 

@@ -1,27 +1,95 @@
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, Clock, CalendarDays, UserRound } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { usePageTitle } from "@/components/layout/usePageTitle";
 import ProductCard from "@/components/products/ProductCard";
 import SectionHeader from "@/components/home/SectionHeader";
-import { getArticleBySlug } from "@/lib/blogData";
+import type { BlogArticle } from "@/lib/blogData";
+import { fetchBlogBySlug } from "@/lib/blogApi";
 import { getFeaturedProducts } from "@/lib/mockProducts";
 import NotFound from "@/pages/NotFound";
 
 const BlogArticlePage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const article = slug ? getArticleBySlug(slug) : undefined;
+  const [article, setArticle] = useState<BlogArticle | undefined>();
+  const [isLoading, setIsLoading] = useState(true);
   const relatedProducts = getFeaturedProducts().slice(0, 4);
 
+  useEffect(() => {
+    let isMounted = true;
+    if (!slug) {
+      setArticle(undefined);
+      setIsLoading(false);
+      return;
+    }
+    setIsLoading(true);
+    fetchBlogBySlug(slug)
+      .then((data) => {
+        if (isMounted) setArticle(data);
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
   usePageTitle(article ? `${article.title} | OnCanvas Blog` : "Blog | OnCanvas");
+
+  if (isLoading) {
+    return (
+      <div className="min-h-[45vh] flex items-center justify-center font-body text-[#4A2511]/70">
+        Loading article...
+      </div>
+    );
+  }
 
   if (!article) {
     return <NotFound />;
   }
 
+  const pageUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/blog/${article.slug}`
+      : `https://www.oncanvas.in/blog/${article.slug}`;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.excerpt,
+    image: article.image,
+    author: {
+      "@type": "Person",
+      name: article.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "OnCanvas",
+      url: "https://www.oncanvas.in",
+    },
+    mainEntityOfPage: pageUrl,
+    datePublished: article.date,
+  };
+
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">
+      <Helmet>
+        <title>{article.title} | OnCanvas Blog</title>
+        <meta name="description" content={article.excerpt} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={article.title} />
+        <meta property="og:description" content={article.excerpt} />
+        <meta property="og:image" content={article.image} />
+        <meta property="og:url" content={pageUrl} />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      </Helmet>
+
       <div className="px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
         <Breadcrumbs
           items={[
@@ -47,14 +115,18 @@ const BlogArticlePage = () => {
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white italic leading-tight mb-4">
               {article.title}
             </h1>
-            <div className="flex items-center gap-3 text-xs text-[#E8D5C4]/75 font-body uppercase tracking-wider">
-              <span>{article.date}</span>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#E8D5C4]/75 font-body uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1">
+                <CalendarDays className="w-3.5 h-3.5" /> {article.date}
+              </span>
               <span className="w-1 h-1 rounded-full bg-[#E8D5C4]/40" />
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> {article.readTime}
               </span>
               <span className="w-1 h-1 rounded-full bg-[#E8D5C4]/40" />
-              <span>{article.author}</span>
+              <span className="inline-flex items-center gap-1">
+                <UserRound className="w-3.5 h-3.5" /> {article.author}
+              </span>
             </div>
           </div>
         </div>

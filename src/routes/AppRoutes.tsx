@@ -6,6 +6,7 @@ import Index from "@/pages/Index";
 import ProductPage from "@/pages/Product";
 import CategoryPage from "@/pages/CategoryPage";
 import BlogPage from "@/pages/Blog/index";
+import BlogStudioPage from "@/pages/Blog/BlogStudio";
 import BlogArticlePage from "@/components/blog/BlogArticlePage";
 import AccountPage from "@/pages/Account";
 import SearchResults from "@/pages/SearchResults";
@@ -26,6 +27,7 @@ const AppRoutes = () => (
 
     <Route element={<SiteLayout />}>
       <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog-studio" element={<BlogStudioPage />} />
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
 
       {Object.entries(SITE_PATH_ALIASES).map(([alias, canonical]) => (

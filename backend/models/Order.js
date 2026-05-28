@@ -14,13 +14,17 @@ const orderItemSchema = new mongoose.Schema(
 const orderSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    orderNumber: { type: String, required: true, unique: true, index: true },
     items: { type: [orderItemSchema], required: true, default: [] },
     amount: { type: Number, required: true, min: 0 },
+    totalAmount: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ["created", "paid", "failed"],
-      default: "created",
+      enum: ["created", "pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "paid", "failed"],
+      default: "pending",
     },
+    paymentMethod: { type: String, enum: ["cod", "online"], default: "online" },
+    paymentStatus: { type: String, enum: ["pending", "paid", "failed"], default: "pending" },
     razorpayOrderId: { type: String, required: true, unique: true, index: true },
     paymentId: { type: String, default: "" },
   },

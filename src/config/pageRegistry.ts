@@ -109,6 +109,16 @@ registry.set(
   buildMeta("/blog", "Blog", "Stories, guides, and inspiration from OnCanvas."),
 );
 
+[
+  ["/about", "About", "Learn about OnCanvas craftsmanship and our Bundi workshop."],
+  ["/privacy-policy", "Privacy Policy", "How OnCanvas collects, uses, and protects your information."],
+  ["/terms", "Terms", "Terms and conditions for using OnCanvas."],
+  ["/faq", "FAQ", "Answers about custom orders, shipping, materials, and workshop visits."],
+  ["/shipping", "Shipping", "Shipping timelines, delivery coverage, and packaging details."],
+].forEach(([path, label, desc]) => {
+  if (!registry.has(path)) registry.set(path, buildMeta(path, label, desc));
+});
+
 export function getPageMeta(path: string): PageMeta {
   return (
     registry.get(path) ?? {

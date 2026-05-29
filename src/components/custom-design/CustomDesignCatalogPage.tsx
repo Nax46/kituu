@@ -7,6 +7,7 @@ import {
   CUSTOM_DESIGN_OPTIONS,
   SUBPAGE_COPY,
 } from "@/lib/customDesignConfig";
+import { PLACEHOLDER_CATEGORY_IMAGE } from "@/lib/categoryImages";
 import UploadCustomDesignForm from "./UploadCustomDesignForm";
 import PersonalizedWoodenArtForm from "./PersonalizedWoodenArtForm";
 import PhotoToWoodenFrameForm from "./PhotoToWoodenFrameForm";
@@ -31,7 +32,14 @@ const FORM_BY_PATH: Record<string, React.ComponentType> = {
 const CustomDesignHub = () => (
   <>
     <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[280px] sm:min-h-[360px] mb-8 sm:mb-10">
-      <img src={HERO_BANNER} alt="" className="absolute inset-0 w-full h-full object-cover object-center" />
+      <img
+        src={HERO_BANNER}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover object-center"
+        onError={(e) => {
+          e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+        }}
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/80 to-[#8b1a1a]/45" />
       <div className="relative z-10 px-4 md:px-6 lg:px-8 py-10 sm:py-14 max-w-2xl">
         <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E8D5C4]/70 font-body mb-3">
@@ -69,7 +77,14 @@ const CustomDesignHub = () => (
               className="premium-card group flex flex-col h-full"
             >
               <div className="premium-card-media aspect-[16/10]">
-                <img src={option.image} alt="" />
+                <img
+                  src={option.image}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                  onError={(e) => {
+                    e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+                  }}
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-md z-10">
                   <Icon className="w-5 h-5" />
@@ -106,6 +121,9 @@ const SubPageHero = ({ path }: { path: string }) => {
           src={option.image}
           alt=""
           className="absolute inset-0 w-full h-full object-cover object-center"
+          onError={(e) => {
+            e.currentTarget.src = PLACEHOLDER_CATEGORY_IMAGE;
+          }}
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-[#2a1810]/95 via-[#4a2511]/75 to-[#8b1a1a]/40" />

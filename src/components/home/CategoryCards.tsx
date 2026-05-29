@@ -19,7 +19,7 @@ const CategoryCards = () => (
             <Link
               key={cat.path}
               to={cat.path}
-              className="group relative block overflow-hidden rounded-[28px] h-[360px] sm:h-[400px]"
+              className="group relative block overflow-hidden rounded-[24px] sm:rounded-[28px] h-[260px] sm:h-[400px]"
             >
               <img
                 src={image}
@@ -37,19 +37,19 @@ const CategoryCards = () => (
                 aria-hidden
               />
 
-              <div className="absolute bottom-6 sm:bottom-7 left-6 sm:left-7 right-16 z-10">
-                <h2 className="text-[28px] font-serif font-medium text-white tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+              <div className="absolute bottom-5 sm:bottom-7 left-5 sm:left-7 right-16 z-10">
+                <h2 className="text-[22px] sm:text-[28px] font-serif font-medium text-white tracking-tight leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                   {cat.label}
                 </h2>
                 {cat.description && (
-                  <p className="mt-2 text-[15px] text-white/90 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] font-body">
+                  <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-[15px] text-white/90 leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)] font-body line-clamp-2">
                     {cat.description}
                   </p>
                 )}
               </div>
 
               <div
-                className="absolute bottom-6 sm:bottom-7 right-6 sm:right-7 w-12 h-12 rounded-full bg-[#A12A2A] text-white flex items-center justify-center z-10 transition-all duration-300 group-hover:scale-110"
+                className="absolute bottom-5 sm:bottom-7 right-5 sm:right-7 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#A12A2A] text-white flex items-center justify-center z-10 transition-all duration-300 group-hover:scale-110"
                 aria-hidden
               >
                 <ArrowUpRight className="w-5 h-5" />

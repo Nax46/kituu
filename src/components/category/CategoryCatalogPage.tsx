@@ -32,7 +32,7 @@ const ProductGrid = ({
   products: ReturnType<typeof getFeaturedForPath>;
   columns?: string;
 }) => (
-  <div className={`grid ${columns} gap-3 sm:gap-4 md:gap-5`}>
+  <div className={`grid ${columns} gap-2.5 sm:gap-4 md:gap-5`}>
     {products.map((product) => (
       <ProductCard key={product.id} product={product} />
     ))}

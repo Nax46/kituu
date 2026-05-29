@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram, MessageCircle, Twitter, Youtube } from "lucide-react";
 
 const companyLinks = [
-  { label: "About", href: "/contact/contact-us" },
-  { label: "Careers", href: "/contact/contact-us" },
-  { label: "Privacy", href: "/contact/contact-us" },
-  { label: "Terms", href: "/contact/contact-us" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 const supportLinks = [
-  { label: "Contact", href: "/contact/contact-us" },
-  { label: "FAQ", href: "/contact/faq" },
-  { label: "Shipping", href: "/contact/support" },
+  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Shipping", href: "/shipping" },
 ];
 
 const social = [

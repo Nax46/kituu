@@ -14,7 +14,7 @@ const FeaturedProducts = () => {
           subtitle="Twelve handcrafted wooden pieces chosen for quality, character, and timeless appeal."
           href="/home/featured-products"
         />
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5">
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}

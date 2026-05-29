@@ -63,7 +63,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
   return (
     <article className={cn("product-card-reveal group h-full", className)}>
       <div className="premium-card">
-        <div className="relative h-[320px] overflow-hidden rounded-xl bg-[#111] shrink-0">
+        <div className="relative h-[200px] xs:h-[220px] sm:h-[320px] overflow-hidden rounded-xl bg-[#111] shrink-0">
           <Link to={`/product/${product.id}`} className="block absolute inset-0" aria-label={product.name}>
             <img
               src={product.image}
@@ -98,7 +98,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
                 type="button"
                 onClick={handleWishlist}
                 className={cn(
-                  "w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm",
+                  "w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 shadow-sm",
                   wished
                     ? "bg-primary text-primary-foreground"
                     : "bg-white/95 text-primary/70 hover:text-primary active:scale-95",
@@ -137,14 +137,14 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
           </div>
         </div>
 
-        <div className="premium-card-body">
+        <div className="premium-card-body !p-3 sm:!p-[1.125rem]">
           <Link to={`/product/${product.id}`} className="flex flex-col flex-1 min-h-0">
-            <p className="type-eyebrow mb-1 truncate normal-case tracking-[0.16em]">{product.category}</p>
-            <h3 className="type-card-title line-clamp-2 min-h-[2.35rem] sm:min-h-[2.5rem] group-hover:text-primary transition-colors duration-200 mb-2">
+            <p className="type-eyebrow mb-0.5 truncate normal-case tracking-[0.16em]">{product.category}</p>
+            <h3 className="type-card-title text-[15px] leading-snug sm:text-card-title line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] group-hover:text-primary transition-colors duration-200 mb-1">
               {product.name}
             </h3>
 
-            <div className="flex items-center gap-0.5 mb-2.5 flex-wrap">
+            <div className="flex items-center gap-0.5 mb-1.5 flex-wrap">
               <div className="flex items-center gap-px shrink-0">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
@@ -175,11 +175,11 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             </div>
           </Link>
 
-          <div className="md:hidden flex gap-2 mt-3 pt-3 border-t border-[#8b1a1a]/10">
+          <div className="md:hidden flex gap-1.5 mt-2 pt-2 border-t border-[#8b1a1a]/10">
             <button
               type="button"
               onClick={handleQuickView}
-              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg border border-[#8b1a1a]/15 bg-[#F9F7F5] text-[#4A2511] text-[11px] min-h-[36px]"
+              className="type-btn flex-1 flex items-center justify-center gap-1 py-1 rounded-lg border border-[#8b1a1a]/15 bg-[#F9F7F5] text-[#4A2511] text-[10.5px] min-h-[32px]"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               View
@@ -187,7 +187,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             <button
               type="button"
               onClick={handleCart}
-              className="type-btn flex-1 flex items-center justify-center gap-1 py-2 rounded-lg bg-primary text-primary-foreground text-[11px] min-h-[36px]"
+              className="type-btn flex-1 flex items-center justify-center gap-1 py-1 rounded-lg bg-primary text-primary-foreground text-[10.5px] min-h-[32px]"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               Add

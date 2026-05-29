@@ -40,7 +40,13 @@ const ProductSlider = ({ products, className }: ProductSliderProps) => {
 
       <div
         ref={scrollRef}
-        className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none -mx-1 px-1"
+        className={cn(
+          "flex gap-4 sm:gap-6 overflow-x-auto pb-4 -mx-1 px-1",
+          "snap-x snap-mandatory scrollbar-none",
+          "overscroll-x-contain",
+          "scroll-smooth",
+          "[touch-action:pan-x]",
+        )}
       >
         {products.map((product, index) => (
           <div

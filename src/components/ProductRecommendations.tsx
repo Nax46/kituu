@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const VISIBLE_AT_ONCE = 5;
+const VISIBLE_AT_ONCE = 3;
 const SLIDE_SIZE = `${100 / VISIBLE_AT_ONCE}%`;
 
 function getRecommendations(currentId: string | number): Product[] {
@@ -23,77 +23,43 @@ interface ProductRecommendationsProps {
 const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProps) => {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const tweenRaf = useRef<number | null>(null);
   const recommendations = useMemo(
     () => getRecommendations(currentProductId),
     [currentProductId],
   );
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "center",
-    containScroll: false,
+    containScroll: "trimSnaps",
     dragFree: false,
     skipSnaps: false,
-    watchDrag: (_, event) => {
-      if (event.pointerType === "touch") return true;
-      return typeof window !== "undefined" && "ontouchstart" in window;
-    },
   });
 
-  const applyCenterHighlight = useCallback(() => {
+  const syncSelected = useCallback(() => {
     if (!emblaApi) return;
-
-    const root = emblaApi.rootNode();
-    const rootRect = root.getBoundingClientRect();
-    const rootCenter = rootRect.left + rootRect.width / 2;
-
-    emblaApi.slideNodes().forEach((slide) => {
-      const inner = slide.querySelector<HTMLElement>("[data-reco-inner]");
-      if (!inner) return;
-
-      const rect = slide.getBoundingClientRect();
-      const slideCenter = rect.left + rect.width / 2;
-      const offset = Math.abs(rootCenter - slideCenter);
-      const isCenter = offset < rootRect.width * 0.08;
-
-      inner.style.transform = "scale(1)";
-      inner.style.opacity = "1";
-      inner.dataset.center = isCenter ? "true" : "false";
-      slide.style.zIndex = isCenter ? "20" : "10";
-    });
+    setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
-
-  const onScroll = useCallback(() => {
-    if (tweenRaf.current !== null) cancelAnimationFrame(tweenRaf.current);
-    tweenRaf.current = requestAnimationFrame(() => {
-      applyCenterHighlight();
-      tweenRaf.current = null;
-    });
-  }, [applyCenterHighlight]);
 
   useEffect(() => {
     if (!emblaApi) return;
 
-    applyCenterHighlight();
-    emblaApi.on("scroll", onScroll);
-    emblaApi.on("reInit", applyCenterHighlight);
-    emblaApi.on("resize", applyCenterHighlight);
-    emblaApi.on("select", applyCenterHighlight);
+    syncSelected();
+    emblaApi.on("reInit", syncSelected);
+    emblaApi.on("select", syncSelected);
 
     return () => {
-      emblaApi.off("scroll", onScroll);
-      emblaApi.off("reInit", applyCenterHighlight);
-      emblaApi.off("resize", applyCenterHighlight);
-      emblaApi.off("select", applyCenterHighlight);
+      emblaApi.off("reInit", syncSelected);
+      emblaApi.off("select", syncSelected);
     };
-  }, [emblaApi, onScroll, applyCenterHighlight]);
+  }, [emblaApi, syncSelected]);
 
   useEffect(() => {
     if (!emblaApi) return;
     emblaApi.reInit({ loop: recommendations.length > 1, align: "center" });
-    applyCenterHighlight();
-  }, [emblaApi, recommendations, currentProductId, applyCenterHighlight]);
+    syncSelected();
+  }, [emblaApi, recommendations, currentProductId, syncSelected]);
 
   useEffect(() => {
     if (!emblaApi || isMobile) return;
@@ -147,24 +113,35 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
         </h2>
         <p className="text-sm font-body text-muted-foreground max-w-md mx-auto leading-relaxed">
           {isMobile
-            ? "Swipe to see more, five pieces at a time."
-            : "Five at a time, swipe, arrow keys, or buttons for the rest."}
+            ? "Swipe to see more, three pieces at a time."
+            : "Three at a time, swipe, arrow keys, or buttons for the rest."}
         </p>
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-1 sm:px-2">
-        <div ref={emblaRef} className="reco-viewport overflow-hidden py-4 sm:py-8">
-          <div className="flex touch-pan-y items-stretch">
-            {recommendations.map((item) => (
+        <div
+          ref={emblaRef}
+          className={cn(
+            "reco-viewport overflow-hidden py-4 sm:py-8",
+            "select-none",
+            "touch-pan-y [touch-action:pan-y_pinch-zoom] overscroll-x-contain",
+          )}
+        >
+          <div className="flex items-stretch will-change-transform">
+            {recommendations.map((item, index) => (
               <div
                 key={item.id}
-                className="reco-slide min-w-0 px-1 sm:px-1.5 flex justify-center items-center"
+                className="reco-slide min-w-0 px-1.5 sm:px-2 flex justify-center items-center"
                 style={{ flex: `0 0 ${SLIDE_SIZE}` }}
+                data-center={index === selectedIndex ? "true" : "false"}
               >
                 <div
                   data-reco-inner
-                  data-center="false"
-                  className="reco-slide-inner group/card relative w-full max-w-[200px] sm:max-w-none mx-auto will-change-transform"
+                  data-center={index === selectedIndex ? "true" : "false"}
+                  className={cn(
+                    "reco-slide-inner group/card relative w-full mx-auto will-change-transform",
+                    "max-w-[240px] sm:max-w-none",
+                  )}
                 >
                   {!isMobile && (
                     <span
@@ -185,14 +162,15 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                   <button
                     type="button"
                     onClick={() => handleProductClick(item.id)}
+                    data-center={index === selectedIndex ? "true" : "false"}
                     className={cn(
                       "reco-card group/btn w-full text-left",
                       "flex flex-col rounded-sm overflow-hidden",
                       "border border-border/40 bg-card",
                       "shadow-[0_4px_24px_-8px_hsl(var(--foreground)/0.08)]",
                       "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                      "group-data-[center=true]/card:border-primary/25",
-                      "group-data-[center=true]/card:shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.22)]",
+                      "data-[center=true]:border-primary/25",
+                      "data-[center=true]:shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.22)]",
                       "hover:-translate-y-1 hover:border-primary/35",
                       "hover:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.2)]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -219,7 +197,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                           "absolute inset-0 bg-gradient-to-t from-foreground/45 via-transparent to-transparent",
                           "opacity-0 transition-opacity duration-500",
                           "group-hover/btn:opacity-100",
-                          "group-data-[center=true]/card:opacity-0",
+                          "data-[center=true]:opacity-0",
                         )}
                       />
                     </div>
@@ -228,7 +206,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                       className={cn(
                         "px-2 py-2 sm:py-3 text-center border-t border-border/30 bg-card/95",
                         "transition-colors duration-500",
-                        "group-data-[center=true]/card:bg-primary/[0.04]",
+                        "data-[center=true]:bg-primary/[0.04]",
                         "group-hover/btn:bg-primary/[0.06]",
                       )}
                     >
@@ -236,7 +214,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                         className={cn(
                           "font-body text-[10px] sm:text-xs font-medium text-foreground leading-snug",
                           "line-clamp-2 transition-all duration-300",
-                          "group-data-[center=true]/card:text-sm group-data-[center=true]/card:font-medium",
+                          "data-[center=true]:text-sm data-[center=true]:font-medium",
                           "group-hover/btn:text-primary group-hover/btn:tracking-wide",
                         )}
                       >

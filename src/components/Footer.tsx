@@ -1,4 +1,5 @@
 // import { MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => (
   <footer className="bg-ink text-parchment pt-16 pb-8 px-4">
@@ -27,18 +28,40 @@ const Footer = () => (
 
         {/* Links */}
         {[
-          { title: "Shop", links: ["Lamps", "Planters", "Decor", "New Arrivals"] },
-          { title: "About", links: ["Process", "Sustainability"] },
-          { title: "Help", links: ["Shipping", "Returns", "FAQs", "Contact"] },
+          {
+            title: "Company",
+            links: [
+              { label: "About", to: "/about" },
+              { label: "Blog", to: "/blog" },
+              { label: "Privacy Policy", to: "/privacy-policy" },
+              { label: "Terms", to: "/terms" },
+            ],
+          },
+          {
+            title: "Customer Support",
+            links: [
+              { label: "Contact", to: "/contact" },
+              { label: "FAQ", to: "/faq" },
+              { label: "Shipping", to: "/shipping" },
+            ],
+          },
+          {
+            title: "Explore",
+            links: [
+              { label: "Categories", to: "/categories" },
+              { label: "Collections", to: "/collections" },
+              { label: "Custom Design", to: "/custom-design" },
+            ],
+          },
         ].map((col) => (
           <div key={col.title}>
             <h4 className="font-body text-xs tracking-[0.2em] uppercase text-sand/60 mb-4">{col.title}</h4>
             <ul className="space-y-2">
               {col.links.map((link) => (
-                <li key={link}>
-                  <a href="#" className="font-body text-sm text-sand/70 hover:text-parchment transition-colors">
-                    {link}
-                  </a>
+                <li key={link.to}>
+                  <Link to={link.to} className="font-body text-sm text-sand/70 hover:text-parchment transition-colors">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

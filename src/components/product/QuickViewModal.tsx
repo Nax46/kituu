@@ -89,7 +89,7 @@ const QuickViewModal = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+        className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
         onClick={closeQuickView}
         role="presentation"
       >
@@ -99,7 +99,13 @@ const QuickViewModal = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 8 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl z-[10000] bg-white shadow-[0_32px_80px_rgba(139,26,26,0.25)] border border-[#8b1a1a]/10"
+          className={cn(
+            "relative w-full overflow-y-auto z-[10000] bg-white border border-[#8b1a1a]/10",
+            "shadow-[0_32px_80px_rgba(139,26,26,0.25)]",
+            "rounded-2xl",
+            "max-w-[min(92vw,38rem)] sm:max-w-6xl",
+            "max-h-[85dvh] sm:max-h-[90vh]",
+          )}
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-view-title"
@@ -108,24 +114,24 @@ const QuickViewModal = () => {
           <button
             type="button"
             onClick={closeQuickView}
-            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/95 text-[#8b1a1a] hover:bg-[#8b1a1a]/5 shadow-sm"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/95 text-[#8b1a1a] hover:bg-[#8b1a1a]/5 shadow-sm"
             aria-label="Close quick view"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="grid md:grid-cols-2 gap-0">
-            <div className="relative min-h-[240px] sm:min-h-[280px] md:min-h-[360px] overflow-hidden bg-[#111]">
+            <div className="relative min-h-[180px] sm:min-h-[280px] md:min-h-[360px] overflow-hidden bg-[#111]">
               <img
                 src={product.image}
                 alt={product.name}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full min-h-[240px] sm:min-h-[280px] md:min-h-[360px] object-cover object-center"
+                className="w-full h-full min-h-[180px] sm:min-h-[280px] md:min-h-[360px] object-cover object-center"
                 onError={(e) => onProductImageError(e, product.image)}
               />
             </div>
-            <div className="p-6 sm:p-8 flex flex-col">
+            <div className="p-4 sm:p-8 flex flex-col">
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/50 font-body mb-1">
                 {product.category}
                 {product.subcategory ? ` · ${product.subcategory}` : ""}
@@ -162,11 +168,11 @@ const QuickViewModal = () => {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#4A2511]/70 font-body leading-relaxed mb-6 flex-1">
+              <p className="text-sm text-[#4A2511]/70 font-body leading-relaxed mb-5 sm:mb-6 flex-1">
                 {product.description}
               </p>
 
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <span className="text-xs font-body text-[#4A2511]/70 uppercase tracking-wider">Qty</span>
                 <div className="flex items-center border border-[#8b1a1a]/15 rounded-lg">
                   <button

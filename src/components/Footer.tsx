@@ -41,8 +41,8 @@ const Footer = () => (
             title: "Customer Support",
             links: [
               { label: "Contact", to: "/contact" },
-              { label: "FAQ", to: "/faq" },
-              { label: "Shipping", to: "/shipping" },
+              { label: "FAQ", to: "/contact/faq" },
+              { label: "Shipping", to: "/contact/support" },
             ],
           },
           {

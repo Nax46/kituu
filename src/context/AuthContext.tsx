@@ -2,8 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { toast } from "sonner";
 import { authFetch, getApiUrl } from "@/lib/api";
 
-/** Set true when backend auth server is running (Render/local API). */
-const USE_AUTH_BACKEND = false;
+/** Production: uses Node API + MongoDB. Set VITE_USE_AUTH_BACKEND=false only for offline UI work. */
+const USE_AUTH_BACKEND = import.meta.env.VITE_USE_AUTH_BACKEND !== "false";
 
 const LOCAL_AUTH_TOKEN = "local_token";
 const LOCAL_USER_KEY = "canvas_user";
@@ -21,7 +21,7 @@ export interface User {
   id: string;
   _id?: string;
   name: string;
-  mobileNumber: string;
+  mobileNumber?: string;
   email?: string;
   role: string;
   username?: string;
@@ -41,7 +41,7 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (loginId: string, password: string, rememberMe?: boolean) => Promise<void>;
-  signup: (name: string, mobileNumber: string, password: string, email?: string, username?: string) => Promise<void>;
+  signup: (name: string, mobileNumber: string | undefined, password: string, email?: string, username?: string) => Promise<void>;
   logout: () => void;
   refreshUser: () => Promise<void>;
   updateProfile: (data: ProfileUpdateData) => Promise<void>;
@@ -245,22 +245,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signup = async (
     name: string,
-    mobileNumber: string,
+    mobileNumber: string | undefined,
     password: string,
     email?: string,
     username?: string,
   ) => {
     setIsLoading(true);
     try {
+      const trimmedMobile = mobileNumber?.trim() || "";
+      const trimmedEmail = email?.trim() || "";
+
       if (!USE_AUTH_BACKEND) {
-        if (!name.trim() || !mobileNumber.trim() || !password.trim()) {
+        if (!name.trim() || !password.trim()) {
           throw new Error("Please fill all required fields");
+        }
+        if (!trimmedMobile && !trimmedEmail) {
+          throw new Error("Provide an email address or mobile number");
         }
         const localUser: User = {
           id: "local_user",
           name: name.trim(),
-          mobileNumber: mobileNumber.trim(),
-          email: email?.trim(),
+          ...(trimmedMobile ? { mobileNumber: trimmedMobile } : {}),
+          email: trimmedEmail || undefined,
           username,
           role: "customer",
         };
@@ -272,10 +278,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
+      const payload: Record<string, string> = {
+        name: name.trim(),
+        password,
+      };
+      if (trimmedMobile) payload.mobileNumber = trimmedMobile;
+      if (trimmedEmail) payload.email = trimmedEmail;
+      if (username?.trim()) payload.username = username.trim();
+
       const res = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, mobileNumber, password, email, username }),
+        body: JSON.stringify(payload),
       });
 
       const text = await res.text();

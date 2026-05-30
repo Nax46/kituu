@@ -30,38 +30,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { authFetch } from "@/lib/api";
+import { useMyOrders } from "@/hooks/useOrdersQuery";
+import AddressBook from "@/components/account/AddressBook";
+import AccountOrderDetail from "@/components/account/AccountOrderDetail";
+import OrderCard from "@/components/orders/OrderCard";
 import { cn } from "@/lib/utils";
 
 type AccountTab = "profile" | "orders" | "address" | "security";
-
-interface OrderItem {
-  productId: number;
-  name: string;
-  price: number;
-  quantity: number;
-  image?: string;
-}
-
-interface UserOrder {
-  _id: string;
-  orderNumber: string;
-  items: OrderItem[];
-  totalAmount: number;
-  status: string;
-  paymentMethod: string;
-  paymentStatus: string;
-  createdAt: string;
-}
-
-const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800 border-amber-200",
-  confirmed: "bg-blue-100 text-blue-800 border-blue-200",
-  processing: "bg-indigo-100 text-indigo-800 border-indigo-200",
-  shipped: "bg-purple-100 text-purple-800 border-purple-200",
-  delivered: "bg-green-100 text-green-800 border-green-200",
-  cancelled: "bg-red-100 text-red-800 border-red-200",
-};
 
 const NAV_ITEMS: { id: AccountTab; label: string; icon: typeof User; desc: string }[] = [
   { id: "profile", label: "Profile", icon: User, desc: "Personal details" },
@@ -140,11 +115,16 @@ const AccountPage = () => {
   const { totalItemCount, setIsOpen: setWishlistOpen } = useWishlist();
 
   const tabParam = searchParams.get("tab") as AccountTab | null;
+  const selectedOrderId = searchParams.get("orderId");
+  const orderView = searchParams.get("view");
   const activeTab: AccountTab =
-    tabParam && NAV_ITEMS.some((n) => n.id === tabParam) ? tabParam : "profile";
+    selectedOrderId
+      ? "orders"
+      : tabParam && NAV_ITEMS.some((n) => n.id === tabParam)
+        ? tabParam
+        : "profile";
 
-  const [orders, setOrders] = useState<UserOrder[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(false);
+  const { data: orders = [], isLoading: ordersLoading } = useMyOrders();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -181,17 +161,15 @@ const AccountPage = () => {
     }
   }, [user]);
 
-  useEffect(() => {
-    if (activeTab === "orders" && isAuthenticated) {
-      setOrdersLoading(true);
-      authFetch("/user-orders")
-        .then((res) => setOrders(res.data || []))
-        .catch(() => setOrders([]))
-        .finally(() => setOrdersLoading(false));
-    }
-  }, [activeTab, isAuthenticated]);
-
   const setTab = (tab: AccountTab) => setSearchParams({ tab });
+
+  const openOrderDetail = (orderId: string, view?: "track") => {
+    const params = new URLSearchParams({ tab: "orders", orderId });
+    if (view === "track") params.set("view", "track");
+    setSearchParams(params);
+  };
+
+  const closeOrderDetail = () => setSearchParams({ tab: "orders" });
 
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -407,8 +385,13 @@ const AccountPage = () => {
             )}
 
             {activeTab === "address" && (
+              <div className="space-y-6">
               <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
-                <SectionHeader icon={MapPin} title="Delivery Address" subtitle="Required for checkout and delivery" />
+                <SectionHeader icon={MapPin} title="Saved Addresses" subtitle="Manage delivery addresses for checkout" />
+                <AddressBook />
+              </div>
+              <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
+                <SectionHeader icon={MapPin} title="Profile Address (legacy)" subtitle="Synced to your account profile" />
                 <form onSubmit={handleAddressSave} className="space-y-5">
                   <Field icon={Home} label="Street Address" required>
                     <textarea
@@ -443,78 +426,51 @@ const AccountPage = () => {
                   <SaveButton loading={profileSaving} label="Save Address" />
                 </form>
               </div>
+              </div>
             )}
 
             {activeTab === "orders" && (
               <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
-                <SectionHeader icon={Package} title="My Orders" subtitle="Track and view your order history" />
-                {ordersLoading ? (
-                  <div className="flex justify-center py-16">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                  </div>
-                ) : orders.length === 0 ? (
-                  <div className="text-center py-16">
-                    <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-4">
-                      <ShoppingBag className="w-8 h-8 text-primary/30" />
-                    </div>
-                    <p className="font-display text-lg text-foreground/80 mb-1">No orders yet</p>
-                    <p className="font-body text-sm text-muted-foreground mb-6">Orders appear here after checkout</p>
-                    <Link
-                      to="/#arrivals"
-                      className="inline-flex px-6 py-2.5 bg-primary text-primary-foreground rounded-xl font-body text-sm font-medium"
-                    >
-                      Start Shopping
-                    </Link>
-                  </div>
+                {selectedOrderId ? (
+                  <AccountOrderDetail
+                    orderId={selectedOrderId}
+                    view={orderView}
+                    onBack={closeOrderDetail}
+                  />
                 ) : (
-                  <div className="space-y-4">
-                    {orders.map((order) => (
-                      <div key={order._id} className="border border-border/50 rounded-xl p-4">
-                        <div className="flex flex-wrap justify-between gap-2 mb-3">
-                          <div>
-                            <p className="font-body text-sm font-semibold">#{order.orderNumber}</p>
-                            <p className="text-[11px] text-muted-foreground">
-                              {new Date(order.createdAt).toLocaleDateString("en-IN", {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                              })}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={cn(
-                                "text-[10px] font-medium uppercase px-2 py-0.5 rounded-full border",
-                                STATUS_STYLES[order.status] || STATUS_STYLES.pending
-                              )}
-                            >
-                              {order.status}
-                            </span>
-                            <span className="font-display font-semibold text-primary">
-                              ₹{order.totalAmount.toLocaleString("en-IN")}
-                            </span>
-                          </div>
-                        </div>
-                        {order.items.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-3 text-sm py-1">
-                            <div className="w-10 h-10 rounded-lg bg-[#F9F7F5] overflow-hidden border border-border/30">
-                              {item.image && <img src={item.image} alt="" className="w-full h-full object-cover" />}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="font-body truncate">{item.name}</p>
-                              <p className="text-[11px] text-muted-foreground">Qty: {item.quantity}</p>
-                            </div>
-                            <p className="font-body font-medium">
-                              ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                            </p>
-                          </div>
-                        ))}
-                        <div className="mt-2 pt-2 border-t border-border/40 text-[11px] text-muted-foreground capitalize">
-                          {order.paymentMethod === "cod" ? "Cash on Delivery" : "Paid Online"} · {order.paymentStatus}
-                        </div>
+                  <>
+                    <SectionHeader icon={Package} title="My Orders" subtitle="Track and view your order history" />
+                    {ordersLoading ? (
+                      <div className="flex justify-center py-16">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
                       </div>
-                    ))}
-                  </div>
+                    ) : orders.length === 0 ? (
+                      <div className="text-center py-16">
+                        <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-4">
+                          <ShoppingBag className="w-8 h-8 text-primary/30" />
+                        </div>
+                        <p className="font-display text-lg text-foreground/80 mb-1">No orders yet</p>
+                        <p className="font-body text-sm text-muted-foreground mb-6">Orders appear here after checkout</p>
+                        <Link
+                          to="/#arrivals"
+                          className="inline-flex px-6 py-2.5 bg-primary text-primary-foreground rounded-xl font-body text-sm font-medium"
+                        >
+                          Start Shopping
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {orders.map((order) => (
+                          <OrderCard
+                            key={order._id}
+                            order={order}
+                            onViewDetails={(id) => openOrderDetail(id)}
+                            onTrackOrder={(id) => openOrderDetail(id, "track")}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             )}

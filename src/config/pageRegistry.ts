@@ -110,6 +110,13 @@ registry.set(
 );
 
 [
+  ["/account?tab=orders", "My Orders", "Track your orders, payments, and delivery timeline."],
+  ["/order-success", "Order Success", "Your order has been placed successfully."],
+].forEach(([path, label, desc]) => {
+  if (!registry.has(path)) registry.set(path, buildMeta(path, label, desc));
+});
+
+[
   ["/about", "About", "Learn about OnCanvas craftsmanship and our Bundi workshop."],
   ["/privacy-policy", "Privacy Policy", "How OnCanvas collects, uses, and protects your information."],
   ["/terms", "Terms", "Terms and conditions for using OnCanvas."],

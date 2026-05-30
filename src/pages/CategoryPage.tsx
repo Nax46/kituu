@@ -13,13 +13,14 @@ import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { ChevronRight } from "lucide-react";
 
 const CategoryPage = () => {
-  const { id } = useParams();
+  const { "*": splat } = useParams();
+  const id = splat ?? "";
   const fadeIn = useScrollFadeIn();
 
   const categoryPath = id ? `/categories/${id}` : "/categories";
   const filteredProducts = filterProductsByCategoryPath(categoryPath);
 
-  const parts = (id ?? "").split("/").filter(Boolean);
+  const parts = id.split("/").filter(Boolean);
   const categoryName =
     (parts[0] && slugToCategoryLabel(parts[0])) ||
     (parts[0] ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1).replace(/-/g, " ") : "Collection");

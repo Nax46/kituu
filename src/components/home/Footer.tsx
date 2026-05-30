@@ -10,8 +10,8 @@ const companyLinks = [
 
 const supportLinks = [
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Shipping", href: "/shipping" },
+  { label: "FAQ", href: "/contact/faq" },
+  { label: "Shipping", href: "/contact/support" },
 ];
 
 const social = [

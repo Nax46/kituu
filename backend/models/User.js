@@ -15,8 +15,9 @@ const userSchema = new mongoose.Schema({
 
     phone: {
         type: String,
-        required: true,
-        unique: true
+        trim: true,
+        unique: true,
+        sparse: true
     },
 
     password: {

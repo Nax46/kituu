@@ -5,9 +5,14 @@ import { toast } from "sonner";
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useDrawerLayer } from "@/hooks/useDrawerLayer";
-import { getApiUrl, authFetch } from "@/lib/api";
+import { getApiUrl } from "@/lib/api";
+import { createOrder } from "@/lib/ordersApi";
+import { prefetchMyOrders } from "@/hooks/useOrdersQuery";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
+import CheckoutAddressStep from "@/components/checkout/CheckoutAddressStep";
+import { savedAddressToShipping } from "@/lib/addressHelpers";
+import type { SavedAddress } from "@/lib/addressesApi";
 
 const loadScript = (src: string) =>
   new Promise((resolve) => {
@@ -22,39 +27,47 @@ const loadScript = (src: string) =>
     document.body.appendChild(script);
   });
 
+type CheckoutStep = "cart" | "address" | "payment";
+
 const CartDrawer = () => {
   const { items, isOpen, setIsOpen, removeItem, updateQty, total, count, clearCart } = useCart();
   const { user, isAuthenticated, setIsAuthModalOpen } = useAuth();
   const navigate = useNavigate();
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState<CheckoutStep>("cart");
+  const [selectedAddress, setSelectedAddress] = useState<SavedAddress | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const hasAddress = !!(user?.profile?.address?.trim() && user?.profile?.pincode?.trim());
+  const deliveryCharge = total >= 999 ? 0 : 99;
+  const orderTotal = total + deliveryCharge;
 
   const placeOrder = async (
     paymentMethod: "cod" | "online",
     razorpayOrderId?: string,
-    razorpayPaymentId?: string
+    razorpayPaymentId?: string,
   ) => {
+    if (!selectedAddress) {
+      throw new Error("Please select a delivery address");
+    }
+
     const orderItems = items.map((item) => ({
-      productId: item.id,
+      productId: Number.parseInt(String(item.id), 10) || 0,
       name: item.name,
       price: item.price,
       quantity: item.qty,
       image: item.image,
     }));
 
-    await authFetch("/user-orders", {
-      method: "POST",
-      body: JSON.stringify({
-        items: orderItems,
-        paymentMethod,
-        razorpayOrderId,
-        razorpayPaymentId,
-      }),
+    const order = await createOrder({
+      items: orderItems,
+      paymentMethod,
+      razorpayOrderId,
+      razorpayPaymentId,
+      shippingAddress: savedAddressToShipping(selectedAddress),
     });
 
     clearCart();
+    await prefetchMyOrders();
+    return order;
   };
 
   const handleCheckoutClick = () => {
@@ -64,24 +77,25 @@ const CartDrawer = () => {
       setIsAuthModalOpen(true);
       return;
     }
-    if (!hasAddress) {
-      toast.error("Please add your delivery address first");
-      setIsOpen(false);
-      navigate("/account?tab=address");
-      return;
-    }
-    setShowPaymentModal(true);
+    setCheckoutStep("address");
+  };
+
+  const handleAddressConfirmed = (address: SavedAddress) => {
+    setSelectedAddress(address);
+    setCheckoutStep("payment");
   };
 
   const handleCOD = async () => {
     setIsProcessing(true);
     try {
-      await placeOrder("cod");
-      toast.success("Order placed! Cash on Delivery selected. We'll contact you soon.");
-      setShowPaymentModal(false);
+      const order = await placeOrder("cod");
+      toast.success("Order placed! Cash on Delivery selected.");
+      setCheckoutStep("cart");
+      setSelectedAddress(null);
       setIsOpen(false);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to place order");
+      navigate(`/order-success?orderId=${encodeURIComponent(order.orderId || order.orderNumber)}`);
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to place order");
     } finally {
       setIsProcessing(false);
     }
@@ -90,7 +104,7 @@ const CartDrawer = () => {
   const handleOnlinePayment = async () => {
     if (!isAuthenticated || !user) {
       setIsAuthModalOpen(true);
-      setShowPaymentModal(false);
+      setCheckoutStep("address");
       return;
     }
     setIsProcessing(true);
@@ -108,7 +122,7 @@ const CartDrawer = () => {
       const orderResponse = await fetch(`${API_URL}/payment/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ amount: total * 100, currency: "INR" }),
+        body: JSON.stringify({ amount: orderTotal * 100, currency: "INR" }),
       });
 
       const orderData = await orderResponse.json();
@@ -122,7 +136,7 @@ const CartDrawer = () => {
         description: "Purchase from OnCanvas by Aryans Art",
         image: "/ON_CANVAS_FULL_Logo-removebg-preview.png",
         order_id: orderData.order_id,
-        handler: async (response: any) => {
+        handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           try {
             const verifyRes = await fetch(`${API_URL}/payment/verify-payment`, {
               method: "POST",
@@ -136,13 +150,15 @@ const CartDrawer = () => {
             const verifyData = await verifyRes.json();
             if (verifyRes.ok && verifyData.success) {
               try {
-                await placeOrder("online", response.razorpay_order_id, response.razorpay_payment_id);
-                toast.success(`Payment successful! Order confirmed.`);
+                const order = await placeOrder("online", response.razorpay_order_id, response.razorpay_payment_id);
+                toast.success("Payment successful! Order confirmed.");
+                setCheckoutStep("cart");
+                setSelectedAddress(null);
+                setIsOpen(false);
+                navigate(`/order-success?orderId=${encodeURIComponent(order.orderId || order.orderNumber)}`);
               } catch {
-                toast.success(`Payment received. Contact support if order is missing.`);
+                toast.success("Payment received. Contact support if order is missing.");
               }
-              setShowPaymentModal(false);
-              setIsOpen(false);
             } else {
               toast.error(verifyData.error || "Payment verification failed");
             }
@@ -159,15 +175,14 @@ const CartDrawer = () => {
         modal: { ondismiss: () => setIsProcessing(false) },
       };
 
-      const rzp = new (window as any).Razorpay(options);
-      rzp.on("payment.failed", (response: any) => {
+      const rzp = new (window as { Razorpay: new (opts: typeof options) => { open: () => void; on: (e: string, cb: (r: { error: { description: string } }) => void) => void } }).Razorpay(options);
+      rzp.on("payment.failed", (response) => {
         toast.error(response.error.description);
         setIsProcessing(false);
       });
       rzp.open();
-      setShowPaymentModal(false);
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Payment failed");
     } finally {
       setIsProcessing(false);
     }
@@ -175,13 +190,22 @@ const CartDrawer = () => {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      setShowPaymentModal(false);
+      setCheckoutStep("cart");
+      setSelectedAddress(null);
     }
   }, [isAuthenticated]);
 
+  useEffect(() => {
+    if (!isOpen) {
+      setCheckoutStep("cart");
+      setSelectedAddress(null);
+    }
+  }, [isOpen]);
+
   const closeDrawer = useCallback(() => {
     setIsOpen(false);
-    setShowPaymentModal(false);
+    setCheckoutStep("cart");
+    setSelectedAddress(null);
   }, [setIsOpen]);
 
   useDrawerLayer(isOpen, closeDrawer);
@@ -209,9 +233,15 @@ const CartDrawer = () => {
                 <ShoppingBag className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <h3 className="font-display text-xl font-medium text-foreground">Shopping Bag</h3>
+                <h3 className="font-display text-xl font-medium text-foreground">
+                  {checkoutStep === "address" ? "Checkout" : checkoutStep === "payment" ? "Payment" : "Shopping Bag"}
+                </h3>
                 <p className="font-body text-[11px] text-muted-foreground mt-0.5">
-                  {count} item{count !== 1 ? "s" : ""} in your cart
+                  {checkoutStep === "cart"
+                    ? `${count} item${count !== 1 ? "s" : ""} in your cart`
+                    : checkoutStep === "address"
+                      ? "Step 1 of 2 — Delivery address"
+                      : "Step 2 of 2 — Payment method"}
                 </p>
               </div>
             </div>
@@ -225,12 +255,14 @@ const CartDrawer = () => {
             </button>
           </div>
 
-          {items.length > 0 && (
+          {items.length > 0 && checkoutStep === "cart" && (
             <div className="mt-3 flex items-center gap-2 px-3 py-2 bg-accent/10 rounded-lg border border-accent/20">
               <Sparkles className="w-3.5 h-3.5 text-accent flex-shrink-0" />
               <p className="font-body text-[11px] text-foreground/80">
                 {total >= 999 ? (
-                  <span>You qualify for <strong>free delivery</strong>!</span>
+                  <span>
+                    You qualify for <strong>free delivery</strong>!
+                  </span>
                 ) : (
                   <span>Add ₹{(999 - total).toLocaleString("en-IN")} more for free delivery</span>
                 )}
@@ -239,103 +271,113 @@ const CartDrawer = () => {
           )}
         </div>
 
-        {/* Items */}
-        <div className="flex-1 overflow-y-auto px-4 py-4">
-          {showLoginGate ? (
-            <div className="flex flex-col items-center justify-center h-full text-center px-6">
-              <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                <LogIn className="w-8 h-8 text-primary" />
-              </div>
-              <p className="font-display text-lg text-foreground/80 mb-1">Login required</p>
-              <p className="font-body text-sm text-muted-foreground mb-6">
-                Please log in to add items to your cart and checkout
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  setIsAuthModalOpen(true);
-                }}
-                className="px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-body text-sm font-medium hover:bg-primary/90 transition-colors"
-              >
-                Log In to Continue
-              </button>
-            </div>
-          ) : items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-center px-6">
-              <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mb-4">
-                <ShoppingBag className="w-8 h-8 text-primary/30" />
-              </div>
-              <p className="font-display text-lg text-foreground/80 mb-1">Your bag is empty</p>
-              <p className="font-body text-sm text-muted-foreground mb-6">
-                Discover handcrafted art pieces curated just for you
-              </p>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-body text-sm font-medium hover:bg-primary/90 transition-colors"
-              >
-                Start Shopping
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {items.map((item) => (
-                <div
-                  key={item.id}
-                  className="group flex items-start gap-3 p-3 rounded-xl border border-border/50 bg-card/40 hover:bg-card/80 hover:border-primary/20 transition-all duration-200"
-                >
-                  <div className="w-[72px] h-[72px] rounded-lg overflow-hidden bg-[#F9F7F5] flex-shrink-0 border border-border/30">
-                    {item.image ? (
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <ShoppingBag className="w-5 h-5 text-muted-foreground/20" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <p className="font-body text-sm font-medium text-foreground line-clamp-2">{item.name}</p>
-                    <p className="font-display text-base font-semibold text-primary mt-1">
-                      ₹{item.price.toLocaleString("en-IN")}
-                    </p>
-
-                    <div className="flex items-center justify-between mt-2.5">
-                      <div className="flex items-center gap-0 border border-border rounded-lg overflow-hidden">
-                        <button
-                          onClick={() => updateQty(item.id, item.qty - 1)}
-                          className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="font-body text-sm w-8 text-center border-x border-border">{item.qty}</span>
-                        <button
-                          onClick={() => updateQty(item.id, item.qty + 1)}
-                          className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <p className="font-body text-sm font-semibold text-foreground">
-                        ₹{(item.price * item.qty).toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => removeItem(item.id)}
-                    className="p-1.5 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+        {/* Items — hidden during address/payment steps */}
+        {checkoutStep === "cart" && (
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            {showLoginGate ? (
+              <div className="flex flex-col items-center justify-center h-full text-center px-6">
+                <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <LogIn className="w-8 h-8 text-primary" />
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+                <p className="font-display text-lg text-foreground/80 mb-1">Login required</p>
+                <p className="font-body text-sm text-muted-foreground mb-6">
+                  Please log in to add items to your cart and checkout
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setIsAuthModalOpen(true);
+                  }}
+                  className="px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-body text-sm font-medium hover:bg-primary/90 transition-colors"
+                >
+                  Log In to Continue
+                </button>
+              </div>
+            ) : items.length === 0 ? (
+              <div className="flex flex-col items-center justify-center h-full text-center px-6">
+                <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mb-4">
+                  <ShoppingBag className="w-8 h-8 text-primary/30" />
+                </div>
+                <p className="font-display text-lg text-foreground/80 mb-1">Your bag is empty</p>
+                <p className="font-body text-sm text-muted-foreground mb-6">
+                  Discover handcrafted art pieces curated just for you
+                </p>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-body text-sm font-medium hover:bg-primary/90 transition-colors"
+                >
+                  Start Shopping
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="group flex items-start gap-3 p-3 rounded-xl border border-border/50 bg-card/40 hover:bg-card/80 hover:border-primary/20 transition-all duration-200"
+                  >
+                    <div className="w-[72px] h-[72px] rounded-lg overflow-hidden bg-[#F9F7F5] flex-shrink-0 border border-border/30">
+                      {item.image ? (
+                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <ShoppingBag className="w-5 h-5 text-muted-foreground/20" />
+                        </div>
+                      )}
+                    </div>
 
-        {/* Footer */}
-        {isAuthenticated && items.length > 0 && !showPaymentModal && (
+                    <div className="flex-1 min-w-0">
+                      <p className="font-body text-sm font-medium text-foreground line-clamp-2">{item.name}</p>
+                      <p className="font-display text-base font-semibold text-primary mt-1">
+                        ₹{item.price.toLocaleString("en-IN")}
+                      </p>
+
+                      <div className="flex items-center justify-between mt-2.5">
+                        <div className="flex items-center gap-0 border border-border rounded-lg overflow-hidden">
+                          <button
+                            onClick={() => updateQty(item.id, item.qty - 1)}
+                            className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="font-body text-sm w-8 text-center border-x border-border">{item.qty}</span>
+                          <button
+                            onClick={() => updateQty(item.id, item.qty + 1)}
+                            className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <p className="font-body text-sm font-semibold text-foreground">
+                          ₹{(item.price * item.qty).toLocaleString("en-IN")}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => removeItem(item.id)}
+                      className="p-1.5 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Address step */}
+        {checkoutStep === "address" && (
+          <CheckoutAddressStep
+            onAddressConfirmed={handleAddressConfirmed}
+            onBack={() => setCheckoutStep("cart")}
+          />
+        )}
+
+        {/* Footer — cart summary */}
+        {isAuthenticated && items.length > 0 && checkoutStep === "cart" && (
           <div className="border-t border-border/50 px-6 py-5 bg-gradient-to-t from-primary/[0.02] to-transparent space-y-3">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -348,7 +390,12 @@ const CartDrawer = () => {
                 <span className="font-body text-sm text-muted-foreground flex items-center gap-1.5">
                   <Truck className="w-3.5 h-3.5" /> Delivery
                 </span>
-                <span className={cn("font-body text-sm", total >= 999 ? "text-green-600 font-medium" : "text-foreground")}>
+                <span
+                  className={cn(
+                    "font-body text-sm",
+                    total >= 999 ? "text-green-600 font-medium" : "text-foreground",
+                  )}
+                >
                   {deliveryEstimate}
                 </span>
               </div>
@@ -362,7 +409,7 @@ const CartDrawer = () => {
               <div className="flex items-center justify-between">
                 <span className="font-display text-base font-medium text-foreground">Total</span>
                 <span className="font-display text-xl font-semibold text-primary">
-                  ₹{(total + (total >= 999 ? 0 : 99)).toLocaleString("en-IN")}
+                  ₹{orderTotal.toLocaleString("en-IN")}
                 </span>
               </div>
             </div>
@@ -376,15 +423,23 @@ const CartDrawer = () => {
           </div>
         )}
 
-        {/* Payment Method Selection */}
-        {isAuthenticated && showPaymentModal && (
-          <div className="border-t border-border/50 px-6 py-6 bg-background animate-in slide-in-from-bottom duration-200">
+        {/* Payment step */}
+        {isAuthenticated && checkoutStep === "payment" && (
+          <div className="border-t border-border/50 px-6 py-6 bg-background animate-in slide-in-from-bottom duration-200 flex-1 overflow-y-auto">
+            {selectedAddress ? (
+              <div className="mb-5 p-3 rounded-xl border border-primary/15 bg-primary/5">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-body mb-1">Deliver to</p>
+                <p className="font-body text-sm font-semibold">{selectedAddress.label} — {selectedAddress.name}</p>
+                <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                  {selectedAddress.addressLine1}, {selectedAddress.city} {selectedAddress.pincode}
+                </p>
+              </div>
+            ) : null}
+
             <p className="font-display text-lg font-medium text-foreground mb-1">Choose Payment Method</p>
             <p className="font-body text-xs text-muted-foreground mb-5">
               Order Total:{" "}
-              <span className="font-semibold text-primary text-sm">
-                ₹{(total + (total >= 999 ? 0 : 99)).toLocaleString("en-IN")}
-              </span>
+              <span className="font-semibold text-primary text-sm">₹{orderTotal.toLocaleString("en-IN")}</span>
             </p>
 
             <div className="space-y-3">
@@ -419,10 +474,10 @@ const CartDrawer = () => {
               </button>
 
               <button
-                onClick={() => setShowPaymentModal(false)}
+                onClick={() => setCheckoutStep("address")}
                 className="w-full py-2.5 font-body text-xs text-muted-foreground hover:text-foreground transition-colors text-center"
               >
-                ← Back to Cart
+                ← Change address
               </button>
             </div>
           </div>
@@ -434,4 +489,3 @@ const CartDrawer = () => {
 };
 
 export default CartDrawer;
-

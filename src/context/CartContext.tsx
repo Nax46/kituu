@@ -127,7 +127,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? prev.map((i) => (i.id === cartItem.id ? { ...i, qty: i.qty + qty } : i))
           : [...prev, { ...cartItem, qty }];
         saveCart(updated);
-        if (!options?.silent) toast.success("Added to cart");
+        if (!options?.silent) {
+          toast.success("Added to cart", {
+            id: "cart-added",
+            duration: 2500,
+          });
+        }
         return updated;
       });
       setIsOpen(true);

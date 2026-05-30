@@ -1,98 +1,96 @@
 import { Router, Request, Response } from 'express';
-import { supabase } from '../lib/supabase';
-import { adminAuth } from '../middleware/adminAuth';
+import Product from '../models/Product';
+import connectDB from '../lib/db';
 
 const router = Router();
 
+function toPublicProduct(p: Record<string, unknown>) {
+  const salePrice = p.salePrice as number | undefined;
+  const price = Number(p.price) || 0;
+  const effectivePrice = salePrice != null && salePrice > 0 ? salePrice : price;
+  let badge: string | undefined;
+  if (p.isBestSeller) badge = 'Best Seller';
+  else if (p.isTrending) badge = 'Trending';
+  else if (p.isFeatured) badge = 'New';
+
+  return {
+    id: p.productId,
+    _id: p._id,
+    slug: p.slug,
+    name: p.name,
+    price: effectivePrice,
+    originalPrice: p.originalPrice || (salePrice ? price : undefined),
+    category: p.category,
+    subcategory: p.subcategory,
+    image: p.image,
+    images: [p.image, ...((p.galleryImages as string[]) || [])].filter(Boolean),
+    description: p.description || p.shortDescription,
+    shortDescription: p.shortDescription,
+    rating: p.rating ?? 4.5,
+    reviewCount: p.reviewCount ?? 0,
+    badge,
+    inStock: p.inStock !== false && p.isActive !== false,
+    isFeatured: p.isFeatured,
+    isTrending: p.isTrending,
+    isBestSeller: p.isBestSeller,
+    tags: p.tags,
+    sku: p.sku,
+    stock: p.stock,
+  };
+}
+
 router.get('/', async (req: Request, res: Response) => {
   try {
-    let query = supabase.from('products').select('*').order('created_at', { ascending: false });
-    
-    if (req.query.category) {
-      query = query.eq('category', req.query.category);
-    }
-    
-    const { data, error } = await query;
-    if (error) throw error;
-    
-    res.json(data);
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable', data: [] });
+
+    const filter: Record<string, unknown> = { isActive: true };
+    if (req.query.category) filter.category = req.query.category;
+    if (req.query.featured === 'true') filter.isFeatured = true;
+    if (req.query.trending === 'true') filter.isTrending = true;
+    if (req.query.bestSeller === 'true') filter.isBestSeller = true;
+
+    const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
+    res.json({ success: true, data: products.map((p) => toPublicProduct(p as Record<string, unknown>)) });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message, data: [] });
   }
 });
 
-router.get('/featured', async (req: Request, res: Response) => {
+router.get('/featured', async (_req: Request, res: Response) => {
   try {
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .eq('is_featured', true)
-      .order('created_at', { ascending: false });
-      
-    if (error) throw error;
-    res.json(data);
+    const db = await connectDB();
+    if (!db) return res.json({ success: true, data: [] });
+    const products = await Product.find({ isActive: true, isFeatured: true })
+      .sort({ createdAt: -1 })
+      .limit(24)
+      .lean();
+    res.json({ success: true, data: products.map((p) => toPublicProduct(p as Record<string, unknown>)) });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message, data: [] });
   }
 });
 
 router.get('/:id', async (req: Request, res: Response) => {
   try {
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .eq('id', req.params.id)
-      .single();
-      
-    if (error) throw error;
-    res.json(data);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
 
-router.post('/', adminAuth, async (req: Request, res: Response) => {
-  try {
-    const { data, error } = await supabase
-      .from('products')
-      .insert([req.body])
-      .select()
-      .single();
-      
-    if (error) throw error;
-    res.status(201).json(data);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+    const idParam = req.params.id;
+    const numericId = Number(idParam);
+    const product = await Product.findOne({
+      isActive: true,
+      $or: [
+        ...(Number.isFinite(numericId) ? [{ productId: numericId }] : []),
+        { slug: idParam },
+        ...(idParam.match(/^[a-f0-9]{24}$/i) ? [{ _id: idParam }] : []),
+      ],
+    }).lean();
 
-router.put('/:id', adminAuth, async (req: Request, res: Response) => {
-  try {
-    const { data, error } = await supabase
-      .from('products')
-      .update(req.body)
-      .eq('id', req.params.id)
-      .select()
-      .single();
-      
-    if (error) throw error;
-    res.json(data);
+    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+    res.json({ success: true, data: toPublicProduct(product as Record<string, unknown>) });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.delete('/:id', adminAuth, async (req: Request, res: Response) => {
-  try {
-    const { error } = await supabase
-      .from('products')
-      .delete()
-      .eq('id', req.params.id);
-      
-    if (error) throw error;
-    res.status(204).send();
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 

@@ -2,23 +2,23 @@ import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useNavigate } from "react-router-dom";
 
 const categories = [
-  { 
-    name: "Lamps", 
-    subtitle: "Warm light, sculpted form", 
+  {
+    name: "Lamps",
+    subtitle: "Warm light, sculpted form",
     image: "/lamps.jfif",
-    id: "lamps"
+    path: "/categories/lamps",
   },
-  { 
-    name: "Painting", 
-    subtitle: "Art that speaks", 
-    image: "/painting.jfif",
-    id: "painting"
+  {
+    name: "Temples",
+    subtitle: "Precision mandir designs",
+    image: "/products/temples/mandir-designs/2.jpg",
+    path: "/categories/temples",
   },
-  { 
-    name: "Decor & Objects", 
-    subtitle: "Details that define spaces", 
+  {
+    name: "Home Decor",
+    subtitle: "Details that define spaces",
     image: "/disign.jfif",
-    id: "decor"
+    path: "/categories/home-decor",
   },
 ];
 
@@ -35,12 +35,12 @@ const ShopByCategory = () => {
             Shop by Category
           </h2>
         </div>
-        <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
           {categories.map((cat) => (
             <div
               key={cat.name}
-              onClick={() => navigate(`/category/${cat.id}`)}
-              className="relative aspect-[4/3] rounded-sm flex flex-col justify-end p-6 sm:p-8 cursor-pointer group overflow-hidden"
+              onClick={() => navigate(cat.path)}
+              className="relative aspect-[5/4] sm:aspect-[4/3] min-h-[200px] sm:min-h-[220px] rounded-sm flex flex-col justify-end p-5 sm:p-8 cursor-pointer group overflow-hidden"
             >
               {/* Background Image */}
               <img 

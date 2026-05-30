@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Heart, ShoppingBag, Star, Minus, Plus } from "lucide-react";
@@ -27,17 +28,11 @@ const QuickViewModal = () => {
     }
   }, [productId, product, closeQuickView]);
 
+  useBodyScrollLock(isOpen);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      setQty(1);
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [isOpen]);
+    if (isOpen) setQty(1);
+  }, [isOpen, productId]);
 
   useEffect(() => {
     if (!productId) return;

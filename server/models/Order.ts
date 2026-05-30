@@ -1,5 +1,18 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
+export type OrderStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'processing'
+  | 'packed'
+  | 'shipped'
+  | 'out_for_delivery'
+  | 'delivered'
+  | 'cancelled'
+  | 'refunded';
+
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
+
 export interface IOrderItem {
   productId: number;
   name: string;
@@ -8,14 +21,21 @@ export interface IOrderItem {
   image?: string;
 }
 
+export interface IOrderTimelineEvent {
+  status: string;
+  atISO: Date;
+  note?: string;
+}
+
 export interface IUserOrder extends Document {
   userId: mongoose.Types.ObjectId;
+  orderId: string;
   orderNumber: string;
   items: IOrderItem[];
   totalAmount: number;
-  status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+  status: OrderStatus;
   paymentMethod: 'cod' | 'online';
-  paymentStatus: 'pending' | 'paid' | 'failed';
+  paymentStatus: PaymentStatus;
   razorpayOrderId?: string;
   razorpayPaymentId?: string;
   shippingAddress: {
@@ -25,7 +45,16 @@ export interface IUserOrder extends Document {
     city: string;
     state: string;
     pincode: string;
+    landmark?: string;
   };
+  trackingId?: string;
+  courierPartner?: string;
+  estimatedDelivery?: Date;
+  timeline: IOrderTimelineEvent[];
+  cancelledAt?: Date;
+  cancelledBy?: 'customer' | 'admin';
+  cancellationReason?: string;
+  refundStatus?: 'none' | 'pending' | 'processed';
   createdAt: Date;
   updatedAt: Date;
 }
@@ -49,6 +78,16 @@ const ShippingAddressSchema = new Schema(
     city: { type: String, required: true },
     state: { type: String, default: '' },
     pincode: { type: String, required: true },
+    landmark: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const TimelineSchema = new Schema(
+  {
+    status: { type: String, required: true },
+    atISO: { type: Date, default: Date.now },
+    note: { type: String, default: '' },
   },
   { _id: false }
 );
@@ -56,28 +95,59 @@ const ShippingAddressSchema = new Schema(
 const UserOrderSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    orderId: { type: String, required: true, unique: true, index: true },
     orderNumber: { type: String, required: true, unique: true },
     items: { type: [OrderItemSchema], required: true },
     totalAmount: { type: Number, required: true },
     status: {
       type: String,
-      enum: ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'],
+      enum: [
+        'pending',
+        'confirmed',
+        'processing',
+        'packed',
+        'shipped',
+        'out_for_delivery',
+        'delivered',
+        'cancelled',
+        'refunded',
+      ],
       default: 'pending',
     },
     paymentMethod: { type: String, enum: ['cod', 'online'], required: true },
     paymentStatus: {
       type: String,
-      enum: ['pending', 'paid', 'failed'],
+      enum: ['pending', 'paid', 'failed', 'refunded'],
       default: 'pending',
     },
     razorpayOrderId: { type: String },
     razorpayPaymentId: { type: String },
     shippingAddress: { type: ShippingAddressSchema, required: true },
+    trackingId: { type: String, default: '' },
+    courierPartner: { type: String, default: '' },
+    estimatedDelivery: { type: Date },
+    timeline: { type: [TimelineSchema], default: [] },
+    cancelledAt: { type: Date },
+    cancelledBy: { type: String, enum: ['customer', 'admin'] },
+    cancellationReason: { type: String, default: '' },
+    refundStatus: {
+      type: String,
+      enum: ['none', 'pending', 'processed'],
+      default: 'none',
+    },
   },
   { timestamps: true }
 );
 
 UserOrderSchema.index({ userId: 1, createdAt: -1 });
+
+UserOrderSchema.set('toJSON', {
+  virtuals: true,
+  transform: (_doc, ret) => {
+    if (!ret.orderId && ret.orderNumber) ret.orderId = ret.orderNumber;
+    return ret;
+  },
+});
 
 const UserOrder: mongoose.Model<IUserOrder> =
   mongoose.models.UserOrder || mongoose.model<IUserOrder>('UserOrder', UserOrderSchema);

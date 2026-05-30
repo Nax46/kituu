@@ -16,6 +16,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
 
 type PasswordStrength = "empty" | "weak" | "medium" | "strong";
@@ -55,16 +56,7 @@ const AuthModal = () => {
     if (isAuthModalOpen) setAuthTab(authModalTab);
   }, [isAuthModalOpen, authModalTab]);
 
-  React.useEffect(() => {
-    if (isAuthModalOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [isAuthModalOpen]);
+  useBodyScrollLock(isAuthModalOpen);
   const [showPassword, setShowPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -159,21 +151,31 @@ const AuthModal = () => {
       return;
     }
 
-    if (signupData.email.trim()) {
-      const em = signupData.email.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
-        setError("Enter a valid email or leave it blank");
-        return;
-      }
+    const mobile = signupData.mobileNumber.trim();
+    const email = signupData.email.trim();
+
+    if (!mobile && !email) {
+      setError("Enter your email or mobile number (at least one is required)");
+      return;
+    }
+
+    if (mobile && mobile.length !== 10) {
+      setError("Enter a valid 10-digit mobile number or leave mobile blank");
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Enter a valid email address");
+      return;
     }
 
     setIsLoading(true);
     try {
       await signup(
         signupData.name.trim(),
-        signupData.mobileNumber,
+        mobile || undefined,
         signupData.password,
-        signupData.email.trim() || undefined,
+        email || undefined,
         signupData.username.trim(),
       );
     } catch (err: unknown) {
@@ -437,7 +439,7 @@ const AuthModal = () => {
                   </div>
                   <div className="min-w-0 space-y-1.5 sm:space-y-2">
                     <Label htmlFor="signupMobile" className={LABEL}>
-                      Mobile
+                      Mobile (optional)
                     </Label>
                     <div className="group relative">
                       <Smartphone
@@ -449,7 +451,6 @@ const AuthModal = () => {
                         type="tel"
                         inputMode="numeric"
                         placeholder="10-digit number"
-                        required
                         value={signupData.mobileNumber}
                         onChange={(e) =>
                           setSignupData({
@@ -463,7 +464,7 @@ const AuthModal = () => {
                   </div>
                   <div className="min-w-0 space-y-1.5 sm:space-y-2">
                     <Label htmlFor="signupEmail" className={LABEL}>
-                      Email (optional)
+                      Email
                     </Label>
                     <div className="group relative">
                       <Mail

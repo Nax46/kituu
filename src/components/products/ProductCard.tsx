@@ -63,7 +63,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
   return (
     <article className={cn("product-card-reveal group h-full", className)}>
       <div className="premium-card">
-        <div className="relative h-[200px] xs:h-[220px] sm:h-[320px] overflow-hidden rounded-xl bg-[#111] shrink-0">
+        <div className="relative h-[180px] xs:h-[200px] sm:h-[320px] overflow-hidden rounded-xl bg-[#111] shrink-0">
           <Link to={`/product/${product.id}`} className="block absolute inset-0" aria-label={product.name}>
             <img
               src={product.image}

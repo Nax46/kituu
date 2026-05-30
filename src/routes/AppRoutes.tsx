@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import SiteLayout from "@/components/layout/SiteLayout";
 import PageCatalogSkeleton from "@/components/site/PageCatalogSkeleton";
@@ -14,17 +14,61 @@ import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import { PLACEHOLDER_ROUTES } from "./placeholderRoutes";
 import { SITE_PATH_ALIASES } from "@/lib/siteCatalogData";
 import { getPageMeta } from "@/config/pageRegistry";
+import RequireAuth from "@/routes/RequireAuth";
+import RequireAdmin from "@/routes/RequireAdmin";
+import { MyOrdersRedirect, OrderDetailRedirect, OrderTrackingRedirect } from "@/routes/orderRedirects";
 
 const PageFallback = () => <PageCatalogSkeleton />;
+
+const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
+
+const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
+const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
+const AdminDashboardPage = lazy(() => import("@/pages/Admin/AdminDashboardPage"));
+const AdminOrdersPage = lazy(() => import("@/pages/Admin/AdminOrdersPage"));
+const AdminOrderDetailPage = lazy(() => import("@/pages/Admin/AdminOrderDetailPage"));
+const AdminProductsPage = lazy(() => import("@/pages/Admin/AdminProductsPage"));
+const AdminProductFormPage = lazy(() => import("@/pages/Admin/AdminProductFormPage"));
+const AdminUsersPage = lazy(() => import("@/pages/Admin/AdminUsersPage"));
+const AdminCustomDesignsPage = lazy(() => import("@/pages/Admin/AdminCustomDesignsPage"));
+const AdminAnalyticsPage = lazy(() => import("@/pages/Admin/AdminAnalyticsPage"));
+const AdminSettingsPage = lazy(() => import("@/pages/Admin/AdminSettingsPage"));
 
 const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<Index />} />
 
     <Route path="/product/:id" element={<ProductPage />} />
-    <Route path="/category/:id" element={<CategoryPage />} />
+    <Route path="/products" element={<Navigate to="/categories" replace />} />
+    <Route path="/category/*" element={<CategoryPage />} />
     <Route path="/search" element={<SearchResults />} />
     <Route path="/account" element={<AccountPage />} />
+
+    <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
+    <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />
+
+    <Route
+      path="/admin"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <RequireAdmin>
+            <AdminLayout />
+          </RequireAdmin>
+        </Suspense>
+      }
+    >
+      <Route index element={<Navigate to="/admin/dashboard" replace />} />
+      <Route path="dashboard" element={<Suspense fallback={<PageFallback />}><AdminDashboardPage /></Suspense>} />
+      <Route path="orders" element={<Suspense fallback={<PageFallback />}><AdminOrdersPage /></Suspense>} />
+      <Route path="orders/:id" element={<Suspense fallback={<PageFallback />}><AdminOrderDetailPage /></Suspense>} />
+      <Route path="products" element={<Suspense fallback={<PageFallback />}><AdminProductsPage /></Suspense>} />
+      <Route path="products/new" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
+      <Route path="products/edit/:id" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
+      <Route path="users" element={<Suspense fallback={<PageFallback />}><AdminUsersPage /></Suspense>} />
+      <Route path="custom-designs" element={<Suspense fallback={<PageFallback />}><AdminCustomDesignsPage /></Suspense>} />
+      <Route path="analytics" element={<Suspense fallback={<PageFallback />}><AdminAnalyticsPage /></Suspense>} />
+      <Route path="settings" element={<Suspense fallback={<PageFallback />}><AdminSettingsPage /></Suspense>} />
+    </Route>
 
     <Route element={<SiteLayout />}>
       <Route path="/blog" element={<BlogPage />} />
@@ -34,6 +78,23 @@ const AppRoutes = () => (
       <Route path="/terms" element={<PlaceholderPage meta={getPageMeta("/terms")} />} />
       <Route path="/faq" element={<Navigate to="/contact/faq" replace />} />
       <Route path="/shipping" element={<Navigate to="/contact/support" replace />} />
+
+      <Route path="/my-orders" element={<MyOrdersRedirect />} />
+      <Route path="/orders" element={<MyOrdersRedirect />} />
+      <Route path="/order/:id" element={<OrderDetailRedirect />} />
+      <Route path="/order-tracking" element={<OrderTrackingRedirect />} />
+      <Route
+        path="/order-success"
+        element={
+          <Suspense fallback={<PageFallback />}>
+            <RequireAuth>
+              <OrderSuccessPage />
+            </RequireAuth>
+          </Suspense>
+        }
+      />
+      <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+      <Route path="/profile" element={<Navigate to="/account" replace />} />
 
       {Object.entries(SITE_PATH_ALIASES).map(([alias, canonical]) => (
         <Route key={alias} path={alias} element={<Navigate to={canonical} replace />} />

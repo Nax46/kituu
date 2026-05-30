@@ -30,11 +30,12 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: "center",
-    containScroll: "trimSnaps",
+    loop: recommendations.length > 3,
+    align: "start",
+    containScroll: "keepSnaps",
     dragFree: false,
     skipSnaps: false,
+    duration: 24,
   });
 
   const syncSelected = useCallback(() => {
@@ -57,7 +58,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
 
   useEffect(() => {
     if (!emblaApi) return;
-    emblaApi.reInit({ loop: recommendations.length > 1, align: "center" });
+    emblaApi.reInit({ loop: recommendations.length > 3, align: "start", containScroll: "keepSnaps" });
     syncSelected();
   }, [emblaApi, recommendations, currentProductId, syncSelected]);
 
@@ -123,8 +124,8 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
           ref={emblaRef}
           className={cn(
             "reco-viewport overflow-hidden py-4 sm:py-8",
-            "select-none",
-            "touch-pan-y [touch-action:pan-y_pinch-zoom] overscroll-x-contain",
+            "select-none touch-pan-x overscroll-x-contain",
+            "[-webkit-overflow-scrolling:touch]",
           )}
         >
           <div className="flex items-stretch will-change-transform">

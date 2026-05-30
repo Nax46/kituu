@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 export interface IUser extends Document {
   name: string;
-  mobileNumber: string;
+  mobileNumber?: string;
   email?: string;
   password?: string;
   role: 'user' | 'admin';
@@ -27,11 +27,18 @@ const UserSchema: Schema = new Schema(
     name: { type: String, required: true },
     mobileNumber: {
       type: String,
-      required: true,
+      trim: true,
       unique: true,
+      sparse: true,
       match: [/^[6-9]\d{9}$/, 'Please provide a valid Indian mobile number'],
     },
-    email: { type: String, lowercase: true, sparse: true },
+    email: {
+      type: String,
+      lowercase: true,
+      trim: true,
+      unique: true,
+      sparse: true,
+    },
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     isActive: { type: Boolean, default: true },

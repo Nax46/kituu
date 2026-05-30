@@ -6,6 +6,7 @@ import { useWishlist } from "@/context/WishlistContext";
 import DesktopMenu from "./DesktopMenu";
 import MobileMenu from "./MobileMenu";
 import ProfileDropdown from "./ProfileDropdown";
+import NotificationDropdown from "./NotificationDropdown";
 import SearchOverlay from "./SearchOverlay";
 import { cn } from "@/lib/utils";
 
@@ -131,6 +132,8 @@ const Navbar = () => {
                   </span>
                 )}
               </button>
+
+              <NotificationDropdown />
 
               <ProfileDropdown />
 

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useCallback } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 const QUICK_VIEW_PARAM = "qv";
 
@@ -20,8 +20,19 @@ export const useQuickView = () => {
 
 export const QuickViewProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   const productId = searchParams.get(QUICK_VIEW_PARAM);
+
+  const clearQuickViewParam = useCallback(() => {
+    if (!searchParams.get(QUICK_VIEW_PARAM)) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete(QUICK_VIEW_PARAM);
+        return next;
+      },
+      { replace: true },
+    );
+  }, [searchParams, setSearchParams]);
 
   const openQuickView = useCallback(
     (id: string) => {
@@ -37,22 +48,8 @@ export const QuickViewProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [searchParams, setSearchParams],
   );
 
-  const closeQuickView = useCallback(() => {
-    if (!searchParams.get(QUICK_VIEW_PARAM)) return;
-    navigate(-1);
-  }, [searchParams, navigate]);
-
-  const resetQuickView = useCallback(() => {
-    if (!searchParams.get(QUICK_VIEW_PARAM)) return;
-    setSearchParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        next.delete(QUICK_VIEW_PARAM);
-        return next;
-      },
-      { replace: true },
-    );
-  }, [searchParams, setSearchParams]);
+  const closeQuickView = clearQuickViewParam;
+  const resetQuickView = clearQuickViewParam;
 
   return (
     <QuickViewContext.Provider value={{ productId, openQuickView, closeQuickView, resetQuickView }}>

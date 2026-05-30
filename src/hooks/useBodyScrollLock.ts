@@ -5,6 +5,7 @@ let lockCount = 0;
 function lockBodyScroll() {
   if (lockCount === 0) {
     document.body.style.overflow = "hidden";
+    document.body.removeAttribute("data-scroll-locked");
   }
   lockCount += 1;
 }
@@ -13,7 +14,15 @@ function unlockBodyScroll() {
   if (lockCount <= 0) return;
   lockCount -= 1;
   if (lockCount === 0) {
-    document.body.style.overflow = "auto";
+    document.body.style.overflow = "";
+  }
+}
+
+/** Force-unlock after route changes or stuck overlays. */
+export function resetBodyScrollLock() {
+  lockCount = 0;
+  if (typeof document !== "undefined") {
+    document.body.style.overflow = "";
   }
 }
 

@@ -1,26 +1,32 @@
 import mongoose from 'mongoose';
 
-const MONGO_URI = process.env.MONGO_URI;
-
-if (!MONGO_URI) {
-  console.error('❌ CRITICAL: MONGO_URI environment variable is missing!');
-  console.error('Please add MONGO_URI to your Railway variables or .env file.');
+function getMongoUri(): string | undefined {
+  return process.env.MONGO_URI || process.env.MONGODB_URI;
 }
 
-/**
- * Global is used here to maintain a cached connection across hot reloads
- * in development. This prevents connections growing exponentially
- * during API Route usage.
- */
-let cached = (global as any).mongoose;
+type MongooseCache = {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose | null> | null;
+};
 
-if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
+const globalCache = global as typeof global & { __mongooseCache?: MongooseCache };
+
+if (!globalCache.__mongooseCache) {
+  globalCache.__mongooseCache = { conn: null, promise: null };
 }
+
+const cached = globalCache.__mongooseCache;
 
 async function connectDB() {
-  if (cached.conn) {
+  const MONGO_URI = getMongoUri();
+
+  if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
+  }
+
+  if (cached.conn && mongoose.connection.readyState !== 1) {
+    cached.conn = null;
+    cached.promise = null;
   }
 
   if (!cached.promise) {
@@ -32,29 +38,38 @@ async function connectDB() {
     };
 
     if (!MONGO_URI) {
-      console.error('❌ MONGO_URI is missing. Cannot connect to DB.');
-      cached.promise = Promise.reject(new Error('MONGO_URI is missing'));
-    } else {
-      cached.promise = mongoose.connect(MONGO_URI, opts)
-        .then((mongoose) => {
-        console.log('✅ Successfully connected to MongoDB Atlas');
-        return mongoose;
+      console.error('❌ MONGO_URI / MONGODB_URI is missing. Add it to server/.env');
+      return null;
+    }
+
+    cached.promise = mongoose
+      .connect(MONGO_URI, opts)
+      .then(async (mongooseInstance) => {
+        console.log('✅ Successfully connected to MongoDB');
+        try {
+          const { ensureUserIndexes } = await import('./ensureUserIndexes');
+          await ensureUserIndexes();
+        } catch (indexErr) {
+          console.error('❌ User index migration failed:', indexErr);
+        }
+        return mongooseInstance;
       })
       .catch((err) => {
-        console.error('❌ MongoDB Connection Error Details:', {
+        console.error('❌ MongoDB Connection Error:', {
           message: err.message,
           code: err.code,
-          name: err.name
+          name: err.name,
         });
+        cached.promise = null;
         return null;
       });
-    }
   }
 
   try {
     cached.conn = await cached.promise;
-  } catch (e) {
+  } catch {
     cached.promise = null;
+    cached.conn = null;
     return null;
   }
 

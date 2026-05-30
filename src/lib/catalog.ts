@@ -5,6 +5,7 @@ import {
   type Product,
   type ProductBadge,
 } from "@/lib/data";
+import { getMongoCatalogProducts } from "@/lib/liveCatalog";
 import { getProductsForPagePath } from "@/lib/categoryProducts";
 import { rankProductsBySearch, type SearchOptions } from "@/lib/search";
 
@@ -80,22 +81,36 @@ function productToStore(p: Product): StoreProduct {
   };
 }
 
-const CATALOG: StoreProduct[] = products.map(productToStore);
+const STATIC_CATALOG: StoreProduct[] = products.map(productToStore);
 
-export const ALL_CATEGORIES = [...new Set(CATALOG.map((p) => p.category))].sort();
-export const ALL_COLLECTIONS = [...new Set(CATALOG.map((p) => p.collection).filter(Boolean))] as string[];
+function buildMergedCatalog(): StoreProduct[] {
+  const mongo = getMongoCatalogProducts().map(productToStore);
+  const mongoIds = new Set(mongo.map((p) => p.id));
+  const staticOnly = STATIC_CATALOG.filter((p) => !mongoIds.has(p.id));
+  return [...mongo, ...staticOnly];
+}
+
+function getCatalog(): StoreProduct[] {
+  return buildMergedCatalog();
+}
+
+export const ALL_CATEGORIES = [...new Set([...STATIC_CATALOG, ...getMongoCatalogProducts().map(productToStore)].map((p) => p.category))].sort();
+export const ALL_COLLECTIONS = [...new Set(getCatalog().map((p) => p.collection).filter(Boolean))] as string[];
 
 export function getAllProducts(): StoreProduct[] {
-  return CATALOG;
+  return getCatalog();
 }
 
 export function getProductById(id: string): StoreProduct | undefined {
+  const catalog = getCatalog();
   const numeric = Number(id);
   if (!Number.isNaN(numeric)) {
+    const fromCatalog = catalog.find((p) => Number(p.id) === numeric);
+    if (fromCatalog) return fromCatalog;
     const fromData = getProductByNumericId(numeric);
     if (fromData) return productToStore(fromData);
   }
-  return CATALOG.find((p) => p.id === id || p.slug === id);
+  return catalog.find((p) => p.id === id || p.slug === id);
 }
 
 export function getRelatedProducts(product: StoreProduct, limit = 4): StoreProduct[] {
@@ -111,7 +126,7 @@ export function filterAndSortProducts(
   filters: ProductFilters,
   sort: SortOption = "popular",
 ): StoreProduct[] {
-  let list = [...CATALOG];
+  let list = [...getCatalog()];
 
   if (filters.category) {
     list = list.filter((p) => p.category === filters.category);
@@ -157,13 +172,13 @@ export function filterAndSortProducts(
 }
 
 export function searchProducts(query: string, options?: SearchOptions): StoreProduct[] {
-  return rankProductsBySearch(CATALOG, query, { limit: options?.limit ?? 12 });
+  return rankProductsBySearch(getCatalog(), query, { limit: options?.limit ?? 12 });
 }
 
 export function searchAllProducts(query: string): StoreProduct[] {
-  return rankProductsBySearch(CATALOG, query);
+  return rankProductsBySearch(getCatalog(), query);
 }
 
 export function countSearchResults(query: string): number {
-  return rankProductsBySearch(CATALOG, query).length;
+  return rankProductsBySearch(getCatalog(), query).length;
 }

@@ -17,6 +17,10 @@ export const getApiUrl = () => {
   }
 
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    // Vite dev proxy (/api → localhost:5000) avoids CORS on any dev port (8080, 8081, …)
+    if (import.meta.env.DEV) {
+      return '/api';
+    }
     return 'http://localhost:5000/api';
   }
 

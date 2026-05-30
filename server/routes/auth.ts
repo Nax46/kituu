@@ -19,6 +19,30 @@ const resolveUserId = (req: AuthRequest) => {
   return String(decoded.id || decoded._id || decoded.userId || '');
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MOBILE_REGEX = /^[6-9]\d{9}$/;
+
+function normalizeSignupFields(body: Record<string, unknown>) {
+  const name = String(body.name || '').trim();
+  const password = String(body.password || '').trim();
+  const mobileRaw = body.mobileNumber ?? body.phone ?? '';
+  const mobileNumber = String(mobileRaw).replace(/\D/g, '').slice(-10) || undefined;
+  const emailRaw = String(body.email || '').trim().toLowerCase();
+  const email = emailRaw || undefined;
+  return { name, password, mobileNumber, email };
+}
+
+function duplicateKeyMessage(error: { keyPattern?: Record<string, unknown> }): string {
+  const keys = Object.keys(error.keyPattern || {});
+  if (keys.includes('phone') || keys.includes('mobileNumber')) {
+    return 'Mobile number already registered';
+  }
+  if (keys.includes('email')) {
+    return 'Email already registered';
+  }
+  return 'Account already exists with these details';
+}
+
 // @route POST /api/auth/signup
 router.post('/signup', async (req: Request, res: Response) => {
   try {
@@ -29,38 +53,62 @@ router.post('/signup', async (req: Request, res: Response) => {
         message: "Database connection unavailable. Please check your MONGO_URI in server/.env." 
       });
     }
-    let { name, mobileNumber, password, email } = req.body;
+    const { name, password, mobileNumber, email } = normalizeSignupFields(req.body);
 
-    // Validation
-    if (!name || !mobileNumber || !password) {
-      return res.status(400).json({ success: false, message: "Missing required fields" });
+    if (!name || !password) {
+      return res.status(400).json({ success: false, message: "Name and password are required" });
     }
 
-    mobileNumber = mobileNumber.trim();
-    password = password.trim();
+    if (!email && !mobileNumber) {
+      return res.status(400).json({
+        success: false,
+        message: "Provide an email address or a 10-digit mobile number",
+      });
+    }
 
-    if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
+    if (mobileNumber && !MOBILE_REGEX.test(mobileNumber)) {
       return res.status(400).json({ success: false, message: "Please provide a valid 10-digit Indian mobile number" });
+    }
+
+    if (email && !EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ success: false, message: "Please provide a valid email address" });
     }
 
     if (password.length < 8) {
       return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
     }
 
-    // Check if user exists
-    const existingUser = await User.findOne({ mobileNumber });
-    if (existingUser) {
-      return res.status(409).json({ success: false, message: "Mobile number already registered" });
+    if (mobileNumber) {
+      const existingMobile = await User.findOne({ mobileNumber });
+      if (existingMobile) {
+        return res.status(409).json({ success: false, message: "Mobile number already registered" });
+      }
+    }
+
+    if (email) {
+      const existingEmail = await User.findOne({ email });
+      if (existingEmail) {
+        return res.status(409).json({ success: false, message: "Email already registered" });
+      }
     }
 
     const user = new User({
       name,
-      mobileNumber,
       password,
-      email
+      ...(mobileNumber ? { mobileNumber } : {}),
+      ...(email ? { email } : {}),
     });
 
     await user.save();
+
+    const { notifyAdmin } = await import('../services/adminNotificationService');
+    await notifyAdmin({
+      title: 'New user registered',
+      message: `${user.name} joined OnCanvas`,
+      type: 'new_user',
+      href: '/admin/users',
+      meta: { userId: String(user._id) },
+    });
 
     const token = generateToken(user._id);
 
@@ -78,6 +126,9 @@ router.post('/signup', async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     console.error('Signup Error:', error);
+    if (error?.code === 11000) {
+      return res.status(409).json({ success: false, message: duplicateKeyMessage(error) });
+    }
     res.status(500).json({ 
       success: false, 
       message: error.message || "Internal server error" 

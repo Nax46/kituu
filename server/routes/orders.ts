@@ -1,130 +1,199 @@
-import { Router, Request, Response } from 'express';
-import { supabase } from '../lib/supabase';
-import { CreateOrderBody } from '../types';
-import { sendOrderConfirmationEmail, sendNewOrderAlertToAdmin } from '../lib/resend';
+import { Router, Response } from 'express';
+import mongoose from 'mongoose';
+import UserOrder from '../models/Order';
+import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
+import connectDB from '../lib/db';
+import { createUserNotification } from '../services/notificationService';
+import { createCustomerOrder } from '../services/orderService';
+import { cancelOrderDocument } from '../services/cancelOrderService';
+import { calculateOrderTotals, generateOrderId, initialTimeline } from '../utils/orderHelpers';
 
 const router = Router();
 
-router.post('/', async (req: Request<{}, {}, CreateOrderBody>, res: Response) => {
+function resolveUserId(req: AuthRequest): string {
+  const decoded = req.user as { id?: string; _id?: string; userId?: string };
+  return String(decoded.id || decoded._id || decoded.userId || '');
+}
+
+async function findUserOrderForUser(idParam: string, userId: string) {
+  const byMongoId = mongoose.Types.ObjectId.isValid(idParam)
+    ? await UserOrder.findOne({ _id: idParam, userId })
+    : null;
+  if (byMongoId) return byMongoId;
+
+  return UserOrder.findOne({
+    userId,
+    $or: [{ orderId: idParam }, { orderNumber: idParam }],
+  });
+}
+
+// POST /api/orders/create
+router.post('/create', verifyToken, async (req: AuthRequest, res: Response) => {
   try {
-    const { customer, items, paymentMethod, shippingAddress, notes } = req.body;
-    
-    // 1. Upsert customer
-    let customerId = customer.id;
-    if (!customerId) {
-      if (!customer.email && !customer.phone) {
-        res.status(400).json({ error: 'Customer email or phone required' });
-        return;
-      }
-      
-      const { data: existing } = await supabase
-        .from('customers')
-        .select('id')
-        .or(`email.eq.${customer.email},phone.eq.${customer.phone}`)
-        .single();
-        
-      if (existing) {
-        customerId = existing.id;
-        await supabase.from('customers').update(customer).eq('id', customerId);
-      } else {
-        const { data: newCustomer, error: custError } = await supabase
-          .from('customers')
-          .insert([customer])
-          .select('id')
-          .single();
-          
-        if (custError) throw custError;
-        customerId = newCustomer.id;
-      }
-    }
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
 
-    // 2. Calculate total
-    const total_amount = items.reduce((acc: number, item: any) => acc + (item.price * item.quantity), 0);
-    const initialStatus = paymentMethod === 'cod' ? 'confirmed' : 'pending';
+    const order = await createCustomerOrder({
+      userId: resolveUserId(req),
+      items: req.body.items,
+      paymentMethod: req.body.paymentMethod,
+      razorpayOrderId: req.body.razorpayOrderId,
+      razorpayPaymentId: req.body.razorpayPaymentId,
+      shippingAddress: req.body.shippingAddress,
+    });
 
-    // 3. Create Order
-    const { data: order, error: orderError } = await supabase
-      .from('orders')
-      .insert([{
-        customer_id: customerId,
-        total_amount,
-        status: initialStatus,
-        payment_method: paymentMethod,
-        payment_status: paymentMethod === 'cod' ? 'pending' : 'pending',
-        shipping_address: shippingAddress,
-        notes
-      }])
-      .select()
-      .single();
-
-    if (orderError) throw orderError;
-
-    // 4. Create Order Items
-    const orderItems = items.map((item: any) => ({
-      order_id: order.id,
-      product_id: item.productId,
-      quantity: item.quantity,
-      price: item.price
-    }));
-
-    const { error: itemsError } = await supabase
-      .from('order_items')
-      .insert(orderItems);
-
-    if (itemsError) throw itemsError;
-
-    // 5. Send Emails if COD
-    if (paymentMethod === 'cod') {
-      const itemsCount = items.reduce((acc: number, item: any) => acc + item.quantity, 0);
-      try {
-        await sendOrderConfirmationEmail(order.id, itemsCount, total_amount);
-        await sendNewOrderAlertToAdmin(
-          order.id,
-          total_amount,
-          customer.name || 'Customer',
-          customer.phone || 'N/A',
-          itemsCount,
-          shippingAddress,
-          paymentMethod
-        );
-      } catch (err) {
-        console.error('Email sending failed:', err);
-      }
-    }
-
-    res.status(201).json(order);
+    res.status(201).json({ success: true, data: order, message: 'Order placed successfully' });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    console.error('Create order error:', error);
+    const status =
+      error.message?.includes('address') || error.message?.includes('Cart') || error.message?.includes('Invalid')
+        ? 400
+        : 500;
+    res.status(status).json({ success: false, message: error.message || 'Internal server error' });
   }
 });
 
-router.get('/:id', async (req: Request, res: Response) => {
+// GET /api/orders/my-orders
+router.get('/my-orders', verifyToken, async (req: AuthRequest, res: Response) => {
   try {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('*, order_items(*, products(*)), customers(*)')
-      .eq('id', req.params.id)
-      .single();
-      
-    if (error) throw error;
-    res.json(data);
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    const orders = await UserOrder.find({ userId }).sort({ createdAt: -1 }).limit(100);
+    res.json({ success: true, data: orders });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
   }
 });
 
-router.get('/track/:id', async (req: Request, res: Response) => {
+// GET /api/orders/tracking/:id
+router.get('/tracking/:id', verifyToken, async (req: AuthRequest, res: Response) => {
   try {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('id, status, tracking_number, shiprocket_order_id, created_at')
-      .eq('id', req.params.id)
-      .single();
-      
-    if (error) throw error;
-    res.json(data);
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    const order = await findUserOrderForUser(req.params.id, userId);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    res.json({
+      success: true,
+      data: {
+        orderId: order.orderId,
+        status: order.status,
+        trackingId: order.trackingId,
+        courierPartner: order.courierPartner,
+        estimatedDelivery: order.estimatedDelivery,
+        timeline: order.timeline,
+        shippingAddress: order.shippingAddress,
+      },
+    });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
+  }
+});
+
+async function handleCustomerCancel(req: AuthRequest, res: Response, idParam: string) {
+  const db = await connectDB();
+  if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+  const userId = resolveUserId(req);
+  const order = await findUserOrderForUser(idParam, userId);
+  if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+  const cancellationReason = String(req.body?.cancellationReason || '').trim();
+  if (!cancellationReason) {
+    return res.status(400).json({ success: false, message: 'Cancellation reason is required' });
+  }
+
+  try {
+    await cancelOrderDocument(order, {
+      cancelledBy: 'customer',
+      cancellationReason,
+    });
+  } catch (error: any) {
+    return res.status(400).json({ success: false, message: error.message || 'Cannot cancel order' });
+  }
+
+  await createUserNotification({
+    userId,
+    title: 'Order cancelled',
+    message: `Order ${order.orderId} was cancelled.`,
+    type: 'order',
+    href: `/account?tab=orders&orderId=${order.orderId}`,
+  });
+
+  return res.json({ success: true, data: order, message: 'Order cancelled' });
+}
+
+// PATCH /api/orders/:id/cancel
+router.patch('/:id/cancel', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    await handleCustomerCancel(req, res, req.params.id);
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
+  }
+});
+
+// PUT /api/orders/cancel/:id (legacy)
+router.put('/cancel/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    await handleCustomerCancel(req, res, req.params.id);
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
+  }
+});
+
+// POST /api/orders/reorder
+router.post('/reorder', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    const { orderId } = req.body;
+    if (!orderId) return res.status(400).json({ success: false, message: 'orderId is required' });
+
+    const source = await findUserOrderForUser(orderId, userId);
+    if (!source) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    const newOrderId = generateOrderId();
+    const { totalAmount } = calculateOrderTotals(source.items);
+
+    const reorder = await UserOrder.create({
+      userId,
+      orderId: newOrderId,
+      orderNumber: newOrderId,
+      items: source.items,
+      totalAmount,
+      status: 'pending',
+      paymentMethod: source.paymentMethod,
+      paymentStatus: 'pending',
+      shippingAddress: source.shippingAddress,
+      timeline: initialTimeline('pending', 'Reorder created'),
+      estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+    });
+
+    res.status(201).json({ success: true, data: reorder, message: 'Reorder created' });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
+  }
+});
+
+// GET /api/orders/:id
+router.get('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    const order = await findUserOrderForUser(req.params.id, userId);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    res.json({ success: true, data: order });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Internal server error' });
   }
 });
 

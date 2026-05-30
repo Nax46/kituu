@@ -20,15 +20,23 @@ const addDays = (days) => {
   return d;
 };
 
-const buildShippingFromUser = (user, override = {}) => ({
-  name: override.name || user?.name || "",
-  phone: override.phone || user?.phone || "",
-  address: override.address || user?.profile?.address || "",
-  city: override.city || user?.profile?.city || "",
-  state: override.state || user?.profile?.state || "",
-  pincode: override.pincode || user?.profile?.pincode || "",
-  landmark: override.landmark || user?.profile?.landmark || "",
-});
+const buildShippingFromUser = (user, override = {}) => {
+  const phone = override.phone || override.mobile || user?.phone || "";
+  const addressLine =
+    override.address || override.addressLine1 || user?.profile?.address || "";
+  return {
+    name: override.name || user?.name || "",
+    phone,
+    mobile: phone,
+    address: addressLine,
+    addressLine1: addressLine,
+    addressLine2: override.addressLine2 || "",
+    city: override.city || user?.profile?.city || "",
+    state: override.state || user?.profile?.state || "",
+    pincode: override.pincode || user?.profile?.pincode || "",
+    landmark: override.landmark || user?.profile?.landmark || "",
+  };
+};
 
 const seedOrderMeta = (order, initialStatus = "confirmed") => {
   const status = normalizeStatus(initialStatus);

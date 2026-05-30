@@ -116,6 +116,10 @@ if (process.env.MONGODB_URI) {
 const authRoutes = require("./routes/auth");
 const paymentRoutes = require("./routes/payment");
 const userOrdersRoutes = require("./routes/userOrders");
+const ordersRoutes = require("./routes/orders");
+const addressRoutes = require("./routes/addresses");
+const notificationRoutes = require("./routes/notifications");
+const productRoutes = require("./routes/products");
 
 app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
@@ -125,6 +129,18 @@ app.use("/payment", paymentRoutes);
 
 app.use("/api/user-orders", userOrdersRoutes);
 app.use("/user-orders", userOrdersRoutes);
+
+app.use("/api/orders", ordersRoutes);
+app.use("/orders", ordersRoutes);
+
+app.use("/api/address", addressRoutes);
+app.use("/address", addressRoutes);
+
+app.use("/api/notifications", notificationRoutes);
+app.use("/notifications", notificationRoutes);
+
+app.use("/api/products", productRoutes);
+app.use("/products", productRoutes);
 
 // Render: bind to 0.0.0.0 in production
 app.listen(PORT, "0.0.0.0", () => {

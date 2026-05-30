@@ -58,7 +58,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: server
+        working-directory: backend
 
     steps:
       - name: Checkout code
@@ -69,20 +69,13 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
-          cache-dependency-path: server/package-lock.json
+          cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: TypeScript compile
-        run: npm run build
-
-      - name: Upload server artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: server-dist
-          path: server/dist/
-          retention-days: 7
+      - name: Verify backend syntax
+        run: node --check server.js
 
   # ─────────────────────────────────────────────
   # JOB 3 – Deploy (only on push to main)
@@ -101,11 +94,13 @@ jobs:
       - name: Install Railway CLI
         run: npm install -g @railway/cli@latest
 
-      - name: Deploy backend to Railway
-        run: railway up --service ${{ secrets.RAILWAY_SERVICE_NAME }} --detach
-        working-directory: server
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      # Render deploys backend/ automatically on push to main.
+      # Uncomment if using Railway for the TypeScript server/ folder instead:
+      # - name: Deploy backend to Railway
+      #   run: railway up --service ${{ secrets.RAILWAY_SERVICE_NAME }} --detach
+      #   working-directory: server
+      #   env:
+      #     RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
       # ── Deploy frontend to Vercel ──────────────
       # Uncomment if you use Vercel. Add these secrets:

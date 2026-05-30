@@ -91,11 +91,10 @@ router.post("/create-order", attachPaymentUser, async (req, res) => {
     if (!Number.isFinite(amount) || amount <= 0) {
       return res.status(400).json({ success: false, message: "Invalid amount" });
     }
-    if (items.length === 0) {
-      return res.status(400).json({ success: false, message: "Cart items are required" });
-    }
 
-    const amountInPaise = Math.round(amount * 100);
+    // Frontend may send paise (e.g. orderTotal * 100) without cart items
+    const amountInPaise =
+      items.length === 0 && amount >= 100 ? Math.round(amount) : Math.round(amount * 100);
     if (amountInPaise < 100) {
       return res.status(400).json({ success: false, message: "Minimum order amount is ₹1" });
     }
@@ -133,6 +132,9 @@ router.post("/create-order", attachPaymentUser, async (req, res) => {
     return res.json({
       success: true,
       keyId,
+      order_id: order.id,
+      amount: order.amount,
+      currency: order.currency,
       order: {
         id: order.id,
         amount: order.amount,
@@ -229,6 +231,12 @@ router.post("/verify", attachPaymentUser, async (req, res) => {
     console.error("Verify Razorpay payment error:", error);
     return res.status(500).json({ success: false, message: "Payment verification failed" });
   }
+});
+
+/** Alias used by checkout UI (same handler as /verify) */
+router.post("/verify-payment", attachPaymentUser, (req, res, next) => {
+  req.url = "/verify";
+  router(req, res, next);
 });
 
 module.exports = router;

@@ -122,29 +122,44 @@ const CartDrawer = () => {
       const orderResponse = await fetch(`${API_URL}/payment/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ amount: orderTotal * 100, currency: "INR" }),
+        body: JSON.stringify({
+          amount: orderTotal,
+          currency: "INR",
+          items,
+          userId: user.id,
+        }),
       });
 
       const orderData = await orderResponse.json();
-      if (!orderResponse.ok) throw new Error(orderData.error || "Failed to create order");
+      if (!orderResponse.ok || !orderData?.success) {
+        throw new Error(orderData.message || orderData.error || "Failed to create order");
+      }
+
+      const razorpayOrderId = orderData.order?.id || orderData.order_id;
+      if (!razorpayOrderId) {
+        throw new Error("Payment order was not created. Check Razorpay keys on server.");
+      }
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_ShhaN6FBWROkMh",
-        amount: orderData.amount,
-        currency: orderData.currency,
+        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        amount: orderData.order?.amount ?? orderData.amount,
+        currency: orderData.order?.currency || orderData.currency || "INR",
         name: "OnCanvas",
         description: "Purchase from OnCanvas by Aryans Art",
         image: "/ON_CANVAS_FULL_Logo-removebg-preview.png",
-        order_id: orderData.order_id,
+        order_id: razorpayOrderId,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           try {
-            const verifyRes = await fetch(`${API_URL}/payment/verify-payment`, {
+            const verifyRes = await fetch(`${API_URL}/payment/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
               body: JSON.stringify({
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
+                amount: orderTotal,
+                items,
+                userId: user.id,
               }),
             });
             const verifyData = await verifyRes.json();

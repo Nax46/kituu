@@ -4,8 +4,8 @@ import jwt from 'jsonwebtoken';
 const JWT_SECRET = process.env.JWT_SECRET || 'canvas_aryan_art_secret_2024_secure';
 
 export interface AuthRequest extends Request {
-  user?: any;
-  headers: any;
+  user?: { id?: string; _id?: string; userId?: string; [key: string]: unknown };
+  file?: { filename: string; [key: string]: unknown };
 }
 
 export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction) => {

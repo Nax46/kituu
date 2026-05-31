@@ -3,6 +3,7 @@ import { Eye, EyeOff, Loader2, Lock, Mail, Shield } from "lucide-react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { adminLogin } from "@/lib/adminApi";
 import { isAdminAuthenticated, persistAdminSession } from "@/lib/adminAuth";
+import { ADMIN_BTN_PRIMARY, ADMIN_INPUT } from "@/lib/adminUi";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -35,49 +36,49 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#140c0a] text-[#F5EDE4] grid place-items-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E8D5C4]/15 bg-[#1B110F]/90 shadow-[0_30px_80px_rgba(0,0,0,0.45)] overflow-hidden">
-        <div className="p-6 sm:p-8 border-b border-[#E8D5C4]/10 bg-gradient-to-br from-[#7E1E1E]/20 to-transparent">
-          <div className="w-12 h-12 rounded-xl bg-[#7E1E1E]/25 border border-[#7E1E1E]/30 flex items-center justify-center">
-            <Shield className="w-6 h-6 text-[#D9B8A0]" />
+    <div className="min-h-screen bg-[#fffaf8] text-[#4A2511] grid place-items-center p-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#8b1a1a]/12 bg-white shadow-[0_20px_60px_rgba(139,26,26,0.08)] overflow-hidden">
+        <div className="p-6 sm:p-8 border-b border-[#8b1a1a]/10 bg-gradient-to-r from-[#fffaf8] to-white">
+          <div className="w-12 h-12 rounded-xl bg-[#8b1a1a]/10 border border-[#8b1a1a]/15 flex items-center justify-center">
+            <Shield className="w-6 h-6 text-[#8b1a1a]" />
           </div>
-          <h1 className="mt-4 font-display text-2xl text-white">OnCanvas Admin</h1>
-          <p className="mt-1 font-body text-sm text-[#E8D5C4]/70">
+          <h1 className="mt-4 font-display text-2xl text-[#4A2511]">OnCanvas Admin</h1>
+          <p className="mt-1 font-body text-sm text-muted-foreground">
             Dedicated admin access only. Customer accounts cannot enter here.
           </p>
         </div>
 
         <form className="p-6 sm:p-8 space-y-4" onSubmit={onSubmit}>
           <label className="block">
-            <span className="text-xs uppercase tracking-wider text-[#E8D5C4]/70 font-body">Admin email</span>
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-body">Admin email</span>
             <div className="mt-1 relative">
-              <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
+              <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-11 rounded-xl border border-[#E8D5C4]/15 bg-[#2a1b17] pl-10 pr-3 text-sm text-[#F5EDE4]"
+                className={`${ADMIN_INPUT} pl-10`}
                 placeholder="admin@oncanvas.art"
               />
             </div>
           </label>
 
           <label className="block">
-            <span className="text-xs uppercase tracking-wider text-[#E8D5C4]/70 font-body">Password</span>
+            <span className="text-xs uppercase tracking-wider text-muted-foreground font-body">Password</span>
             <div className="mt-1 relative">
-              <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
+              <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full h-11 rounded-xl border border-[#E8D5C4]/15 bg-[#2a1b17] pl-10 pr-11 text-sm text-[#F5EDE4]"
+                className={`${ADMIN_INPUT} pl-10 pr-11`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/70"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-[#4A2511]"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -85,7 +86,7 @@ export default function AdminLoginPage() {
           </label>
 
           {error ? (
-            <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 font-body">
               {error}
             </div>
           ) : null}
@@ -93,7 +94,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 rounded-xl bg-[#7E1E1E] text-white font-semibold text-sm hover:bg-[#6c1818] disabled:opacity-70 inline-flex items-center justify-center gap-2"
+            className={`w-full h-11 ${ADMIN_BTN_PRIMARY}`}
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             {loading ? "Signing in..." : "Sign in to admin panel"}

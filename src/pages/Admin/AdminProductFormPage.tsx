@@ -8,7 +8,16 @@ import {
   updateAdminProduct,
   uploadProductImage,
 } from "@/lib/adminApi";
-import { ADMIN_BTN_PRIMARY, ADMIN_CARD, ADMIN_INPUT, ADMIN_SUBHEADING, resolveMediaUrl } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_LOADER,
+  ADMIN_SUBHEADING,
+  ADMIN_TEXT_LABEL,
+  resolveMediaUrl,
+} from "@/lib/adminUi";
 import { useCatalog } from "@/context/CatalogContext";
 
 const empty = {
@@ -118,7 +127,7 @@ export default function AdminProductFormPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#E8D5C4]" />
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
       </div>
     );
   }
@@ -126,8 +135,8 @@ export default function AdminProductFormPage() {
   return (
     <div className="space-y-4 max-w-3xl">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-2xl text-white">{isEdit ? "Edit product" : "New product"}</h1>
-        <Link to="/admin/products" className="text-sm text-[#D9B8A0] hover:underline">
+        <h1 className={ADMIN_HEADING}>{isEdit ? "Edit product" : "New product"}</h1>
+        <Link to="/admin/products" className="text-sm text-[#8b1a1a] hover:underline font-body">
           Back to list
         </Link>
       </div>
@@ -135,11 +144,11 @@ export default function AdminProductFormPage() {
       <form onSubmit={submit} className={`${ADMIN_CARD} space-y-4`}>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block sm:col-span-2">
-            <span className="text-xs text-[#E8D5C4]/70">Name *</span>
+            <span className={ADMIN_TEXT_LABEL}>Name *</span>
             <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">Category slug *</span>
+            <span className={ADMIN_TEXT_LABEL}>Category slug *</span>
             <input
               required
               value={form.category}
@@ -150,7 +159,7 @@ export default function AdminProductFormPage() {
             <p className={ADMIN_SUBHEADING}>Must match storefront category path (e.g. /categories/lamps)</p>
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">Subcategory slug</span>
+            <span className={ADMIN_TEXT_LABEL}>Subcategory slug</span>
             <input
               value={form.subcategory}
               onChange={(e) => setForm({ ...form, subcategory: e.target.value })}
@@ -159,37 +168,37 @@ export default function AdminProductFormPage() {
             />
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">Price *</span>
+            <span className={ADMIN_TEXT_LABEL}>Price *</span>
             <input required type="number" min={0} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">Sale price</span>
+            <span className={ADMIN_TEXT_LABEL}>Sale price</span>
             <input type="number" min={0} value={form.salePrice} onChange={(e) => setForm({ ...form, salePrice: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">Stock</span>
+            <span className={ADMIN_TEXT_LABEL}>Stock</span>
             <input type="number" min={0} value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs text-[#E8D5C4]/70">SKU</span>
+            <span className={ADMIN_TEXT_LABEL}>SKU</span>
             <input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
         </div>
 
         <label className="block">
-          <span className="text-xs text-[#E8D5C4]/70">Short description</span>
+          <span className={ADMIN_TEXT_LABEL}>Short description</span>
           <input value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
         </label>
         <label className="block">
-          <span className="text-xs text-[#E8D5C4]/70">Description</span>
+          <span className={ADMIN_TEXT_LABEL}>Description</span>
           <textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={`${ADMIN_INPUT} mt-1 min-h-[100px]`} />
         </label>
         <label className="block">
-          <span className="text-xs text-[#E8D5C4]/70">Tags (comma separated)</span>
+          <span className={ADMIN_TEXT_LABEL}>Tags (comma separated)</span>
           <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
         </label>
 
-        <div className="flex flex-wrap gap-4 text-sm text-[#E8D5C4]">
+        <div className="flex flex-wrap gap-4 text-sm text-[#4A2511] font-body">
           {(["isFeatured", "isTrending", "isBestSeller", "isActive"] as const).map((key) => (
             <label key={key} className="inline-flex items-center gap-2">
               <input type="checkbox" checked={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.checked })} />
@@ -199,7 +208,7 @@ export default function AdminProductFormPage() {
         </div>
 
         <div>
-          <p className="text-xs text-[#E8D5C4]/70 mb-2">Main image</p>
+          <p className={`${ADMIN_TEXT_LABEL} mb-2`}>Main image</p>
           {form.image ? (
             <img src={resolveMediaUrl(form.image)} alt="" className="h-32 rounded-lg object-cover mb-2" />
           ) : null}
@@ -207,7 +216,7 @@ export default function AdminProductFormPage() {
         </div>
 
         <div>
-          <p className="text-xs text-[#E8D5C4]/70 mb-2">Gallery</p>
+          <p className={`${ADMIN_TEXT_LABEL} mb-2`}>Gallery</p>
           <div className="flex flex-wrap gap-2 mb-2">
             {form.galleryImages.map((url) => (
               <img key={url} src={resolveMediaUrl(url)} alt="" className="h-16 w-16 object-cover rounded" />
@@ -219,7 +228,7 @@ export default function AdminProductFormPage() {
         <button
           type="submit"
           disabled={saving || uploading}
-          className="rounded-xl bg-[#7E1E1E] px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60 inline-flex items-center gap-2"
+          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60`}
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           {isEdit ? "Save changes" : "Create product"}

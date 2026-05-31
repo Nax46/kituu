@@ -2,7 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminUsers, setAdminUserActive } from "@/lib/adminApi";
-import { ADMIN_CARD, ADMIN_HEADING, formatAdminError } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_GHOST,
+  ADMIN_CARD,
+  ADMIN_DIALOG,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_LOADER,
+  formatAdminError,
+} from "@/lib/adminUi";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fetchAdminUser } from "@/lib/adminApi";
 
@@ -64,45 +72,45 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-4">
       <h1 className={ADMIN_HEADING}>Customers</h1>
-      {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+      {error ? <p className="text-sm text-red-600 font-body">{error}</p> : null}
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search users..."
-          className="w-full h-10 rounded-xl border border-[#E8D5C4]/15 bg-[#1B110F] pl-10 pr-3 text-sm text-[#F5EDE4]"
+          className={`${ADMIN_INPUT} pl-10`}
         />
       </div>
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-[#E8D5C4]" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : (
         <div className="space-y-2">
           {rows.map((user) => (
             <div key={user._id} className={`${ADMIN_CARD} flex flex-wrap items-center justify-between gap-3`}>
               <button type="button" onClick={() => viewUser(user)} className="text-left">
-                <p className="font-semibold text-white">{user.name}</p>
-                <p className="text-xs text-[#E8D5C4]/65">
+                <p className="font-semibold text-[#4A2511]">{user.name}</p>
+                <p className="text-xs text-muted-foreground">
                   {user.email || "—"} · {user.mobileNumber || "No phone"}
                 </p>
-                <p className="text-xs text-[#E8D5C4]/50 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {user.ordersCount ?? 0} orders · Joined{" "}
                   {new Date(user.createdAt).toLocaleDateString("en-IN")}
                 </p>
               </button>
               <div className="flex gap-2">
-                <span className={`text-xs px-2 py-1 rounded ${user.isActive ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}`}>
-                  {user.isActive ? "Active" : "Disabled"}
+                <span className={`text-xs px-2 py-1 rounded font-body ${user.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"}`}>
+                  {user.isActive !== false ? "Active" : "Disabled"}
                 </span>
                 <button
                   type="button"
                   onClick={() => toggle(user)}
-                  className="text-xs rounded-lg border border-[#E8D5C4]/20 px-3 py-1.5 text-[#E8D5C4]"
+                  className={`text-xs ${ADMIN_BTN_GHOST}`}
                 >
-                  {user.isActive ? "Disable" : "Enable"}
+                  {user.isActive !== false ? "Disable" : "Enable"}
                 </button>
               </div>
             </div>
@@ -111,21 +119,21 @@ export default function AdminUsersPage() {
       )}
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="bg-[#1B110F] border-[#E8D5C4]/15 text-[#F5EDE4] max-h-[85vh] overflow-y-auto">
+        <DialogContent className={`${ADMIN_DIALOG} max-h-[85vh] overflow-y-auto`}>
           {selected ? (
             <>
               <DialogHeader>
                 <DialogTitle>{selected.user.name}</DialogTitle>
               </DialogHeader>
-              <p className="text-sm text-[#E8D5C4]/70">{selected.user.email || selected.user.mobileNumber}</p>
-              <p className="font-semibold text-white mt-4 mb-2">Orders ({selected.orders.length})</p>
+              <p className="text-sm text-muted-foreground">{selected.user.email || selected.user.mobileNumber}</p>
+              <p className="font-semibold text-[#4A2511] mt-4 mb-2">Orders ({selected.orders.length})</p>
               <div className="space-y-2 text-sm">
                 {(selected.orders as Array<Record<string, unknown>>).map((o) => (
-                  <div key={String(o._id)} className="border border-[#E8D5C4]/10 rounded-lg p-2">
-                    {String(o.orderId)} — ₹{Number(o.totalAmount).toLocaleString("en-IN")} — {String(o.status)}
+                  <div key={String(o._id)} className="border border-[#8b1a1a]/10 rounded-lg p-2 text-[#4A2511]">
+                    {String(o.orderNumber || o.orderId)} — ₹{Number(o.totalAmount).toLocaleString("en-IN")} — {String(o.status)}
                   </div>
                 ))}
-                {selected.orders.length === 0 ? <p className="text-[#E8D5C4]/60">No orders yet</p> : null}
+                {selected.orders.length === 0 ? <p className="text-muted-foreground">No orders yet</p> : null}
               </div>
             </>
           ) : null}

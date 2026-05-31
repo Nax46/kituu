@@ -2,7 +2,18 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminCustomDesigns, updateAdminCustomDesign } from "@/lib/adminApi";
-import { ADMIN_CARD, ADMIN_HEADING, ADMIN_INPUT, CUSTOM_DESIGN_STATUSES, formatAdminError, resolveMediaUrl } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_DIALOG,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_LOADER,
+  ADMIN_TEXT_LABEL,
+  CUSTOM_DESIGN_STATUSES,
+  formatAdminError,
+  resolveMediaUrl,
+} from "@/lib/adminUi";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface DesignRow {
@@ -65,11 +76,11 @@ export default function AdminCustomDesignsPage() {
   return (
     <div className="space-y-4">
       <h1 className={ADMIN_HEADING}>Custom design requests</h1>
-      {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+      {error ? <p className="text-sm text-red-600 font-body">{error}</p> : null}
       <select
         value={statusFilter}
         onChange={(e) => setStatusFilter(e.target.value)}
-        className="h-10 rounded-xl border border-[#E8D5C4]/15 bg-[#1B110F] px-3 text-sm text-[#F5EDE4]"
+        className={ADMIN_INPUT}
       >
         <option value="all">All statuses</option>
         {CUSTOM_DESIGN_STATUSES.map((s) => (
@@ -81,7 +92,7 @@ export default function AdminCustomDesignsPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-[#E8D5C4]" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
@@ -90,39 +101,39 @@ export default function AdminCustomDesignsPage() {
               key={row._id}
               type="button"
               onClick={() => open(row)}
-              className={`${ADMIN_CARD} text-left hover:border-[#7E1E1E]/40`}
+              className={`${ADMIN_CARD} text-left hover:border-[#8b1a1a]/30`}
             >
-              <p className="font-semibold text-white">{row.name}</p>
-              <p className="text-xs text-[#E8D5C4]/65 mt-1">{row.phone}</p>
-              <p className="text-xs capitalize text-[#D9B8A0] mt-2">{row.status.replace(/_/g, " ")}</p>
+              <p className="font-semibold text-[#4A2511]">{row.name}</p>
+              <p className="text-xs text-muted-foreground mt-1">{row.phone}</p>
+              <p className="text-xs capitalize text-[#8b1a1a] mt-2 font-medium">{row.status.replace(/_/g, " ")}</p>
             </button>
           ))}
         </div>
       )}
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="bg-[#1B110F] border-[#E8D5C4]/15 text-[#F5EDE4] max-w-lg">
+        <DialogContent className={`${ADMIN_DIALOG} max-w-lg`}>
           {selected ? (
             <>
               <DialogHeader>
                 <DialogTitle>{selected.name}</DialogTitle>
               </DialogHeader>
               <p className="text-sm">
-                <a href={`tel:${selected.phone}`} className="text-[#D9B8A0]">
+                <a href={`tel:${selected.phone}`} className="text-[#8b1a1a] hover:underline">
                   {selected.phone}
                 </a>
                 {selected.email ? ` · ${selected.email}` : ""}
               </p>
-              <p className="text-sm text-[#E8D5C4]/80 mt-2">{selected.description}</p>
+              <p className="text-sm text-muted-foreground mt-2 font-body">{selected.description}</p>
               {selected.referenceImageUrl ? (
                 <img
                   src={resolveMediaUrl(selected.referenceImageUrl)}
                   alt="Reference"
-                  className="mt-3 rounded-lg max-h-48 object-contain bg-[#140c0a]"
+                  className="mt-3 rounded-lg max-h-48 object-contain bg-[#F9F7F5]"
                 />
               ) : null}
               <label className="block mt-4">
-                <span className="text-xs text-[#E8D5C4]/70">Status</span>
+                <span className={ADMIN_TEXT_LABEL}>Status</span>
                 <select value={status} onChange={(e) => setStatus(e.target.value)} className={`${ADMIN_INPUT} mt-1`}>
                   {CUSTOM_DESIGN_STATUSES.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -132,10 +143,10 @@ export default function AdminCustomDesignsPage() {
                 </select>
               </label>
               <label className="block mt-3">
-                <span className="text-xs text-[#E8D5C4]/70">Admin notes</span>
+                <span className={ADMIN_TEXT_LABEL}>Admin notes</span>
                 <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={`${ADMIN_INPUT} mt-1`} />
               </label>
-              <button type="button" onClick={save} className="mt-4 rounded-lg bg-[#7E1E1E] px-4 py-2 text-sm font-semibold text-white">
+              <button type="button" onClick={save} className={`mt-4 ${ADMIN_BTN_PRIMARY}`}>
                 Save
               </button>
             </>

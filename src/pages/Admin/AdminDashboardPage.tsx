@@ -12,7 +12,14 @@ import {
   Users,
 } from "lucide-react";
 import { fetchAdminHealth, fetchAdminStats } from "@/lib/adminApi";
-import { ADMIN_CARD, ADMIN_HEADING, ADMIN_SUBHEADING, formatAdminError } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_LOADER,
+  ADMIN_SUBHEADING,
+  formatAdminError,
+} from "@/lib/adminUi";
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<Record<string, number> | null>(null);
@@ -48,7 +55,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#D9B8A0]" />
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
       </div>
     );
   }
@@ -60,15 +67,15 @@ export default function AdminDashboardPage() {
           <h1 className={ADMIN_HEADING}>Dashboard Overview</h1>
           <p className={ADMIN_SUBHEADING}>Live metrics from MongoDB</p>
         </div>
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 max-w-lg">
-          <p className="font-semibold text-amber-100">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 max-w-lg">
+          <p className="font-semibold text-amber-900">
             {dbConnected === false ? "Database unavailable" : "Could not load dashboard"}
           </p>
-          <p className="text-sm text-[#E8D5C4]/75 mt-2 font-body">{error}</p>
+          <p className="text-sm text-amber-800/80 mt-2 font-body">{error}</p>
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#8b1a1a] px-4 py-2 text-sm font-semibold text-white"
+            className={`mt-4 ${ADMIN_BTN_PRIMARY}`}
           >
             <RefreshCw className="w-4 h-4" />
             Retry
@@ -108,11 +115,11 @@ export default function AdminDashboardPage() {
           <p className={ADMIN_SUBHEADING}>
             Live metrics from MongoDB
             {dbConnected ? (
-              <span className="ml-2 text-emerald-400/90">· Connected</span>
+              <span className="ml-2 text-emerald-600">· Connected</span>
             ) : null}
           </p>
         </div>
-        <button type="button" onClick={() => void load()} className="text-sm text-[#D9B8A0] hover:underline inline-flex items-center gap-1">
+        <button type="button" onClick={() => void load()} className="text-sm text-[#8b1a1a] hover:underline inline-flex items-center gap-1 font-body">
           <RefreshCw className="w-3.5 h-3.5" /> Refresh
         </button>
       </div>
@@ -127,11 +134,11 @@ export default function AdminDashboardPage() {
               className={`${ADMIN_CARD} hover:border-[#8b1a1a]/35 hover:shadow-[0_16px_48px_rgba(139,26,26,0.15)] transition-all group`}
             >
               <div className="flex items-center justify-between">
-                <p className="text-xs uppercase tracking-wider text-[#E8D5C4]/55 font-body">{card.title}</p>
-                <Icon className="w-4 h-4 text-[#D9B8A0] group-hover:text-white transition-colors" />
+                <p className="text-xs uppercase tracking-wider text-muted-foreground font-body">{card.title}</p>
+                <Icon className="w-4 h-4 text-[#8b1a1a]/70 group-hover:text-[#8b1a1a] transition-colors" />
               </div>
-              <p className="mt-2 font-display text-2xl text-white">{card.value}</p>
-              <p className="mt-1 text-xs text-emerald-300/80 font-body inline-flex items-center gap-1">
+              <p className="mt-2 font-display text-2xl text-[#4A2511]">{card.value}</p>
+              <p className="mt-1 text-xs text-[#8b1a1a] font-body inline-flex items-center gap-1">
                 View <ArrowUpRight className="w-3.5 h-3.5" />
               </p>
             </Link>

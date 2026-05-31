@@ -14,6 +14,13 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { getAdminSession, logoutAdmin } from "@/lib/adminAuth";
+import {
+  ADMIN_HEADER,
+  ADMIN_NAV_ACTIVE,
+  ADMIN_NAV_INACTIVE,
+  ADMIN_SHELL_BG,
+  ADMIN_SIDEBAR,
+} from "@/lib/adminUi";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 import AdminDbBanner from "@/components/admin/AdminDbBanner";
 
@@ -40,9 +47,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             className={({ isActive }) =>
               cn(
                 "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-body transition-colors",
-                isActive
-                  ? "bg-gradient-to-r from-[#8b1a1a] to-[#6c1818] text-white shadow-[0_4px_16px_rgba(139,26,26,0.3)]"
-                  : "text-[#E8D5C4]/85 hover:bg-[#8b1a1a]/15 hover:text-white",
+                isActive ? ADMIN_NAV_ACTIVE : ADMIN_NAV_INACTIVE,
               )
             }
           >
@@ -65,28 +70,28 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#140c0a] via-[#1B110F] to-[#2a1510] text-[#F5EDE4]">
+    <div className={ADMIN_SHELL_BG}>
       <div className="grid min-h-screen lg:grid-cols-[280px_1fr]">
-        <aside className="hidden lg:flex flex-col border-r border-[#E8D5C4]/10 bg-[#1B110F]">
-          <div className="p-6 border-b border-[#E8D5C4]/10">
+        <aside className={cn("hidden lg:flex", ADMIN_SIDEBAR)}>
+          <div className="p-6 border-b border-[#8b1a1a]/10 w-full">
             <Link to="/admin/dashboard" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#7E1E1E]/20 border border-[#7E1E1E]/30 flex items-center justify-center">
-                <Shield className="w-5 h-5 text-[#D9B8A0]" />
+              <div className="w-10 h-10 rounded-xl bg-[#8b1a1a]/10 border border-[#8b1a1a]/15 flex items-center justify-center">
+                <Shield className="w-5 h-5 text-[#8b1a1a]" />
               </div>
               <div>
-                <p className="font-display text-lg text-white">OnCanvas Admin</p>
-                <p className="text-xs font-body text-[#E8D5C4]/60">Control panel</p>
+                <p className="font-display text-lg text-[#4A2511]">OnCanvas Admin</p>
+                <p className="text-xs font-body text-muted-foreground">Control panel</p>
               </div>
             </Link>
           </div>
-          <div className="p-4 flex-1">
+          <div className="p-4 flex-1 w-full">
             <SidebarNav />
           </div>
-          <div className="p-4 border-t border-[#E8D5C4]/10">
+          <div className="p-4 border-t border-[#8b1a1a]/10 w-full">
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8D5C4]/15 px-3 py-2.5 text-sm font-body text-[#E8D5C4] hover:bg-[#E8D5C4]/5"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#8b1a1a]/15 px-3 py-2.5 text-sm font-body text-[#4A2511] hover:bg-[#8b1a1a]/5"
             >
               <LogOut className="w-4 h-4" />
               Logout
@@ -95,14 +100,14 @@ export default function AdminLayout() {
         </aside>
 
         <div className="min-w-0">
-          <header className="h-16 px-4 sm:px-6 border-b border-[#E8D5C4]/10 bg-[#1B110F]/80 backdrop-blur-md flex items-center justify-between sticky top-0 z-30">
+          <header className={ADMIN_HEADER}>
             <div className="flex items-center gap-3">
               <div className="lg:hidden">
                 <Sheet>
                   <SheetTrigger asChild>
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center rounded-xl border border-[#E8D5C4]/20 px-3 py-2 text-[#E8D5C4]"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#8b1a1a]/15 px-3 py-2 text-[#4A2511]"
                       aria-label="Open admin navigation"
                     >
                       <Menu className="w-4 h-4" />
@@ -110,13 +115,13 @@ export default function AdminLayout() {
                   </SheetTrigger>
                   <SheetContent
                     side="left"
-                    className="w-[290px] bg-[#1B110F] border-r border-[#E8D5C4]/10 text-[#F5EDE4] p-4"
+                    className="w-[290px] bg-white border-r border-[#8b1a1a]/10 text-[#4A2511] p-4"
                   >
                     <SidebarNav />
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8D5C4]/15 px-3 py-2.5 text-sm text-[#E8D5C4]"
+                      className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#8b1a1a]/15 px-3 py-2.5 text-sm text-[#4A2511]"
                     >
                       <LogOut className="w-4 h-4" />
                       Logout
@@ -124,19 +129,19 @@ export default function AdminLayout() {
                   </SheetContent>
                 </Sheet>
               </div>
-              <p className="font-display text-lg text-white">Admin Panel</p>
+              <p className="font-display text-lg text-[#4A2511]">Admin Panel</p>
             </div>
 
             <div className="flex items-center gap-3">
               <AdminNotifications />
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-body text-[#E8D5C4]">{admin?.email}</p>
-                <p className="text-[11px] uppercase tracking-wider text-[#E8D5C4]/60">Administrator</p>
+                <p className="text-sm font-body text-[#4A2511]">{admin?.email}</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Administrator</p>
               </div>
             </div>
           </header>
 
-          <main className="p-4 sm:p-6">
+          <main className="p-4 sm:p-6 bg-[#fffaf8] min-h-[calc(100vh-4rem)]">
             <AdminDbBanner />
             <Outlet />
           </main>

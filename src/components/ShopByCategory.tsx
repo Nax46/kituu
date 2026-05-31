@@ -15,10 +15,10 @@ const categories = [
     path: "/categories/temples",
   },
   {
-    name: "Home Decor",
-    subtitle: "Details that define spaces",
-    image: "/disign.jfif",
-    path: "/categories/home-decor",
+    name: "Paintings",
+    subtitle: "Gallery-worthy wall art",
+    image: "/products/paintings/modern-art/abstract-flow-panel.jpg",
+    path: "/categories/paintings",
   },
 ];
 

@@ -63,13 +63,16 @@ export const CATEGORY_GROUPS: NavGroup[] = [
   {
     label: "Home DIY",
     path: category("home-diy"),
-    description: "Creative kits and wall-mount projects for your home",
+    description: "Creative kits, wall-mount projects, and decor for your home",
     children: [
       { label: "DIY Kits", path: category("home-diy", "diy-kits") },
       { label: "Wall Mount Projects", path: category("home-diy", "wall-mount-projects") },
-      { label: "Craft Accessories", path: category("home-diy", "craft-accessories") },
-      { label: "Shelving Projects", path: category("home-diy", "shelving-projects") },
-      { label: "Custom DIY", path: category("home-diy", "custom-diy") },
+      // { label: "Craft Accessories", path: category("home-diy", "craft-accessories") },
+      // { label: "Shelving Projects", path: category("home-diy", "shelving-projects") },
+      // { label: "Custom DIY", path: category("home-diy", "custom-diy") },
+      { label: "Wall Decor", path: category("home-diy", "wall-decor") },
+      { label: "Shelves", path: category("home-diy", "shelves") },
+      { label: "Decorative Pieces", path: category("home-diy", "decorative-pieces") },
     ],
   },
   {
@@ -85,6 +88,18 @@ export const CATEGORY_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: "Paintings",
+    path: category("paintings"),
+    description: "Handcrafted art panels, portraits, and gallery-worthy wall pieces",
+    children: [
+      { label: "Miniatures", path: category("paintings", "miniatures") },
+      { label: "Oil Painting", path: category("paintings", "oil-painting") },
+      { label: "Watercolour Landscape", path: category("paintings", "watercolour-landscape") },
+      { label: "Portraits", path: category("paintings", "portraits") },
+      { label: "Modern Art", path: category("paintings", "modern-art") },
+    ],
+  },
+  {
     label: "Lamps",
     path: category("lamps"),
     description: "Warm ambient handcrafted lighting",
@@ -94,18 +109,6 @@ export const CATEGORY_GROUPS: NavGroup[] = [
       { label: "Night Lamps", path: category("lamps", "night-lamps") },
       { label: "LED Lamps", path: category("lamps", "led-lamps") },
       { label: "Designer Lamps", path: category("lamps", "designer-lamps") },
-    ],
-  },
-  {
-    label: "Home Decor",
-    path: category("home-decor"),
-    description: "Elevate every corner of home",
-    children: [
-      { label: "Wall Decor", path: category("home-decor", "wall-decor") },
-      { label: "Shelves", path: category("home-decor", "shelves") },
-      { label: "Decorative Pieces", path: category("home-decor", "decorative-pieces") },
-      { label: "Mirrors", path: category("home-decor", "mirrors") },
-      { label: "Frames", path: category("home-decor", "frames") },
     ],
   },
   {

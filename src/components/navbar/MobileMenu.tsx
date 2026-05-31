@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Heart, Package, Search, Settings, ShoppingBag, User, X } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   TOP_NAV,
   type TopNavItem,
@@ -177,8 +177,13 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
   const { count: cartCount, setIsOpen: setCartOpen } = useCart();
   const { totalItemCount, setIsOpen: setWishlistOpen } = useWishlist();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useBodyScrollLock(open);
+
+  useEffect(() => {
+    onClose();
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (!open) return;

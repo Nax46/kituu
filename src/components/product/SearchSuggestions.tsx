@@ -6,7 +6,7 @@ const POPULAR_SEARCHES = [
   "Wooden Lamp",
   "Wall Art",
   "Clock",
-  "Home Decor",
+  "Paintings",
   "Personalized Gifts",
 ];
 

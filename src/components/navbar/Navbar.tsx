@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import DesktopMenu from "./DesktopMenu";
@@ -17,7 +17,13 @@ const Navbar = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname, location.search]);
 
   /* Shadow only on scroll, background never changes */
   useEffect(() => {

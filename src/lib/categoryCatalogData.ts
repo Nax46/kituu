@@ -78,10 +78,10 @@ const BANNERS: Record<string, string> = {
     "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80",
   temples:
     "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&q=80",
+  paintings:
+    "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1600&q=80",
   lamps:
     "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1600&q=80",
-  "home-decor":
-    "https://images.unsplash.com/photo-1616486338812-3d58e0e9e0c3?auto=format&fit=crop&w=1600&q=80",
   "office-decor":
     "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
   "personalized-gifts":
@@ -185,6 +185,11 @@ const PRODUCT_TEMPLATES: Record<string, string[]> = {
   "couple-gifts": ["Interlocking Hearts", "Anniversary Keepsake", "Couple Name Panel", "Wedding Plaque", "His Hers Set", "Love Timeline", "Couple Photo Frame", "Matching Keychains", "Romantic Quote", "Couple Portrait"],
   "birthday-gifts": ["Birthday Name Board", "Milestone Plaque", "Birthday Frame", "Birthday Quote", "Kids Birthday Sign", "Sweet 16 Board", "Birthday Photo Gift", "Celebration Board", "Friendship Plaque", "Birthday Gift Set"],
   "corporate-gifts": ["Logo Gift Set", "Executive Plate", "Team Plaque", "Branded Organizer", "Recognition Award", "Client Thank You", "Welcome Gift Box", "Anniversary Plaque", "Gift Pen Stand", "Corporate Frames"],
+  miniatures: ["Miniature Portrait", "Tiny Landscape", "Small Still Life", "Petite Floral", "Compact Cityscape", "Mini Abstract", "Pocket Gallery", "Desk Mini Art"],
+  "oil-painting": ["Classic Oil Portrait", "Rich Floral Oil", "Oil Seascape", "Oil Still Life", "Heritage Oil Panel", "Sunset Oil Study", "Oil Countryside", "Gallery Oil Canvas"],
+  "watercolour-landscape": ["Misty Valley", "River Watercolour", "Mountain Wash", "Forest Glade", "Coastal Horizon", "Autumn Fields", "Lake Reflection", "Hill Country View"],
+  portraits: ["Family Portrait", "Couple Portrait", "Individual Study", "Child Portrait", "Pet Portrait", "Heritage Portrait", "Profile Silhouette", "Classic Bust Study"],
+  "modern-art": ["Abstract Flow", "Geometric Modern", "Bold Colour Block", "Minimal Line Art", "Contemporary Splash", "Urban Modern", "Neo Expression", "Gallery Modern Piece"],
 };
 
 function titleCase(slug: string): string {

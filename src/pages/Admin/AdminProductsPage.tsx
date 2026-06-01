@@ -3,7 +3,15 @@ import { Link } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteAdminProduct, fetchAdminProducts, setAdminProductActive } from "@/lib/adminApi";
-import { ADMIN_BTN_PRIMARY, ADMIN_CARD, ADMIN_HEADING, ADMIN_SUBHEADING, resolveMediaUrl } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_GHOST,
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_SUBHEADING,
+  resolveMediaUrl,
+} from "@/lib/adminUi";
 import { useCatalog } from "@/context/CatalogContext";
 
 interface ProductRow {
@@ -90,18 +98,18 @@ export default function AdminProductsPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search products..."
-          className="w-full h-10 rounded-xl border border-[#E8D5C4]/15 bg-[#1B110F] pl-10 pr-3 text-sm text-[#F5EDE4]"
+          className={`${ADMIN_INPUT} pl-10`}
         />
       </div>
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-[#E8D5C4]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -110,31 +118,31 @@ export default function AdminProductsPage() {
               <img
                 src={resolveMediaUrl(row.image) || "/placeholder.jpg"}
                 alt={row.name}
-                className="w-full h-36 object-cover rounded-lg bg-[#140c0a]"
+                className="w-full h-36 object-cover rounded-lg bg-muted"
               />
               <div className="mt-3">
-                <p className="font-semibold text-white line-clamp-1">{row.name}</p>
-                <p className="text-xs text-[#E8D5C4]/60 mt-1">
+                <p className="font-semibold text-foreground line-clamp-1">{row.name}</p>
+                <p className="text-xs text-muted-foreground mt-1">
                   #{row.productId} · {row.category} · Stock {row.stock}
                 </p>
-                <p className="text-sm text-[#D9B8A0] mt-1">
+                <p className="text-sm text-primary mt-1">
                   ₹{(row.salePrice ?? row.price).toLocaleString("en-IN")}
                   {!row.isActive ? (
-                    <span className="ml-2 text-rose-300 text-xs">Hidden</span>
+                    <span className="ml-2 text-destructive text-xs">Hidden</span>
                   ) : null}
                 </p>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
                   to={`/admin/products/edit/${row._id}`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E8D5C4]/20 px-2.5 py-1.5 text-xs text-[#E8D5C4]"
+                  className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleActive(row)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E8D5C4]/20 px-2.5 py-1.5 text-xs text-[#E8D5C4]"
+                  className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
                   {row.isActive ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {row.isActive ? "Hide" : "Restore"}
@@ -142,7 +150,7 @@ export default function AdminProductsPage() {
                 <button
                   type="button"
                   onClick={() => hardDelete(row._id)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-2.5 py-1.5 text-xs text-rose-300"
+                  className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 px-2.5 py-1.5 text-xs text-destructive hover:bg-destructive/5"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>

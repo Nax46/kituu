@@ -1,8 +1,17 @@
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, Loader2, Lock, Mail, Shield } from "lucide-react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { adminLogin } from "@/lib/adminApi";
 import { isAdminAuthenticated, persistAdminSession } from "@/lib/adminAuth";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_INPUT,
+  ADMIN_SHELL,
+} from "@/lib/adminUi";
+import FixedSiteHeader from "@/components/layout/FixedSiteHeader";
+import HeaderSpacer from "@/components/layout/HeaderSpacer";
+import Footer from "@/components/home/Footer";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -35,71 +44,83 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#140c0a] text-[#F5EDE4] grid place-items-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E8D5C4]/15 bg-[#1B110F]/90 shadow-[0_30px_80px_rgba(0,0,0,0.45)] overflow-hidden">
-        <div className="p-6 sm:p-8 border-b border-[#E8D5C4]/10 bg-gradient-to-br from-[#7E1E1E]/20 to-transparent">
-          <div className="w-12 h-12 rounded-xl bg-[#7E1E1E]/25 border border-[#7E1E1E]/30 flex items-center justify-center">
-            <Shield className="w-6 h-6 text-[#D9B8A0]" />
+    <div className={ADMIN_SHELL}>
+      <FixedSiteHeader />
+      <HeaderSpacer />
+
+      <main className="max-w-md mx-auto px-4 py-12 sm:py-16">
+        <div className="text-center mb-8">
+          <div className="w-14 h-14 rounded-full bg-primary mx-auto flex items-center justify-center mb-4 border-2 border-primary/20">
+            <Shield className="w-7 h-7 text-primary-foreground" />
           </div>
-          <h1 className="mt-4 font-display text-2xl text-white">OnCanvas Admin</h1>
-          <p className="mt-1 font-body text-sm text-[#E8D5C4]/70">
-            Dedicated admin access only. Customer accounts cannot enter here.
+          <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-body mb-2">
+            Administration
+          </p>
+          <h1 className="font-display text-3xl font-light text-foreground">Admin Sign In</h1>
+          <p className="mt-2 text-sm font-body text-muted-foreground">
+            Customer accounts cannot access this area.
           </p>
         </div>
 
-        <form className="p-6 sm:p-8 space-y-4" onSubmit={onSubmit}>
-          <label className="block">
-            <span className="text-xs uppercase tracking-wider text-[#E8D5C4]/70 font-body">Admin email</span>
-            <div className="mt-1 relative">
-              <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full h-11 rounded-xl border border-[#E8D5C4]/15 bg-[#2a1b17] pl-10 pr-3 text-sm text-[#F5EDE4]"
-                placeholder="admin@oncanvas.art"
-              />
-            </div>
-          </label>
+        <div className={ADMIN_CARD}>
+          <form className="space-y-4" onSubmit={onSubmit}>
+            <label className="block">
+              <span className="text-xs font-body font-medium text-muted-foreground">Admin email</span>
+              <div className="mt-1.5 relative">
+                <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className={`${ADMIN_INPUT} pl-10`}
+                  placeholder="admin@oncanvas.art"
+                />
+              </div>
+            </label>
 
-          <label className="block">
-            <span className="text-xs uppercase tracking-wider text-[#E8D5C4]/70 font-body">Password</span>
-            <div className="mt-1 relative">
-              <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/50" />
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full h-11 rounded-xl border border-[#E8D5C4]/15 bg-[#2a1b17] pl-10 pr-11 text-sm text-[#F5EDE4]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#E8D5C4]/70"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </label>
+            <label className="block">
+              <span className="text-xs font-body font-medium text-muted-foreground">Password</span>
+              <div className="mt-1.5 relative">
+                <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className={`${ADMIN_INPUT} pl-10 pr-11`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </label>
 
-          {error ? (
-            <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
-              {error}
-            </div>
-          ) : null}
+            {error ? (
+              <div className="rounded-xl border border-destructive/25 bg-destructive/5 px-3 py-2 text-sm text-destructive font-body">
+                {error}
+              </div>
+            ) : null}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full h-11 rounded-xl bg-[#7E1E1E] text-white font-semibold text-sm hover:bg-[#6c1818] disabled:opacity-70 inline-flex items-center justify-center gap-2"
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-            {loading ? "Signing in..." : "Sign in to admin panel"}
-          </button>
-        </form>
-      </div>
+            <button type="submit" disabled={loading} className={`${ADMIN_BTN_PRIMARY} w-full h-11`}>
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              {loading ? "Signing in…" : "Sign in to admin panel"}
+            </button>
+          </form>
+        </div>
+
+        <p className="mt-6 text-center">
+          <Link to="/" className="text-sm font-body text-primary hover:underline">
+            ← Back to storefront
+          </Link>
+        </p>
+      </main>
+
+      <Footer />
     </div>
   );
 }

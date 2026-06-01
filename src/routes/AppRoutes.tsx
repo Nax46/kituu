@@ -31,6 +31,7 @@ const AdminOrderDetailPage = lazy(() => import("@/pages/Admin/AdminOrderDetailPa
 const AdminProductsPage = lazy(() => import("@/pages/Admin/AdminProductsPage"));
 const AdminProductFormPage = lazy(() => import("@/pages/Admin/AdminProductFormPage"));
 const AdminUsersPage = lazy(() => import("@/pages/Admin/AdminUsersPage"));
+const AdminUserDetailPage = lazy(() => import("@/pages/Admin/AdminUserDetailPage"));
 const AdminCustomDesignsPage = lazy(() => import("@/pages/Admin/AdminCustomDesignsPage"));
 const AdminAnalyticsPage = lazy(() => import("@/pages/Admin/AdminAnalyticsPage"));
 const AdminSettingsPage = lazy(() => import("@/pages/Admin/AdminSettingsPage"));
@@ -66,6 +67,7 @@ const AppRoutes = () => (
       <Route path="products/new" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
       <Route path="products/edit/:id" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
       <Route path="users" element={<Suspense fallback={<PageFallback />}><AdminUsersPage /></Suspense>} />
+      <Route path="users/:id" element={<Suspense fallback={<PageFallback />}><AdminUserDetailPage /></Suspense>} />
       <Route path="custom-designs" element={<Suspense fallback={<PageFallback />}><AdminCustomDesignsPage /></Suspense>} />
       <Route path="analytics" element={<Suspense fallback={<PageFallback />}><AdminAnalyticsPage /></Suspense>} />
       <Route path="settings" element={<Suspense fallback={<PageFallback />}><AdminSettingsPage /></Suspense>} />

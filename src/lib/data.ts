@@ -8,6 +8,7 @@ export interface Product {
   subcategory: string;
   color?: string;
   image?: string;
+  images?: Array<{ url: string; label: string }> | string[];
   description?: string;
   rating?: number;
   reviewCount?: number;

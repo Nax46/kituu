@@ -1,4 +1,5 @@
 import type { OrderStatus } from '../models/Order';
+import { getOrCreateSettings } from '../models/Settings';
 import { assignCourierForOrder } from '../services/shippingService';
 
 export function generateOrderId(): string {
@@ -8,9 +9,12 @@ export function generateOrderId(): string {
   return `OC-${ymd.slice(2)}-${rand}`;
 }
 
-export function calculateOrderTotals(items: { price: number; quantity: number }[]) {
+export async function calculateOrderTotals(items: { price: number; quantity: number }[]) {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const deliveryCharge = subtotal >= 999 ? 0 : 99;
+  const settings = await getOrCreateSettings();
+  const threshold = Number(settings.freeShippingThreshold) || 0;
+  const shippingFee = Number(settings.shippingCharges) || 0;
+  const deliveryCharge = subtotal >= threshold ? 0 : shippingFee;
   return { subtotal, deliveryCharge, totalAmount: subtotal + deliveryCharge };
 }
 

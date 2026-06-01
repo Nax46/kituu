@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export interface IAddress extends Document {
   userId: mongoose.Types.ObjectId;
@@ -35,7 +36,6 @@ const AddressSchema = new Schema(
 
 AddressSchema.index({ userId: 1, isDefault: 1 });
 
-const Address =
-  mongoose.models.Address || mongoose.model<IAddress>('Address', AddressSchema);
+const Address = defineModel<IAddress>('Address', AddressSchema);
 
 export default Address;

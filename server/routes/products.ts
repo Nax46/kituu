@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import Product from '../models/Product';
 import connectDB from '../lib/db';
+import { normalizeProductImages, syncLegacyImageFields } from '../lib/productImages';
 
 const router = Router();
 
@@ -13,6 +14,14 @@ function toPublicProduct(p: Record<string, unknown>) {
   else if (p.isTrending) badge = 'Trending';
   else if (p.isFeatured) badge = 'New';
 
+  const synced = syncLegacyImageFields(
+    normalizeProductImages({
+      images: p.images,
+      image: p.image as string | undefined,
+      galleryImages: p.galleryImages as string[] | undefined,
+    }),
+  );
+
   return {
     id: p.productId,
     _id: p._id,
@@ -22,8 +31,9 @@ function toPublicProduct(p: Record<string, unknown>) {
     originalPrice: p.originalPrice || (salePrice ? price : undefined),
     category: p.category,
     subcategory: p.subcategory,
-    image: p.image,
-    images: [p.image, ...((p.galleryImages as string[]) || [])].filter(Boolean),
+    image: synced.image,
+    images: synced.images,
+    galleryImages: synced.galleryImages,
     description: p.description || p.shortDescription,
     shortDescription: p.shortDescription,
     rating: p.rating ?? 4.5,

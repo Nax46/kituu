@@ -92,7 +92,7 @@ export async function createCustomerOrder(params: {
     throw new Error('Please add a delivery address before placing an order');
   }
 
-  const { totalAmount } = calculateOrderTotals(items);
+  const { totalAmount } = await calculateOrderTotals(items);
   const isPaid = paymentMethod === 'online' && Boolean(razorpayPaymentId);
   const orderId = generateOrderId();
 

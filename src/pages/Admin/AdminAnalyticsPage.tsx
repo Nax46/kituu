@@ -72,7 +72,7 @@ export default function AdminAnalyticsPage() {
         ].map(([title, value]) => (
           <div key={String(title)} className={ADMIN_CARD}>
             <p className="text-xs text-[#E8D5C4]/55 uppercase font-body">{title}</p>
-            <p className="text-2xl font-display text-white mt-2">{value}</p>
+            <p className="text-2xl font-numeric text-white mt-2">{value}</p>
           </div>
         ))}
       </section>
@@ -100,7 +100,7 @@ export default function AdminAnalyticsPage() {
             {best.map((row) => (
               <div key={row.name} className="flex justify-between text-sm border-b border-[#E8D5C4]/10 pb-2">
                 <span className="text-[#F5EDE4] line-clamp-1">{row.name}</span>
-                <span className="text-[#D9B8A0] shrink-0 ml-2">
+                <span className="text-[#D9B8A0] shrink-0 ml-2 font-numeric">
                   {row.units} sold · ₹{row.revenue.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function AdminAnalyticsPage() {
             {topItems.map((row) => (
               <div key={row.category} className="flex justify-between text-sm border-b border-[#E8D5C4]/10 pb-2">
                 <span className="text-[#F5EDE4] line-clamp-1">{row.category}</span>
-                <span className="text-[#D9B8A0] shrink-0 ml-2">
+                <span className="text-[#D9B8A0] shrink-0 ml-2 font-numeric">
                   {row.units} units · ₹{row.revenue.toLocaleString("en-IN")}
                 </span>
               </div>

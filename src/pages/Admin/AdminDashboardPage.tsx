@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
                 <p className="text-xs uppercase tracking-wider text-[#E8D5C4]/55 font-body">{card.title}</p>
                 <Icon className="w-4 h-4 text-[#D9B8A0] group-hover:text-white transition-colors" />
               </div>
-              <p className="mt-2 font-display text-2xl text-white">{card.value}</p>
+              <p className="mt-2 font-numeric text-2xl text-white">{card.value}</p>
               <p className="mt-1 text-xs text-emerald-300/80 font-body inline-flex items-center gap-1">
                 View <ArrowUpRight className="w-3.5 h-3.5" />
               </p>

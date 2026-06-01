@@ -74,7 +74,7 @@ export default function AdminOrderDetailPage() {
           <p className="text-white mt-1 capitalize">
             {String(order.paymentMethod)} · {String(order.paymentStatus)}
           </p>
-          <p className="text-lg text-[#D9B8A0] font-semibold mt-1">
+          <p className="text-lg text-[#D9B8A0] font-semibold font-numeric mt-1">
             ₹{Number(order.totalAmount).toLocaleString("en-IN")}
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function AdminOrderDetailPage() {
               <span>
                 {String(it.name)} × {Number(it.quantity)}
               </span>
-              <span className="text-[#D9B8A0]">₹{Number(it.price).toLocaleString("en-IN")}</span>
+              <span className="text-[#D9B8A0] font-numeric">₹{Number(it.price).toLocaleString("en-IN")}</span>
             </div>
           ))}
         </div>

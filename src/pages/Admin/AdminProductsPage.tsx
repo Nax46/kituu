@@ -117,7 +117,7 @@ export default function AdminProductsPage() {
                 <p className="text-xs text-[#E8D5C4]/60 mt-1">
                   #{row.productId} · {row.category} · Stock {row.stock}
                 </p>
-                <p className="text-sm text-[#D9B8A0] mt-1">
+                <p className="text-sm text-[#D9B8A0] mt-1 font-semibold font-numeric">
                   ₹{(row.salePrice ?? row.price).toLocaleString("en-IN")}
                   {!row.isActive ? (
                     <span className="ml-2 text-rose-300 text-xs">Hidden</span>

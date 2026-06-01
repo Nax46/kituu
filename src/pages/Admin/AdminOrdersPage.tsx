@@ -103,7 +103,7 @@ export default function AdminOrdersPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[#D9B8A0] font-semibold">₹{order.totalAmount.toLocaleString("en-IN")}</p>
+                  <p className="text-[#D9B8A0] font-semibold font-numeric">₹{order.totalAmount.toLocaleString("en-IN")}</p>
                   <p className="text-xs text-[#E8D5C4]/60 capitalize mt-1">
                     {order.status.replace(/_/g, " ")} · {order.paymentMethod}
                   </p>

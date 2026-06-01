@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export type OrderStatus =
   | 'pending'
@@ -149,7 +150,6 @@ UserOrderSchema.set('toJSON', {
   },
 });
 
-const UserOrder: mongoose.Model<IUserOrder> =
-  mongoose.models.UserOrder || mongoose.model<IUserOrder>('UserOrder', UserOrderSchema);
+const UserOrder = defineModel<IUserOrder>('UserOrder', UserOrderSchema);
 
 export default UserOrder;

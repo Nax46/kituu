@@ -27,6 +27,7 @@ router.put('/', async (req: AuthRequest, res: Response) => {
     if (body.storeName !== undefined) settings.storeName = String(body.storeName).trim();
     if (body.contactNumber !== undefined) settings.contactNumber = String(body.contactNumber).trim();
     if (body.email !== undefined) settings.email = String(body.email).trim();
+    if (body.storeAddress !== undefined) settings.storeAddress = String(body.storeAddress).trim();
     if (body.shippingCharges !== undefined) settings.shippingCharges = Number(body.shippingCharges);
     if (body.freeShippingThreshold !== undefined) {
       settings.freeShippingThreshold = Number(body.freeShippingThreshold);

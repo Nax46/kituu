@@ -4,6 +4,7 @@ import connectDB from '../../lib/db';
 import { AuthRequest } from '../../middleware/authMiddleware';
 import { productImageUpload } from '../../lib/upload';
 import { nextProductId, uniqueSlug } from '../../lib/productHelpers';
+import { normalizeProductImages, syncLegacyImageFields } from '../../lib/productImages';
 
 const router = Router();
 
@@ -35,10 +36,15 @@ function parseProductBody(body: Record<string, unknown>, existing?: { slug?: str
     originalPrice: body.originalPrice != null ? Number(body.originalPrice) : undefined,
     description: String(body.description || ''),
     shortDescription: String(body.shortDescription || ''),
-    image: String(body.image || ''),
-    galleryImages: Array.isArray(body.galleryImages)
-      ? body.galleryImages.map(String)
-      : [],
+    ...syncLegacyImageFields(
+      normalizeProductImages({
+        images: body.images,
+        image: body.image != null ? String(body.image) : undefined,
+        galleryImages: Array.isArray(body.galleryImages)
+          ? (body.galleryImages as string[])
+          : undefined,
+      }),
+    ),
     stock: Number.isNaN(stock) ? 0 : stock,
     sku: String(body.sku || '').trim(),
     tags,

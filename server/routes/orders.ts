@@ -1,7 +1,10 @@
-import { Router, Response } from 'express';
+import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import UserOrder from '../models/Order';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
+import { requireActiveUser } from '../middleware/requireActiveUser';
+
+const protect = [verifyToken, requireActiveUser];
 import connectDB from '../lib/db';
 import { createUserNotification } from '../services/notificationService';
 import { createCustomerOrder } from '../services/orderService';
@@ -10,9 +13,10 @@ import { calculateOrderTotals, generateOrderId, initialTimeline } from '../utils
 
 const router = Router();
 
-function resolveUserId(req: AuthRequest): string {
-  const decoded = req.user as { id?: string; _id?: string; userId?: string };
-  return String(decoded.id || decoded._id || decoded.userId || '');
+function resolveUserId(req: Request): string {
+  const authReq = req as AuthRequest;
+  const decoded = authReq.user;
+  return String(decoded?.id || decoded?._id || decoded?.userId || '');
 }
 
 async function findUserOrderForUser(idParam: string, userId: string) {
@@ -28,7 +32,7 @@ async function findUserOrderForUser(idParam: string, userId: string) {
 }
 
 // POST /api/orders/create
-router.post('/create', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/create', ...protect, async (req, res) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
@@ -54,7 +58,7 @@ router.post('/create', verifyToken, async (req: AuthRequest, res: Response) => {
 });
 
 // GET /api/orders/my-orders
-router.get('/my-orders', verifyToken, async (req: AuthRequest, res: Response) => {
+router.get('/my-orders', ...protect, async (req, res) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
@@ -68,7 +72,7 @@ router.get('/my-orders', verifyToken, async (req: AuthRequest, res: Response) =>
 });
 
 // GET /api/orders/tracking/:id
-router.get('/tracking/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+router.get('/tracking/:id', ...protect, async (req, res) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
@@ -94,7 +98,7 @@ router.get('/tracking/:id', verifyToken, async (req: AuthRequest, res: Response)
   }
 });
 
-async function handleCustomerCancel(req: AuthRequest, res: Response, idParam: string) {
+async function handleCustomerCancel(req: Request, res: Response, idParam: string) {
   const db = await connectDB();
   if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
 
@@ -128,7 +132,7 @@ async function handleCustomerCancel(req: AuthRequest, res: Response, idParam: st
 }
 
 // PATCH /api/orders/:id/cancel
-router.patch('/:id/cancel', verifyToken, async (req: AuthRequest, res: Response) => {
+router.patch('/:id/cancel', ...protect, async (req, res) => {
   try {
     await handleCustomerCancel(req, res, req.params.id);
   } catch (error: any) {
@@ -137,7 +141,7 @@ router.patch('/:id/cancel', verifyToken, async (req: AuthRequest, res: Response)
 });
 
 // PUT /api/orders/cancel/:id (legacy)
-router.put('/cancel/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+router.put('/cancel/:id', ...protect, async (req, res) => {
   try {
     await handleCustomerCancel(req, res, req.params.id);
   } catch (error: any) {
@@ -146,7 +150,7 @@ router.put('/cancel/:id', verifyToken, async (req: AuthRequest, res: Response) =
 });
 
 // POST /api/orders/reorder
-router.post('/reorder', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/reorder', ...protect, async (req, res) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
@@ -159,7 +163,7 @@ router.post('/reorder', verifyToken, async (req: AuthRequest, res: Response) => 
     if (!source) return res.status(404).json({ success: false, message: 'Order not found' });
 
     const newOrderId = generateOrderId();
-    const { totalAmount } = calculateOrderTotals(source.items);
+    const { totalAmount } = await calculateOrderTotals(source.items);
 
     const reorder = await UserOrder.create({
       userId,
@@ -182,7 +186,7 @@ router.post('/reorder', verifyToken, async (req: AuthRequest, res: Response) => 
 });
 
 // GET /api/orders/:id
-router.get('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+router.get('/:id', ...protect, async (req, res) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });

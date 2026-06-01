@@ -236,6 +236,33 @@ export async function setAdminUserActive(id: string, isActive: boolean) {
   return res.data;
 }
 
+export async function fetchAdminUserProfile(id: string) {
+  const res = await adminFetch<{ success: boolean; data: Record<string, unknown> }>(
+    `/admin/users/${id}/profile`,
+  );
+  return res.data;
+}
+
+export async function fetchAdminUserLogins(id: string, limit = 50) {
+  const res = await adminFetch<{
+    success: boolean;
+    data: { logins: unknown[]; total: number };
+  }>(`/admin/users/${id}/logins?limit=${limit}`);
+  return res.data;
+}
+
+export async function banAdminUser(id: string, ban: boolean, banReason?: string) {
+  const res = await adminFetch<{ success: boolean; data: unknown }>(`/admin/users/${id}/ban`, {
+    method: "PATCH",
+    body: JSON.stringify({ ban, banReason }),
+  });
+  return res.data;
+}
+
+export async function deleteAdminUser(id: string) {
+  await adminFetch(`/admin/users/${id}`, { method: "DELETE" });
+}
+
 // Custom designs
 export async function fetchAdminCustomDesigns(status?: string) {
   const res = await adminFetch<{ success: boolean; data: unknown[] }>(

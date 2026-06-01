@@ -73,7 +73,12 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <ProductGallery images={product.images} name={product.name} />
+          <ProductGallery
+            images={product.images}
+            image={product.image}
+            galleryImages={product.galleryImages}
+            name={product.name}
+          />
         </motion.div>
 
         <motion.div

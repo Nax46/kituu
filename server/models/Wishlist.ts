@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export interface IWishlistItem {
   productId: string;
@@ -40,8 +41,9 @@ const WishlistCollectionSchema = new Schema(
 
 WishlistCollectionSchema.index({ userId: 1, name: 1 }, { unique: true });
 
-const WishlistCollection: mongoose.Model<IWishlistCollection> =
-  mongoose.models.WishlistCollection ||
-  mongoose.model<IWishlistCollection>('WishlistCollection', WishlistCollectionSchema);
+const WishlistCollection = defineModel<IWishlistCollection>(
+  'WishlistCollection',
+  WishlistCollectionSchema,
+);
 
 export default WishlistCollection;

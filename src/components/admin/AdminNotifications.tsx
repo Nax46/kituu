@@ -7,6 +7,7 @@ import {
   markAllAdminNotificationsRead,
 } from "@/lib/adminApi";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ADMIN_CARD } from "@/lib/adminUi";
 
 interface AdminNotificationRow {
   _id: string;
@@ -49,12 +50,12 @@ export default function AdminNotifications() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="relative inline-flex items-center justify-center rounded-xl border border-[#E8D5C4]/20 p-2 text-[#E8D5C4] hover:bg-[#E8D5C4]/5"
+          className="relative inline-flex items-center justify-center rounded-xl border border-border bg-card p-2 text-foreground hover:bg-muted/50 transition-colors"
           aria-label="Admin notifications"
         >
           <Bell className="w-4 h-4" />
           {unread > 0 ? (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-[#7E1E1E] text-[10px] font-bold text-white flex items-center justify-center px-1">
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-primary text-[10px] font-bold text-primary-foreground flex items-center justify-center px-1">
               {unread > 9 ? "9+" : unread}
             </span>
           ) : null}
@@ -62,25 +63,23 @@ export default function AdminNotifications() {
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-[min(92vw,360px)] bg-[#1B110F] border-[#E8D5C4]/15 text-[#F5EDE4] p-0"
+        className="w-80 p-0 border-border/60 bg-card shadow-lg rounded-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E8D5C4]/10">
-          <p className="font-body font-semibold text-sm">Notifications</p>
+        <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
+          <p className="font-body text-sm font-semibold text-foreground">Notifications</p>
           {unread > 0 ? (
             <button
               type="button"
-              className="text-xs text-[#D9B8A0] hover:underline"
-              onClick={() => {
-                void markAllAdminNotificationsRead().then(load);
-              }}
+              onClick={() => void markAllAdminNotificationsRead().then(load)}
+              className="text-xs font-body text-primary hover:underline"
             >
               Mark all read
             </button>
           ) : null}
         </div>
-        <div className="max-h-80 overflow-y-auto">
+        <div className="max-h-72 overflow-y-auto">
           {rows.length === 0 ? (
-            <p className="p-4 text-sm text-[#E8D5C4]/60">No notifications yet</p>
+            <p className="px-4 py-6 text-sm text-muted-foreground font-body text-center">No notifications</p>
           ) : (
             rows.map((n) => (
               <Link
@@ -90,10 +89,12 @@ export default function AdminNotifications() {
                   if (!n.isRead) void markRead(n._id);
                   setOpen(false);
                 }}
-                className={`block px-4 py-3 border-b border-[#E8D5C4]/5 hover:bg-[#E8D5C4]/5 ${!n.isRead ? "bg-[#7E1E1E]/10" : ""}`}
+                className={`block px-4 py-3 border-b border-border/30 hover:bg-muted/40 transition-colors ${
+                  !n.isRead ? "bg-primary/5" : ""
+                }`}
               >
-                <p className="text-sm font-semibold text-white">{n.title}</p>
-                <p className="text-xs text-[#E8D5C4]/70 mt-0.5">{n.message}</p>
+                <p className="text-sm font-body font-medium text-foreground">{n.title}</p>
+                <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.message}</p>
               </Link>
             ))
           )}

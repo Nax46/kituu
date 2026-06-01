@@ -1,9 +1,11 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export interface ISettings extends Document {
   storeName: string;
   contactNumber: string;
   email: string;
+  storeAddress: string;
   shippingCharges: number;
   freeShippingThreshold: number;
   gstPercent: number;
@@ -21,6 +23,7 @@ const SettingsSchema = new Schema<ISettings>(
     storeName: { type: String, default: 'OnCanvas' },
     contactNumber: { type: String, default: '' },
     email: { type: String, default: 'support@oncanvas.art' },
+    storeAddress: { type: String, default: '' },
     shippingCharges: { type: Number, default: 99, min: 0 },
     freeShippingThreshold: { type: Number, default: 1999, min: 0 },
     gstPercent: { type: Number, default: 18, min: 0, max: 100 },
@@ -34,8 +37,7 @@ const SettingsSchema = new Schema<ISettings>(
   { timestamps: true },
 );
 
-const Settings: mongoose.Model<ISettings> =
-  mongoose.models.Settings || mongoose.model<ISettings>('Settings', SettingsSchema);
+const Settings = defineModel<ISettings>('Settings', SettingsSchema);
 
 export async function getOrCreateSettings(): Promise<ISettings> {
   let doc = await Settings.findOne();

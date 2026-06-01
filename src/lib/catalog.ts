@@ -8,6 +8,13 @@ import {
 import { getMongoCatalogProducts } from "@/lib/liveCatalog";
 import { getProductsForPagePath } from "@/lib/categoryProducts";
 import { rankProductsBySearch, type SearchOptions } from "@/lib/search";
+import {
+  primaryProductImage,
+  resolveProductImages,
+  type ProductImageItem,
+} from "@/lib/productImages";
+
+export type { ProductImageItem };
 
 export type { ProductBadge };
 
@@ -24,7 +31,9 @@ export interface StoreProduct {
   collection?: string;
   badge?: ProductBadge;
   image: string;
-  images: string[];
+  images: ProductImageItem[];
+  /** Legacy extra URLs — used when `images` is incomplete. */
+  galleryImages?: string[];
   description: string;
   features: string[];
   inStock: boolean;
@@ -47,8 +56,68 @@ export interface ProductFilters {
   badge?: ProductBadge | "New" | "Trending" | "Best Seller";
 }
 
+/** Map API / Mongo record to storefront product (single source of truth for images). */
+export function mapRawToStoreProduct(raw: Record<string, unknown>): StoreProduct {
+  const id = Number(raw.id ?? raw.productId);
+  const images = resolveProductImages({
+    images: raw.images,
+    image: raw.image != null ? String(raw.image) : undefined,
+    galleryImages: Array.isArray(raw.galleryImages)
+      ? (raw.galleryImages as string[])
+      : undefined,
+  });
+  const image = primaryProductImage(images);
+
+  let badge: ProductBadge | undefined;
+  const b = raw.badge as string | undefined;
+  if (b === "Best Seller" || b === "Trending" || b === "New" || b === "Limited Edition") {
+    badge = b;
+  } else if (raw.isBestSeller) badge = "Best Seller";
+  else if (raw.isTrending) badge = "Trending";
+  else if (raw.isFeatured) badge = "New";
+
+  const price = Number(raw.price) || 0;
+  const originalPrice =
+    raw.originalPrice != null ? Number(raw.originalPrice) : undefined;
+
+  return {
+    id: String(id),
+    slug: String(raw.slug || `product-${id}`),
+    name: String(raw.name || ""),
+    price,
+    originalPrice,
+    rating: Number(raw.rating) || 4.5,
+    reviewCount: Number(raw.reviewCount) || 0,
+    category: String(raw.category || ""),
+    subcategory: String(raw.subcategory || ""),
+    collection:
+      badge === "Best Seller"
+        ? "Best Selling Collection"
+        : badge === "Trending"
+          ? "Trending Collection"
+          : badge === "New"
+            ? "Minimal Collection"
+            : "Premium Collection",
+    badge,
+    image,
+    images,
+    galleryImages: Array.isArray(raw.galleryImages)
+      ? (raw.galleryImages as string[])
+      : images.slice(1).map((i) => i.url),
+    description: String(raw.description || raw.shortDescription || ""),
+    features: [
+      "Handcrafted in Bundi, Rajasthan",
+      "Premium quality wood finish",
+      "Precision CNC detailing",
+      "Secure packaging for safe delivery",
+    ],
+    inStock: raw.inStock !== false && raw.isActive !== false,
+  };
+}
+
 function productToStore(p: Product): StoreProduct {
-  const image = p.image ?? "/placeholder.jpg";
+  const images = resolveProductImages(p);
+  const image = primaryProductImage(images);
   return {
     id: String(p.id),
     slug: `product-${p.id}`,
@@ -69,7 +138,7 @@ function productToStore(p: Product): StoreProduct {
             : "Premium Collection",
     badge: p.badge,
     image,
-    images: [image],
+    images,
     description: p.description ?? `${p.name} from OnCanvas.`,
     features: [
       "Handcrafted in Bundi, Rajasthan",

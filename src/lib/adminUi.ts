@@ -1,23 +1,73 @@
 import { getApiUrl } from "@/lib/api";
 
-/** OnCanvas storefront-aligned admin design tokens */
-export const ADMIN_PAGE_BG =
-  "min-h-full bg-gradient-to-br from-[#140c0a] via-[#1B110F] to-[#2a1510]";
+/**
+ * Admin design tokens — matches storefront Account Settings:
+ * cream background, white cards, burgundy primary, serif headings.
+ */
+export const ADMIN_SHELL = "min-h-screen bg-background text-foreground";
+
+export const ADMIN_PAGE_BG = "min-h-full";
+
+export const ADMIN_HEADER =
+  "h-14 sm:h-16 px-4 sm:px-6 border-b border-border/60 bg-card/95 backdrop-blur-sm flex items-center justify-between sticky top-0 z-30 shadow-sm";
 
 export const ADMIN_INPUT =
-  "w-full h-10 rounded-xl border border-[#8b1a1a]/20 bg-[#140c0a]/80 px-3 text-sm font-body text-[#F5EDE4] placeholder:text-[#E8D5C4]/40 focus:outline-none focus:ring-2 focus:ring-[#8b1a1a]/45 focus:border-[#8b1a1a]/40";
+  "w-full h-10 rounded-xl border border-border bg-background px-3 text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary/40";
 
 export const ADMIN_CARD =
-  "rounded-2xl border border-[#8b1a1a]/12 bg-[#1B110F]/90 backdrop-blur-sm p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,0,0,0.25)]";
+  "rounded-2xl border border-border/60 bg-card p-4 sm:p-5 shadow-sm";
 
 export const ADMIN_BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8b1a1a] to-[#6c1818] px-4 py-2.5 text-sm font-body font-semibold text-white shadow-[0_8px_24px_rgba(139,26,26,0.35)] hover:from-[#7E1E1E] hover:to-[#5a1414] disabled:opacity-60 transition-colors";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-body font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 disabled:opacity-60 transition-colors";
 
 export const ADMIN_BTN_GHOST =
-  "inline-flex items-center gap-1.5 rounded-xl border border-[#E8D5C4]/20 bg-transparent px-3 py-2 text-sm font-body text-[#E8D5C4] hover:bg-[#8b1a1a]/10 hover:border-[#8b1a1a]/30 transition-colors";
+  "inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-sm font-body text-foreground hover:bg-muted/60 transition-colors";
 
-export const ADMIN_HEADING = "font-display text-2xl sm:text-3xl text-white italic";
-export const ADMIN_SUBHEADING = "mt-1 text-sm font-body text-[#E8D5C4]/65";
+export const ADMIN_BTN_OUTLINE =
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-4 py-2.5 text-sm font-body font-medium text-primary hover:bg-primary/10 transition-colors";
+
+export const ADMIN_HEADING =
+  "font-display text-2xl sm:text-3xl font-light text-foreground tracking-tight";
+
+export const ADMIN_PAGE_TITLE =
+  "font-display text-3xl md:text-4xl font-light text-foreground";
+
+export const ADMIN_EYEBROW =
+  "text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-body mb-2";
+
+export const ADMIN_SUBHEADING = "mt-1 text-sm font-body text-muted-foreground";
+
+export const ADMIN_LABEL = "text-xs font-body font-medium text-muted-foreground";
+
+export const ADMIN_NAV_WRAP = "bg-card border border-border/60 rounded-2xl overflow-hidden shadow-sm";
+
+export const ADMIN_NAV_ITEM =
+  "w-full flex items-center gap-3 px-4 py-3.5 text-left transition-all border-b border-border/30 last:border-0";
+
+export const ADMIN_NAV_ACTIVE = "bg-primary/8 text-primary";
+
+export const ADMIN_NAV_IDLE = "hover:bg-muted/50 text-foreground/80";
+
+export const ADMIN_NAV_ICON_ACTIVE =
+  "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-primary text-primary-foreground";
+
+export const ADMIN_NAV_ICON_IDLE =
+  "w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-muted text-muted-foreground";
+
+export const ADMIN_PROFILE_CARD =
+  "bg-card border border-border/60 rounded-2xl p-5 shadow-sm mb-4";
+
+export const ADMIN_TABLE = "w-full text-sm font-body text-left border-collapse";
+
+export const ADMIN_TABLE_HEAD =
+  "text-xs uppercase tracking-wider text-muted-foreground border-b border-border/60";
+
+export const ADMIN_TABLE_ROW = "border-b border-border/40 hover:bg-muted/30 transition-colors";
+
+export const ADMIN_TABLE_CELL = "py-3 px-3 text-foreground";
+
+export const ADMIN_BADGE =
+  "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-body font-semibold uppercase tracking-wider";
 
 export function resolveMediaUrl(url: string): string {
   if (!url) return "";

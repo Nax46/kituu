@@ -1,9 +1,11 @@
 import { getProductByNumericId, products, type Product } from "@/lib/data";
 import { getProductById, type StoreProduct } from "@/lib/catalog";
 import type { MockProduct } from "@/lib/mockProducts";
+import { primaryProductImage, resolveProductImages } from "@/lib/productImages";
 
 function dataToStore(p: Product): StoreProduct {
-  const image = p.image ?? "/placeholder.jpg";
+  const images = resolveProductImages(p);
+  const image = primaryProductImage(images);
   return {
     id: String(p.id),
     slug: `product-${p.id}`,
@@ -17,7 +19,7 @@ function dataToStore(p: Product): StoreProduct {
     collection: "Premium Collection",
     badge: p.badge,
     image,
-    images: [image],
+    images,
     description: p.description ?? `${p.name} from OnCanvas.`,
     features: [
       "Handcrafted in Bundi, Rajasthan",

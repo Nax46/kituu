@@ -1,4 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import type { ProductImageItem } from '../lib/productImages';
+import { normalizeProductImages, syncLegacyImageFields } from '../lib/productImages';
+import { defineModel } from '../lib/defineModel';
 
 export interface IProduct extends Document {
   productId: number;
@@ -11,7 +14,10 @@ export interface IProduct extends Document {
   subcategory: string;
   description: string;
   shortDescription: string;
+  images: ProductImageItem[];
+  /** @deprecated Synced from images[0].url for backward compatibility. */
   image: string;
+  /** @deprecated Synced from images.slice(1) for backward compatibility. */
   galleryImages: string[];
   stock: number;
   sku: string;
@@ -27,6 +33,14 @@ export interface IProduct extends Document {
   updatedAt: Date;
 }
 
+const ProductImageSchema = new Schema(
+  {
+    url: { type: String, required: true, trim: true },
+    label: { type: String, default: 'Front', trim: true },
+  },
+  { _id: false },
+);
+
 const ProductSchema = new Schema<IProduct>(
   {
     productId: { type: Number, required: true, unique: true, index: true },
@@ -39,6 +53,7 @@ const ProductSchema = new Schema<IProduct>(
     subcategory: { type: String, default: '', trim: true },
     description: { type: String, default: '' },
     shortDescription: { type: String, default: '' },
+    images: { type: [ProductImageSchema], default: [] },
     image: { type: String, default: '' },
     galleryImages: { type: [String], default: [] },
     stock: { type: Number, default: 0, min: 0 },
@@ -55,7 +70,20 @@ const ProductSchema = new Schema<IProduct>(
   { timestamps: true },
 );
 
-const Product: mongoose.Model<IProduct> =
-  mongoose.models.Product || mongoose.model<IProduct>('Product', ProductSchema);
+ProductSchema.pre('save', function syncImages(next) {
+  const doc = this as IProduct;
+  const normalized = normalizeProductImages({
+    images: doc.images,
+    image: doc.image,
+    galleryImages: doc.galleryImages,
+  });
+  const synced = syncLegacyImageFields(normalized);
+  doc.images = synced.images;
+  doc.image = synced.image;
+  doc.galleryImages = synced.galleryImages;
+  next();
+});
+
+const Product = defineModel<IProduct>('Product', ProductSchema);
 
 export default Product;

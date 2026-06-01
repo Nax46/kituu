@@ -2,41 +2,38 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { getApiUrl } from "@/lib/api";
 import type { Product } from "@/lib/data";
 import { setMongoCatalogProducts } from "@/lib/liveCatalog";
+import { mapRawToStoreProduct } from "@/lib/catalog";
 
 interface CatalogContextValue {
   refreshCatalog: () => Promise<void>;
   isLoading: boolean;
+  /** Bumps when Mongo catalog is refreshed so product pages re-resolve. */
+  catalogRevision: number;
 }
 
 const CatalogContext = createContext<CatalogContextValue | null>(null);
 
 function mapApiProduct(raw: Record<string, unknown>): Product {
-  const id = Number(raw.id ?? raw.productId);
-  let badge: Product["badge"];
-  const b = raw.badge as string | undefined;
-  if (b === "Best Seller" || b === "Trending" || b === "New" || b === "Limited Edition") {
-    badge = b;
-  } else if (raw.isBestSeller) badge = "Best Seller";
-  else if (raw.isTrending) badge = "Trending";
-  else if (raw.isFeatured) badge = "New";
-
+  const store = mapRawToStoreProduct(raw);
   return {
-    id,
-    name: String(raw.name || ""),
-    price: Number(raw.price) || 0,
-    originalPrice: raw.originalPrice != null ? Number(raw.originalPrice) : undefined,
-    category: String(raw.category || ""),
-    subcategory: String(raw.subcategory || ""),
-    image: String(raw.image || ""),
-    description: String(raw.description || raw.shortDescription || ""),
-    rating: Number(raw.rating) || 4.5,
-    reviewCount: Number(raw.reviewCount) || 0,
-    badge,
+    id: Number(store.id),
+    name: store.name,
+    price: store.price,
+    originalPrice: store.originalPrice,
+    category: store.category,
+    subcategory: store.subcategory || "",
+    image: store.image,
+    images: store.images,
+    description: store.description,
+    rating: store.rating,
+    reviewCount: store.reviewCount,
+    badge: store.badge,
   };
 }
 
 export function CatalogProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
+  const [catalogRevision, setCatalogRevision] = useState(0);
 
   const refreshCatalog = useCallback(async () => {
     setIsLoading(true);
@@ -46,8 +43,10 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
       const list = Array.isArray(json.data) ? json.data : Array.isArray(json) ? json : [];
       const mapped = (list as Record<string, unknown>[]).map(mapApiProduct).filter((p) => p.id);
       setMongoCatalogProducts(mapped);
+      setCatalogRevision((n) => n + 1);
     } catch {
       setMongoCatalogProducts([]);
+      setCatalogRevision((n) => n + 1);
     } finally {
       setIsLoading(false);
     }
@@ -58,7 +57,9 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
   }, [refreshCatalog]);
 
   return (
-    <CatalogContext.Provider value={{ refreshCatalog, isLoading }}>{children}</CatalogContext.Provider>
+    <CatalogContext.Provider value={{ refreshCatalog, isLoading, catalogRevision }}>
+      {children}
+    </CatalogContext.Provider>
   );
 }
 

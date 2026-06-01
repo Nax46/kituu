@@ -42,6 +42,17 @@ export const ADMIN_NAV_ACTIVE =
 export const ADMIN_NAV_INACTIVE =
   "text-[#4A2511]/85 hover:bg-[#8b1a1a]/8 hover:text-[#8b1a1a]";
 
+export const ADMIN_BTN_OUTLINE =
+  "inline-flex items-center gap-1.5 rounded-xl border border-[#8b1a1a]/20 bg-transparent px-3 py-2 text-sm font-body font-medium text-[#8b1a1a] hover:bg-[#8b1a1a]/5 hover:border-[#8b1a1a]/30 transition-colors";
+
+export const ADMIN_BADGE =
+  "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold font-body";
+
+export const ADMIN_TABLE = "w-full text-left text-sm font-body border-collapse";
+export const ADMIN_TABLE_HEAD = "border-b border-border/60 bg-muted/30 text-muted-foreground text-xs uppercase tracking-wider";
+export const ADMIN_TABLE_ROW = "border-b border-border/40 hover:bg-muted/10 transition-colors";
+export const ADMIN_TABLE_CELL = "p-3 align-middle";
+
 export function resolveMediaUrl(url: string): string {
   if (!url) return "";
   if (url.startsWith("http") || url.startsWith("data:")) return url;

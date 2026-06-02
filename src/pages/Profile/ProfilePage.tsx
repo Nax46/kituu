@@ -211,11 +211,11 @@ const ProfilePage = () => {
                     {stat.label}
                   </p>
                   {stat.href ? (
-                    <Link to={stat.href} className="font-display text-2xl font-bold text-[#8b1a1a] mt-1">
+                    <Link to={stat.href} className="font-numeric text-2xl font-bold text-[#8b1a1a] mt-1">
                       {stat.value} →
                     </Link>
                   ) : (
-                    <p className="font-display text-2xl font-bold text-[#8b1a1a] mt-1">{stat.value}</p>
+                    <p className="font-numeric text-2xl font-bold text-[#8b1a1a] mt-1">{stat.value}</p>
                   )}
                 </div>
               ))}
@@ -265,7 +265,7 @@ const ProfilePage = () => {
                         {order.status || "Pending"}
                       </span>
                       {order.totalAmount != null && (
-                        <p className="mt-2 font-display font-bold text-[#7E1E1E]">
+                        <p className="mt-2 font-numeric font-bold text-[#7E1E1E]">
                           ₹{order.totalAmount.toLocaleString("en-IN")}
                         </p>
                       )}

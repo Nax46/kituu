@@ -20,6 +20,8 @@ import {
   getRecommendedForPath,
   getTrendingForPath,
 } from "@/lib/categoryProducts";
+import PaintingArtistSpotlight from "@/components/category/PaintingArtistSpotlight";
+import { PAINTINGS_PARENT_PATH } from "@/lib/paintingArtistSpotlight";
 
 interface CategoryCatalogPageProps {
   path: string;
@@ -295,6 +297,8 @@ const CategoryCatalogPage = ({ path }: CategoryCatalogPageProps) => {
       <CategoryHero config={config} />
 
       {isIndex && <CategoriesOverview />}
+
+      {path === PAINTINGS_PARENT_PATH && isParent && <PaintingArtistSpotlight />}
 
       {isParent && <SubcategoryCards parentPath={path} />}
 

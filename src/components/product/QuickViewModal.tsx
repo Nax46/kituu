@@ -149,16 +149,16 @@ const QuickViewModal = () => {
                     )}
                   />
                 ))}
-                <span className="text-xs text-[#8b1a1a]/50 font-body ml-1">
+                <span className="text-xs text-[#8b1a1a]/50 font-numeric ml-1">
                   {product.rating} ({product.reviewCount} reviews)
                 </span>
               </div>
               <div className="flex items-baseline gap-2 mb-4 flex-wrap">
-                <span className="font-display text-2xl font-bold text-[#8b1a1a]">
+                <span className="font-numeric text-2xl font-bold text-[#8b1a1a]">
                   ₹{product.price.toLocaleString("en-IN")}
                 </span>
                 {product.originalPrice && product.originalPrice > product.price && (
-                  <span className="text-sm text-[#8b1a1a]/40 line-through">
+                  <span className="text-sm text-[#8b1a1a]/40 line-through font-numeric">
                     ₹{product.originalPrice.toLocaleString("en-IN")}
                   </span>
                 )}
@@ -178,7 +178,7 @@ const QuickViewModal = () => {
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-10 text-center font-body text-sm font-semibold text-[#4A2511]">
+                  <span className="w-10 text-center font-numeric text-sm font-semibold text-[#4A2511]">
                     {qty}
                   </span>
                   <button

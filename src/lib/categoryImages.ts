@@ -5,8 +5,8 @@ export const PLACEHOLDER_CATEGORY_IMAGE = "/placeholder-category.jpg";
 const CATEGORY_SLUGS = [
   "home-diy",
   "temples",
+  "paintings",
   "lamps",
-  "home-decor",
   "office-decor",
   "personalized-gifts",
 ] as const;

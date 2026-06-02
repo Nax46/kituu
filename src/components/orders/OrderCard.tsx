@@ -92,7 +92,7 @@ export default function OrderCard({
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-[#8b1a1a]/45" /> {placedLabel}
                 </span>
-                <span className="font-display font-bold text-[#8b1a1a] text-sm">
+                <span className="font-numeric font-bold text-[#8b1a1a] text-sm">
                   ₹{(order.totalAmount ?? 0).toLocaleString("en-IN")}
                 </span>
               </div>

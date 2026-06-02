@@ -8,8 +8,8 @@ const exts = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
 const CATEGORY_LABELS = {
   "home-diy": "Home DIY",
   temples: "Temples",
+  paintings: "Paintings",
   lamps: "Lamps",
-  "home-decor": "Home Decor",
   "office-decor": "Office Decor",
   "personalized-gifts": "Personalized Gifts",
 };
@@ -17,19 +17,19 @@ const CATEGORY_LABELS = {
 const DEFAULT_SUB = {
   "home-diy": "DIY Kits",
   temples: "Home Temples",
+  paintings: "Miniatures",
   lamps: "Table Lamps",
-  "home-decor": "Decorative Pieces",
   "office-decor": "Desk Organizer",
   "personalized-gifts": "Name Art",
 };
 
 const RELATED = {
-  "Home Decor": ["Office Decor", "Lamps", "Home DIY"],
-  Lamps: ["Home Decor", "Office Decor", "Home DIY"],
-  Temples: ["Home Decor", "Personalized Gifts"],
-  "Office Decor": ["Home Decor", "Personalized Gifts", "Lamps"],
-  "Personalized Gifts": ["Home Decor", "Office Decor", "Temples"],
-  "Home DIY": ["Home Decor", "Lamps"],
+  Paintings: ["Home DIY", "Personalized Gifts", "Office Decor"],
+  Lamps: ["Home DIY", "Office Decor", "Paintings"],
+  Temples: ["Home DIY", "Personalized Gifts"],
+  "Office Decor": ["Home DIY", "Personalized Gifts", "Lamps"],
+  "Personalized Gifts": ["Home DIY", "Office Decor", "Temples", "Paintings"],
+  "Home DIY": ["Paintings", "Lamps"],
 };
 
 const BADGES = ["New", "Trending", "Best Seller", "Limited Edition"];
@@ -78,13 +78,13 @@ for (const filePath of files) {
   let subSlug;
 
   if (segments.length === 1) {
-    categorySlug = "home-decor";
+    categorySlug = "home-diy";
     subSlug = null;
   } else if (segments.length === 2) {
     categorySlug = segments[0];
     subSlug = CATEGORY_LABELS[categorySlug] ? null : null;
     if (!CATEGORY_LABELS[categorySlug]) {
-      categorySlug = "home-decor";
+      categorySlug = "home-diy";
       subSlug = null;
     }
   } else {

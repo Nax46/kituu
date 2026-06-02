@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Heart, Package, Search, Settings, ShoppingBag, User, X } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   TOP_NAV,
   type TopNavItem,
@@ -177,8 +177,13 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
   const { count: cartCount, setIsOpen: setCartOpen } = useCart();
   const { totalItemCount, setIsOpen: setWishlistOpen } = useWishlist();
   const navigate = useNavigate();
+  const location = useLocation();
 
   useBodyScrollLock(open);
+
+  useEffect(() => {
+    onClose();
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (!open) return;
@@ -272,7 +277,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
               <ShoppingBag className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
               Cart
               {cartCount > 0 && (
-                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold font-numeric min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}

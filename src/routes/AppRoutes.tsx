@@ -22,6 +22,7 @@ import { MyOrdersRedirect, OrderDetailRedirect, OrderTrackingRedirect } from "@/
 const PageFallback = () => <PageCatalogSkeleton />;
 
 const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
+const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
 
 const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
@@ -45,6 +46,14 @@ const AppRoutes = () => (
     <Route path="/category/*" element={<CategoryPage />} />
     <Route path="/search" element={<SearchResults />} />
     <Route path="/account" element={<AccountPage />} />
+    <Route
+      path="/track/:orderId"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <TrackOrderPage />
+        </Suspense>
+      }
+    />
 
     <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
     <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />

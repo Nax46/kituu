@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, Loader2, MapPin, Phone, RefreshCw, Truck } from "lucide-react";
+import { ChevronLeft, Download, Loader2, MapPin, Phone, RefreshCw, Truck } from "lucide-react";
 import { cancelOrder } from "@/lib/ordersApi";
 import { useOrderDetail } from "@/hooks/useOrdersQuery";
 import { useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import OrderCancellationInfo from "@/components/orders/OrderCancellationInfo";
 import CancelOrderDialog from "@/components/orders/CancelOrderDialog";
 import { canCancelOrder } from "@/lib/orderCancellation";
 import { toast } from "sonner";
+import { downloadCustomerInvoice } from "@/lib/orderDocuments";
 
 interface AccountOrderDetailProps {
   orderId: string;
@@ -23,6 +24,7 @@ export default function AccountOrderDetail({ orderId, view, onBack }: AccountOrd
   const queryClient = useQueryClient();
   const { data: order, isLoading, isError, error, refetch, isFetching } = useOrderDetail(orderId);
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [downloadingInvoice, setDownloadingInvoice] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
   const orderRef = order?.orderId || order?.orderNumber || orderId;
@@ -136,15 +138,42 @@ export default function AccountOrderDetail({ orderId, view, onBack }: AccountOrd
         ) : null}
       </div>
 
-      {canCancelOrder(order.status) ? (
-        <button
-          type="button"
-          onClick={() => setCancelOpen(true)}
-          className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-rose-500/25 text-rose-700 text-sm font-body font-semibold hover:bg-rose-500/5"
-        >
-          Cancel order
-        </button>
-      ) : null}
+      <div className="flex flex-wrap gap-2">
+        {order.status === "delivered" ? (
+          <button
+            type="button"
+            disabled={downloadingInvoice}
+            onClick={async () => {
+              setDownloadingInvoice(true);
+              try {
+                await downloadCustomerInvoice(orderRef);
+                toast.success("Invoice downloaded");
+              } catch (e) {
+                toast.error(e instanceof Error ? e.message : "Could not download invoice");
+              } finally {
+                setDownloadingInvoice(false);
+              }
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary/20 text-primary text-sm font-body font-semibold hover:bg-primary/5 disabled:opacity-60"
+          >
+            {downloadingInvoice ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Download className="w-4 h-4" />
+            )}
+            Download Invoice
+          </button>
+        ) : null}
+        {canCancelOrder(order.status) ? (
+          <button
+            type="button"
+            onClick={() => setCancelOpen(true)}
+            className="px-5 py-2.5 rounded-xl border border-rose-500/25 text-rose-700 text-sm font-body font-semibold hover:bg-rose-500/5"
+          >
+            Cancel order
+          </button>
+        ) : null}
+      </div>
 
       <CancelOrderDialog
         open={cancelOpen}

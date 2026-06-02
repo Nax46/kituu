@@ -92,7 +92,11 @@ export async function createCustomerOrder(params: {
     throw new Error('Please add a delivery address before placing an order');
   }
 
-  const { totalAmount } = await calculateOrderTotals(items);
+  const { subtotal, deliveryCharge, totalAmount } = await calculateOrderTotals(items);
+  const { getOrCreateSettings } = await import('../models/Settings');
+  const settings = await getOrCreateSettings();
+  const gstPercent = Number(settings.gstPercent) || 0;
+  const taxAmount = Math.round((subtotal * gstPercent) / 100);
   const isPaid = paymentMethod === 'online' && Boolean(razorpayPaymentId);
   const orderId = generateOrderId();
 
@@ -104,6 +108,9 @@ export async function createCustomerOrder(params: {
     orderId,
     orderNumber: orderId,
     items,
+    subtotal,
+    deliveryCharge,
+    taxAmount,
     totalAmount,
     status,
     paymentMethod,
@@ -122,6 +129,13 @@ export async function createCustomerOrder(params: {
     type: 'order',
     href: `/account?tab=orders&orderId=${orderId}`,
   });
+
+  try {
+    const { generateShippingLabelForOrder } = await import('./orderDocumentService');
+    await generateShippingLabelForOrder(order);
+  } catch (labelErr) {
+    console.error('Shipping label generation failed:', labelErr);
+  }
 
   const { notifyAdmin } = await import('./adminNotificationService');
   await notifyAdmin({

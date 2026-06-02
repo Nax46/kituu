@@ -137,7 +137,7 @@ const SearchSuggestions = ({
                   {product.subcategory ? ` · ${product.subcategory}` : ""}
                 </p>
               </div>
-              <p className="text-sm font-semibold text-[#8b1a1a] shrink-0">
+              <p className="text-sm font-semibold font-numeric text-[#8b1a1a] shrink-0">
                 ₹{product.price.toLocaleString("en-IN")}
               </p>
             </button>

@@ -144,6 +144,11 @@
     @apply font-body text-sm font-semibold tracking-wide;
   }
 
+  /* Plain sans digits — lining/tabular nums fix up-down jitter vs serif figures */
+  .font-numeric {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
   .page-container {
     width: 100%;
     max-width: 1400px;
@@ -412,7 +417,7 @@ transform:translateY(-2px);
   }
 
   .nav-badge {
-    @apply absolute -top-0.5 -right-0.5 text-[8px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center leading-none;
+    @apply absolute -top-0.5 -right-0.5 text-[8px] font-bold font-numeric min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center leading-none;
     background-color: #d4b896;
     color: #1f120c;
   }

@@ -44,25 +44,25 @@ const CartSummary = ({ showCheckout = true, onCheckout, className }: CartSummary
       <div className="space-y-3 text-sm font-body mb-5">
         <div className="flex justify-between text-[#4A2511]/80">
           <span>Subtotal</span>
-          <span>₹{subtotal.toLocaleString("en-IN")}</span>
+          <span className="font-numeric">₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
         <div className="flex justify-between text-[#4A2511]/80">
           <span>Shipping estimate</span>
-          <span>{shipping === 0 ? "Free" : `₹${shipping.toLocaleString("en-IN")}`}</span>
+          <span className="font-numeric">{shipping === 0 ? "Free" : `₹${shipping.toLocaleString("en-IN")}`}</span>
         </div>
         <div className="flex justify-between text-[#4A2511]/80">
           <span>Estimated tax (5%)</span>
-          <span>₹{tax.toLocaleString("en-IN")}</span>
+          <span className="font-numeric">₹{tax.toLocaleString("en-IN")}</span>
         </div>
         {promoDiscount > 0 && (
           <div className="flex justify-between text-emerald-700">
             <span>Promo discount</span>
-            <span>-₹{promoDiscount.toLocaleString("en-IN")}</span>
+            <span className="font-numeric">-₹{promoDiscount.toLocaleString("en-IN")}</span>
           </div>
         )}
         <div className="flex justify-between font-semibold text-[#8b1a1a] text-base pt-3 border-t border-[#8b1a1a]/10">
           <span>Grand total</span>
-          <span>₹{grandTotal.toLocaleString("en-IN")}</span>
+          <span className="font-numeric">₹{grandTotal.toLocaleString("en-IN")}</span>
         </div>
       </div>
 

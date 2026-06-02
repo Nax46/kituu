@@ -102,7 +102,7 @@ export default function OrderSuccessPage() {
                   </div>
                   <div className="rounded-2xl border border-[#8b1a1a]/10 bg-[#FDF9F6] p-4">
                     <p className="text-xs uppercase text-[#8b1a1a]/55">Total</p>
-                    <p className="mt-1 font-display font-bold text-[#8b1a1a]">
+                    <p className="mt-1 font-numeric font-bold text-[#8b1a1a]">
                       ₹{order.totalAmount.toLocaleString("en-IN")}
                     </p>
                   </div>

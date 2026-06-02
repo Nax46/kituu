@@ -90,7 +90,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             )}
             <div className="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
               {discount && (
-                <span className="px-1.5 py-0.5 rounded-full bg-white/95 text-primary text-[9px] font-bold font-body shadow-sm">
+                <span className="px-1.5 py-0.5 rounded-full bg-white/95 text-primary text-[9px] font-bold font-numeric shadow-sm">
                   -{discount}%
                 </span>
               )}
@@ -158,17 +158,17 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
                   />
                 ))}
               </div>
-              <span className="text-[10px] text-primary/50 font-body truncate">
+              <span className="text-[10px] text-primary/50 font-numeric truncate">
                 {product.rating} ({product.reviewCount})
               </span>
             </div>
 
             <div className="mt-auto flex items-baseline gap-1.5 flex-wrap pt-0.5">
-              <span className="font-display text-base sm:text-lg font-bold text-primary leading-none">
+              <span className="font-numeric text-base sm:text-lg font-bold text-primary leading-none">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
               {product.originalPrice && (
-                <span className="text-[11px] text-primary/40 line-through font-body leading-none">
+                <span className="text-[11px] text-primary/40 line-through font-numeric leading-none">
                   ₹{product.originalPrice.toLocaleString("en-IN")}
                 </span>
               )}

@@ -96,7 +96,7 @@ const WishlistSelectModal = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-body text-sm font-medium text-foreground line-clamp-2">{pendingItem.name}</p>
-                <p className="font-display text-base font-semibold text-primary mt-0.5">
+                <p className="font-numeric text-base font-semibold text-primary mt-0.5">
                   ₹{pendingItem.price.toLocaleString("en-IN")}
                 </p>
               </div>

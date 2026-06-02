@@ -277,7 +277,7 @@ const MobileMenu = ({ open, onClose, onOpenSearch }: MobileMenuProps) => {
               <ShoppingBag className="w-4 h-4 shrink-0 text-[#8b1a1a]" />
               Cart
               {cartCount > 0 && (
-                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                <span className="bg-[#8b1a1a] text-[#FDF9F6] text-[10px] font-bold font-numeric min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}

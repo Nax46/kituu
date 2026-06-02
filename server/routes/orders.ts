@@ -185,6 +185,79 @@ router.post('/reorder', ...protect, async (req, res) => {
   }
 });
 
+// GET /api/orders/public/track/:orderId — public tracking (invoice QR)
+router.get('/public/track/:orderId', async (req, res) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const order = await UserOrder.findOne({
+      $or: [{ orderId: req.params.orderId }, { orderNumber: req.params.orderId }],
+    });
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    const deliveredEvent = order.timeline.find((t) => t.status === 'delivered');
+
+    res.json({
+      success: true,
+      data: {
+        orderId: order.orderId,
+        status: order.status,
+        items: order.items.map((i) => ({
+          name: i.name,
+          quantity: i.quantity,
+          price: i.price,
+        })),
+        timeline: order.timeline,
+        deliveryDate: deliveredEvent?.atISO || null,
+        totalAmount: order.totalAmount,
+        shippingAddress: {
+          city: order.shippingAddress.city,
+          state: order.shippingAddress.state,
+          pincode: order.shippingAddress.pincode,
+        },
+      },
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    res.status(500).json({ success: false, message });
+  }
+});
+
+// GET /api/orders/:id/invoice — customer download (delivered only)
+router.get('/:id/invoice', ...protect, async (req, res) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    const order = await findUserOrderForUser(req.params.id, userId);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    if (order.status !== 'delivered') {
+      return res.status(403).json({
+        success: false,
+        message: 'Invoice is available only after your order is delivered',
+      });
+    }
+
+    const { generateInvoiceForOrder, resolveDocumentAbsoluteUrl } = await import(
+      '../services/orderDocumentService'
+    );
+    await generateInvoiceForOrder(order);
+
+    const abs = resolveDocumentAbsoluteUrl(order.invoiceUrl || '');
+    if (!abs) return res.status(404).json({ success: false, message: 'Invoice file not found' });
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="invoice-${order.orderId}.pdf"`);
+    res.sendFile(abs);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    res.status(500).json({ success: false, message });
+  }
+});
+
 // GET /api/orders/:id
 router.get('/:id', ...protect, async (req, res) => {
   try {

@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { FileText, Loader2, Package, Printer } from "lucide-react";
 import { toast } from "sonner";
 import { cancelAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
+import {
+  downloadAdminInvoice,
+  downloadAdminShippingLabel,
+  generateAdminInvoice,
+  generateAdminShippingLabel,
+  printAdminInvoice,
+  printAdminShippingLabel,
+  viewAdminInvoice,
+  viewAdminShippingLabel,
+} from "@/lib/orderDocuments";
 import {
   ADMIN_BTN_OUTLINE,
   ADMIN_BTN_PRIMARY,
@@ -42,6 +52,7 @@ export default function AdminOrderDetailPage() {
   const [cancelReason, setCancelReason] = useState(CANCELLATION_REASONS[0]);
   const [cancelCustom, setCancelCustom] = useState("");
   const [cancelling, setCancelling] = useState(false);
+  const [docBusy, setDocBusy] = useState<string | null>(null);
 
   const load = async () => {
     if (!id) return;
@@ -108,6 +119,18 @@ export default function AdminOrderDetailPage() {
   const user = order.userId as Record<string, string> | undefined;
   const orderStatus = String(order.status);
   const canCancel = !NON_CANCEL_ADMIN.has(orderStatus);
+  const orderRef = String(order.orderId || id);
+
+  const runDocAction = async (key: string, fn: () => Promise<void>) => {
+    setDocBusy(key);
+    try {
+      await fn();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Action failed");
+    } finally {
+      setDocBusy(null);
+    }
+  };
 
   const reachedIndex = TIMELINE_STEPS.findIndex((s) => s.key === orderStatus);
 
@@ -223,6 +246,108 @@ export default function AdminOrderDetailPage() {
             ))}
           </div>
         ) : null}
+      </div>
+
+      <div className={ADMIN_CARD}>
+        <p className="font-semibold text-foreground mb-3 flex items-center gap-2">
+          <FileText className="w-4 h-4" /> Invoice
+        </p>
+        {order.invoiceNumber ? (
+          <p className="text-xs text-muted-foreground font-body mb-3">
+            {String(order.invoiceNumber)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-2 mb-6">
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("inv-view", () => viewAdminInvoice(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            View Invoice
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("inv-dl", () => downloadAdminInvoice(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            Download Invoice
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("inv-print", () => printAdminInvoice(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            <Printer className="w-3.5 h-3.5 inline mr-1" />
+            Print Invoice
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() =>
+              runDocAction("inv-gen", async () => {
+                await generateAdminInvoice(orderRef, true);
+                toast.success("Invoice generated");
+                await load();
+              })
+            }
+            className={ADMIN_BTN_PRIMARY}
+          >
+            {docBusy === "inv-gen" ? "Generating…" : "Generate Invoice"}
+          </button>
+        </div>
+
+        <p className="font-semibold text-foreground mb-3 flex items-center gap-2">
+          <Package className="w-4 h-4" /> Shipping label
+        </p>
+        {order.packageWeight ? (
+          <p className="text-xs text-muted-foreground font-body mb-3">
+            {String(order.packageWeight)} · {String(order.packageDimensions || "")}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("lbl-view", () => viewAdminShippingLabel(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            View Label
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("lbl-dl", () => downloadAdminShippingLabel(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            Download Label
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() => runDocAction("lbl-print", () => printAdminShippingLabel(orderRef))}
+            className={ADMIN_BTN_OUTLINE}
+          >
+            <Printer className="w-3.5 h-3.5 inline mr-1" />
+            Print Label
+          </button>
+          <button
+            type="button"
+            disabled={!!docBusy}
+            onClick={() =>
+              runDocAction("lbl-gen", async () => {
+                await generateAdminShippingLabel(orderRef, true);
+                toast.success("Shipping label generated");
+                await load();
+              })
+            }
+            className={ADMIN_BTN_PRIMARY}
+          >
+            {docBusy === "lbl-gen" ? "Generating…" : "Generate Label"}
+          </button>
+        </div>
       </div>
 
       <div className={ADMIN_CARD}>

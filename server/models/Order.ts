@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export type OrderStatus =
   | 'pending'
@@ -55,6 +56,18 @@ export interface IUserOrder extends Document {
   cancelledBy?: 'customer' | 'admin';
   cancellationReason?: string;
   refundStatus?: 'none' | 'pending' | 'processed';
+  subtotal?: number;
+  deliveryCharge?: number;
+  taxAmount?: number;
+  invoiceNumber?: string;
+  invoiceUrl?: string;
+  shippingLabelUrl?: string;
+  qrCodeData?: string;
+  barcodeData?: string;
+  packageWeight?: string;
+  packageDimensions?: string;
+  documentsGeneratedAt?: Date;
+  generatedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -135,6 +148,18 @@ const UserOrderSchema = new Schema(
       enum: ['none', 'pending', 'processed'],
       default: 'none',
     },
+    subtotal: { type: Number, min: 0 },
+    deliveryCharge: { type: Number, min: 0, default: 0 },
+    taxAmount: { type: Number, min: 0, default: 0 },
+    invoiceNumber: { type: String, unique: true, sparse: true, index: true },
+    invoiceUrl: { type: String, default: '' },
+    shippingLabelUrl: { type: String, default: '' },
+    qrCodeData: { type: String, default: '' },
+    barcodeData: { type: String, default: '' },
+    packageWeight: { type: String, default: '' },
+    packageDimensions: { type: String, default: '' },
+    documentsGeneratedAt: { type: Date },
+    generatedAt: { type: Date },
   },
   { timestamps: true }
 );
@@ -149,7 +174,6 @@ UserOrderSchema.set('toJSON', {
   },
 });
 
-const UserOrder: mongoose.Model<IUserOrder> =
-  mongoose.models.UserOrder || mongoose.model<IUserOrder>('UserOrder', UserOrderSchema);
+const UserOrder = defineModel<IUserOrder>('UserOrder', UserOrderSchema);
 
 export default UserOrder;

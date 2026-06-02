@@ -3,7 +3,7 @@ import UserOrder, { type IUserOrder } from '../models/Order';
 const NON_CANCELLABLE = new Set(['shipped', 'out_for_delivery', 'delivered', 'cancelled', 'packed']);
 
 export function canCustomerCancel(status: string): boolean {
-  return status === 'pending' || status === 'processing';
+  return status === 'pending' || status === 'confirmed' || status === 'processing';
 }
 
 export async function cancelOrderDocument(

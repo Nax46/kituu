@@ -167,6 +167,19 @@ router.post('/login', async (req: Request, res: Response) => {
       return res.status(401).json({ success: false, message: "Invalid credentials" });
     }
 
+    if (user.deletedAt) {
+      return res.status(403).json({ success: false, message: 'This account has been removed' });
+    }
+    if (user.isBanned) {
+      return res.status(403).json({
+        success: false,
+        message: user.banReason || 'Your account has been banned. Contact support.',
+      });
+    }
+    if (!user.isActive) {
+      return res.status(403).json({ success: false, message: 'Your account has been deactivated' });
+    }
+
     // Migrate legacy plain-text password to bcrypt hash
     if (user.password && !/^\$2[aby]\$\d{2}\$/.test(user.password)) {
       user.password = password;
@@ -174,6 +187,13 @@ router.post('/login', async (req: Request, res: Response) => {
     }
 
     const token = generateToken(user._id);
+
+    try {
+      const { recordUserLogin } = await import('../lib/loginHistory');
+      await recordUserLogin(String(user._id), req);
+    } catch (logErr) {
+      console.error('Login history error:', logErr);
+    }
 
     // Remove password from response
     const userObj = user.toObject();

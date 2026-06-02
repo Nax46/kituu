@@ -54,6 +54,17 @@ export interface CustomerOrder {
   cancelledBy?: "customer" | "admin";
   cancellationReason?: string;
   refundStatus?: "none" | "pending" | "processed";
+  subtotal?: number;
+  deliveryCharge?: number;
+  taxAmount?: number;
+  invoiceNumber?: string;
+  invoiceUrl?: string;
+  shippingLabelUrl?: string;
+  qrCodeData?: string;
+  barcodeData?: string;
+  packageWeight?: string;
+  packageDimensions?: string;
+  documentsGeneratedAt?: string;
 }
 
 export interface OrderTrackingData {

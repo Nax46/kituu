@@ -111,6 +111,7 @@ export default function AdminProductsPage() {
       {loading ? (
         <div className="flex justify-center py-16">
           <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -130,6 +131,17 @@ export default function AdminProductsPage() {
                   ₹{(row.salePrice ?? row.price).toLocaleString("en-IN")}
                   {!row.isActive ? (
                     <span className="ml-2 text-red-600 text-xs font-normal">Hidden</span>
+                className="w-full h-36 object-cover rounded-lg bg-muted"
+              />
+              <div className="mt-3">
+                <p className="font-semibold text-foreground line-clamp-1">{row.name}</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  #{row.productId} · {row.category} · Stock {row.stock}
+                </p>
+                <p className="text-sm text-primary mt-1">
+                  ₹{(row.salePrice ?? row.price).toLocaleString("en-IN")}
+                  {!row.isActive ? (
+                    <span className="ml-2 text-destructive text-xs">Hidden</span>
                   ) : null}
                 </p>
               </div>
@@ -137,6 +149,7 @@ export default function AdminProductsPage() {
                 <Link
                   to={`/admin/products/edit/${row._id}`}
                   className={`text-xs ${ADMIN_BTN_GHOST}`}
+                  className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </Link>
@@ -144,6 +157,7 @@ export default function AdminProductsPage() {
                   type="button"
                   onClick={() => toggleActive(row)}
                   className={`text-xs ${ADMIN_BTN_GHOST}`}
+                  className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
                   {row.isActive ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {row.isActive ? "Hide" : "Restore"}
@@ -152,6 +166,7 @@ export default function AdminProductsPage() {
                   type="button"
                   onClick={() => hardDelete(row._id)}
                   className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-700 hover:bg-red-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-destructive/30 px-2.5 py-1.5 text-xs text-destructive hover:bg-destructive/5"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>

@@ -2,9 +2,13 @@ import { Router, Response } from 'express';
 import mongoose from 'mongoose';
 import WishlistCollection from '../models/Wishlist';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
+import { requireActiveUser } from '../middleware/requireActiveUser';
 import connectDB from '../lib/db';
 
 const router = Router();
+const protect = [verifyToken, requireActiveUser];
+
+router.use(protect);
 
 const ensureDefaultCollection = async (userId: string) => {
   let defaultList = await WishlistCollection.findOne({ userId, isDefault: true });
@@ -20,7 +24,7 @@ const ensureDefaultCollection = async (userId: string) => {
 };
 
 // GET /api/wishlists — fetch all collections for user
-router.get('/', verifyToken, async (req: AuthRequest, res: Response) => {
+router.get('/', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -41,7 +45,7 @@ router.get('/', verifyToken, async (req: AuthRequest, res: Response) => {
 });
 
 // POST /api/wishlists — create new collection
-router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -74,7 +78,7 @@ router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
 });
 
 // PATCH /api/wishlists/:id — rename collection
-router.patch('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+router.patch('/:id', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -102,7 +106,7 @@ router.patch('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
 });
 
 // DELETE /api/wishlists/:id — delete collection
-router.delete('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
+router.delete('/:id', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -127,7 +131,7 @@ router.delete('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
 });
 
 // POST /api/wishlists/:id/items — add item to collection
-router.post('/:id/items', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/:id/items', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -166,7 +170,7 @@ router.post('/:id/items', verifyToken, async (req: AuthRequest, res: Response) =
 });
 
 // DELETE /api/wishlists/:id/items/:productId — remove item from collection
-router.delete('/:id/items/:productId', verifyToken, async (req: AuthRequest, res: Response) => {
+router.delete('/:id/items/:productId', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {
@@ -189,7 +193,7 @@ router.delete('/:id/items/:productId', verifyToken, async (req: AuthRequest, res
 });
 
 // POST /api/wishlists/sync — merge guest localStorage data on login
-router.post('/sync', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/sync', async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) {

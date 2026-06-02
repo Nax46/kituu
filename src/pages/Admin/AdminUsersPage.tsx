@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminUsers, setAdminUserActive } from "@/lib/adminApi";
@@ -13,6 +14,7 @@ import {
 } from "@/lib/adminUi";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fetchAdminUser } from "@/lib/adminApi";
+import { ADMIN_BTN_GHOST, ADMIN_CARD, ADMIN_HEADING, ADMIN_INPUT, formatAdminError } from "@/lib/adminUi";
 
 interface UserRow {
   _id: string;
@@ -29,8 +31,6 @@ export default function AdminUsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
-  const [selected, setSelected] = useState<{ user: UserRow; orders: unknown[] } | null>(null);
-
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -60,19 +60,11 @@ export default function AdminUsersPage() {
     }
   };
 
-  const viewUser = async (user: UserRow) => {
-    try {
-      const data = await fetchAdminUser(user._id);
-      setSelected({ user: data.user as UserRow, orders: data.orders });
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to load user");
-    }
-  };
-
   return (
     <div className="space-y-4">
       <h1 className={ADMIN_HEADING}>Customers</h1>
       {error ? <p className="text-sm text-red-600 font-body">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <div className="relative max-w-md">
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
@@ -86,6 +78,7 @@ export default function AdminUsersPage() {
       {loading ? (
         <div className="flex justify-center py-16">
           <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       ) : (
         <div className="space-y-2">
@@ -93,6 +86,8 @@ export default function AdminUsersPage() {
             <div key={user._id} className={`${ADMIN_CARD} flex flex-wrap items-center justify-between gap-3`}>
               <button type="button" onClick={() => viewUser(user)} className="text-left">
                 <p className="font-semibold text-[#4A2511]">{user.name}</p>
+              <Link to={`/admin/users/${user._id}`} className="text-left flex-1 min-w-0">
+                <p className="font-semibold text-foreground">{user.name}</p>
                 <p className="text-xs text-muted-foreground">
                   {user.email || "—"} · {user.mobileNumber || "No phone"}
                 </p>
@@ -100,15 +95,18 @@ export default function AdminUsersPage() {
                   {user.ordersCount ?? 0} orders · Joined{" "}
                   {new Date(user.createdAt).toLocaleDateString("en-IN")}
                 </p>
-              </button>
+              </Link>
               <div className="flex gap-2">
                 <span className={`text-xs px-2 py-1 rounded font-body ${user.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"}`}>
                   {user.isActive !== false ? "Active" : "Disabled"}
+                <span className={`text-xs px-2 py-1 rounded ${user.isActive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-destructive"}`}>
+                  {user.isActive ? "Active" : "Disabled"}
                 </span>
                 <button
                   type="button"
                   onClick={() => toggle(user)}
                   className={`text-xs ${ADMIN_BTN_GHOST}`}
+                  className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
                   {user.isActive !== false ? "Disable" : "Enable"}
                 </button>

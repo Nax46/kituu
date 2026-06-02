@@ -17,6 +17,7 @@ import userOrdersRouter from './routes/userOrders';
 import newsletterRouter from './routes/newsletter';
 import contactRouter from './routes/contact';
 import adminRouter from './routes/admin/index';
+import settingsRouter from './routes/settings';
 import connectDB from './lib/db';
 
 const envPath = path.resolve(__dirname, '.env');
@@ -39,7 +40,10 @@ function logStartupDiagnostics() {
   console.log('----------------------');
 }
 
+import { ensureDocumentDirs } from './lib/documentPaths';
+
 logStartupDiagnostics();
+ensureDocumentDirs();
 void connectDB();
 
 const app = express();
@@ -109,6 +113,7 @@ app.use('/api/wishlists', wishlistRouter);
 app.use('/api/user-orders', userOrdersRouter);
 app.use('/api/newsletter', newsletterRouter);
 app.use('/api/contact', contactRouter);
+app.use('/api/settings', settingsRouter);
 app.use('/api/admin', adminRouter);
 
 export default app;

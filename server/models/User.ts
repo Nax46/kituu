@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import bcrypt from 'bcryptjs';
+import { defineModel } from '../lib/defineModel';
 
 export interface IUser extends Document {
   name: string;
@@ -8,6 +9,13 @@ export interface IUser extends Document {
   password?: string;
   role: 'user' | 'admin';
   isActive: boolean;
+  isBanned?: boolean;
+  banReason?: string;
+  bannedAt?: Date;
+  bannedBy?: string;
+  deletedAt?: Date;
+  lastLoginAt?: Date;
+  loginCount: number;
   profile: {
     avatar?: string;
     address?: string;
@@ -42,6 +50,13 @@ const UserSchema: Schema = new Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     isActive: { type: Boolean, default: true },
+    isBanned: { type: Boolean, default: false, index: true },
+    banReason: { type: String, default: '' },
+    bannedAt: { type: Date },
+    bannedBy: { type: String, default: '' },
+    deletedAt: { type: Date },
+    lastLoginAt: { type: Date },
+    loginCount: { type: Number, default: 0, min: 0 },
     profile: {
       avatar: { type: String, default: '' },
       address: { type: String, default: '' },
@@ -81,7 +96,6 @@ UserSchema.methods.comparePassword = async function (candidatePassword: string):
   return stored === candidatePassword;
 };
 
-const User: mongoose.Model<IUser> =
-  mongoose.models.User || mongoose.model<IUser>('User', UserSchema);
+const User = defineModel<IUser>('User', UserSchema);
 
 export default User;

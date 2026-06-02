@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export type CustomDesignStatus =
   | 'received'
@@ -45,8 +46,6 @@ const CustomDesignSchema = new Schema<ICustomDesign>(
   { timestamps: true },
 );
 
-const CustomDesign: mongoose.Model<ICustomDesign> =
-  mongoose.models.CustomDesign ||
-  mongoose.model<ICustomDesign>('CustomDesign', CustomDesignSchema);
+const CustomDesign = defineModel<ICustomDesign>('CustomDesign', CustomDesignSchema);
 
 export default CustomDesign;

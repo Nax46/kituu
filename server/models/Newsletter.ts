@@ -1,4 +1,11 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../lib/defineModel';
+
+export interface INewsletter extends mongoose.Document {
+  email: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 const newsletterSchema = new mongoose.Schema(
   {
@@ -7,4 +14,6 @@ const newsletterSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-export default mongoose.models.Newsletter || mongoose.model('Newsletter', newsletterSchema);
+const Newsletter = defineModel<INewsletter>('Newsletter', newsletterSchema);
+
+export default Newsletter;

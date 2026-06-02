@@ -20,6 +20,21 @@ import { getPageMeta } from "@/config/pageRegistry";
 
 const PageFallback = () => <PageCatalogSkeleton />;
 
+const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
+const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
+
+const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
+const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
+const AdminDashboardPage = lazy(() => import("@/pages/Admin/AdminDashboardPage"));
+const AdminOrdersPage = lazy(() => import("@/pages/Admin/AdminOrdersPage"));
+const AdminOrderDetailPage = lazy(() => import("@/pages/Admin/AdminOrderDetailPage"));
+const AdminProductsPage = lazy(() => import("@/pages/Admin/AdminProductsPage"));
+const AdminProductFormPage = lazy(() => import("@/pages/Admin/AdminProductFormPage"));
+const AdminUsersPage = lazy(() => import("@/pages/Admin/AdminUsersPage"));
+const AdminUserDetailPage = lazy(() => import("@/pages/Admin/AdminUserDetailPage"));
+const AdminCustomDesignsPage = lazy(() => import("@/pages/Admin/AdminCustomDesignsPage"));
+const AdminAnalyticsPage = lazy(() => import("@/pages/Admin/AdminAnalyticsPage"));
+const AdminSettingsPage = lazy(() => import("@/pages/Admin/AdminSettingsPage"));
 
 const AppRoutes = () => (
   <Routes>
@@ -29,7 +44,41 @@ const AppRoutes = () => (
     <Route path="/category/:id" element={<CategoryPage />} />
     <Route path="/search" element={<SearchResults />} />
     <Route path="/account" element={<AccountPage />} />
+    <Route
+      path="/track/:orderId"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <TrackOrderPage />
+        </Suspense>
+      }
+    />
 
+    <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
+    <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />
+
+    <Route
+      path="/admin"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <RequireAdmin>
+            <AdminLayout />
+          </RequireAdmin>
+        </Suspense>
+      }
+    >
+      <Route index element={<Navigate to="/admin/dashboard" replace />} />
+      <Route path="dashboard" element={<Suspense fallback={<PageFallback />}><AdminDashboardPage /></Suspense>} />
+      <Route path="orders" element={<Suspense fallback={<PageFallback />}><AdminOrdersPage /></Suspense>} />
+      <Route path="orders/:id" element={<Suspense fallback={<PageFallback />}><AdminOrderDetailPage /></Suspense>} />
+      <Route path="products" element={<Suspense fallback={<PageFallback />}><AdminProductsPage /></Suspense>} />
+      <Route path="products/new" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
+      <Route path="products/edit/:id" element={<Suspense fallback={<PageFallback />}><AdminProductFormPage /></Suspense>} />
+      <Route path="users" element={<Suspense fallback={<PageFallback />}><AdminUsersPage /></Suspense>} />
+      <Route path="users/:id" element={<Suspense fallback={<PageFallback />}><AdminUserDetailPage /></Suspense>} />
+      <Route path="custom-designs" element={<Suspense fallback={<PageFallback />}><AdminCustomDesignsPage /></Suspense>} />
+      <Route path="analytics" element={<Suspense fallback={<PageFallback />}><AdminAnalyticsPage /></Suspense>} />
+      <Route path="settings" element={<Suspense fallback={<PageFallback />}><AdminSettingsPage /></Suspense>} />
+    </Route>
 
     {/* SITE LAYOUT ROUTING (Header + Footer Persistent) */}
     <Route element={<SiteLayout />}>

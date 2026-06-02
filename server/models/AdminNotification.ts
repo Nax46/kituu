@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { defineModel } from '../lib/defineModel';
 
 export type AdminNotificationType = 'new_order' | 'new_user' | 'custom_design' | 'system';
 
@@ -28,8 +29,9 @@ const AdminNotificationSchema = new Schema<IAdminNotification>(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
-const AdminNotification: mongoose.Model<IAdminNotification> =
-  mongoose.models.AdminNotification ||
-  mongoose.model<IAdminNotification>('AdminNotification', AdminNotificationSchema);
+const AdminNotification = defineModel<IAdminNotification>(
+  'AdminNotification',
+  AdminNotificationSchema,
+);
 
 export default AdminNotification;

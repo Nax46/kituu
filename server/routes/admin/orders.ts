@@ -86,6 +86,16 @@ router.patch('/:id/status', async (req: AuthRequest, res: Response) => {
     order.status = status;
     if (status === 'refunded') order.paymentStatus = 'refunded';
     order.timeline.push({ status, atISO: new Date(), note: 'Updated by admin' });
+
+    if (status === 'delivered') {
+      try {
+        const { generateInvoiceForOrder } = await import('../../services/orderDocumentService');
+        await generateInvoiceForOrder(order);
+      } catch (invErr) {
+        console.error('Auto invoice generation failed:', invErr);
+      }
+    }
+
     await order.save();
 
     res.json({ success: true, data: order, message: 'Status updated' });

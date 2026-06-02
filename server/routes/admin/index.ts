@@ -11,6 +11,7 @@ import authRouter, { handleAdminLogin } from './auth';
 import healthRouter from './health';
 import productsRouter from './products';
 import ordersRouter from './orders';
+import orderDocumentsRouter from './orderDocuments';
 import usersRouter from './users';
 import customDesignsRouter from './customDesigns';
 import analyticsRouter from './analytics';
@@ -152,6 +153,7 @@ router.get('/dashboard/stats', async (_req: AuthRequest, res: Response) => {
 });
 
 router.use('/products', productsRouter);
+router.use('/orders', orderDocumentsRouter);
 router.use('/orders', ordersRouter);
 router.use('/users', usersRouter);
 router.use('/custom-designs', customDesignsRouter);

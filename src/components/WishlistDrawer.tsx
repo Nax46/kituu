@@ -200,7 +200,7 @@ const WishlistDrawer = () => {
                         {item.name}
                       </p>
                     </button>
-                    <p className="font-display text-base font-semibold text-primary mt-1">
+                    <p className="font-numeric text-base font-semibold text-primary mt-1">
                       ₹{item.price.toLocaleString("en-IN")}
                     </p>
 

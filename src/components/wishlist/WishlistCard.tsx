@@ -40,7 +40,7 @@ const WishlistCard = ({ item }: WishlistCardProps) => {
             {item.name}
           </h3>
         </Link>
-        <p className="font-display text-xl font-bold text-[#8b1a1a] mt-2">
+        <p className="font-numeric text-xl font-bold text-[#8b1a1a] mt-2">
           ₹{item.price.toLocaleString("en-IN")}
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-4">

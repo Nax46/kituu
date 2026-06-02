@@ -25,7 +25,7 @@ const CartItemRow = ({ item, compact }: CartItemProps) => {
         <h3 className={`font-body font-semibold text-[#4A2511] ${compact ? "text-sm" : "text-base"} line-clamp-2`}>
           {item.name}
         </h3>
-        <p className="font-display text-lg font-bold text-[#8b1a1a] mt-1">
+        <p className="font-numeric text-lg font-bold text-[#8b1a1a] mt-1">
           ₹{(item.price * item.qty).toLocaleString("en-IN")}
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
@@ -38,7 +38,7 @@ const CartItemRow = ({ item, compact }: CartItemProps) => {
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
-            <span className="w-8 text-center text-sm font-body font-medium">{item.qty}</span>
+            <span className="w-8 text-center text-sm font-numeric font-medium">{item.qty}</span>
             <button
               type="button"
               onClick={() => updateQty(item.id, item.qty + 1)}

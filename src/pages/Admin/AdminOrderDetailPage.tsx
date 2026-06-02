@@ -19,7 +19,7 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
-  ADMIN_LABEL,
+  ADMIN_TEXT_LABEL,
   ORDER_STATUSES,
 } from "@/lib/adminUi";
 import { CANCELLATION_REASONS } from "@/lib/orderCancellation";
@@ -165,13 +165,13 @@ export default function AdminOrderDetailPage() {
 
       <div className={`${ADMIN_CARD} grid gap-4 sm:grid-cols-2`}>
         <div>
-          <p className={`${ADMIN_LABEL} uppercase tracking-wider`}>Customer</p>
+          <p className={`${ADMIN_TEXT_LABEL} uppercase tracking-wider`}>Customer</p>
           <p className="text-foreground mt-1">{shipping.name || user?.name}</p>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
           <p className="text-sm text-muted-foreground">{shipping.mobile}</p>
         </div>
         <div>
-          <p className={`${ADMIN_LABEL} uppercase tracking-wider`}>Payment</p>
+          <p className={`${ADMIN_TEXT_LABEL} uppercase tracking-wider`}>Payment</p>
           <p className="text-foreground mt-1 capitalize">
             {String(order.paymentMethod)} · {String(order.paymentStatus)}
           </p>
@@ -182,7 +182,7 @@ export default function AdminOrderDetailPage() {
       </div>
 
       <div className={ADMIN_CARD}>
-        <p className={`${ADMIN_LABEL} uppercase mb-2 tracking-wider`}>Shipping address</p>
+        <p className={`${ADMIN_TEXT_LABEL} uppercase mb-2 tracking-wider`}>Shipping address</p>
         <p className="text-sm text-foreground font-body">
           {shipping.address}, {shipping.city}, {shipping.state} {shipping.pincode}
         </p>

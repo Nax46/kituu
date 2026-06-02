@@ -38,6 +38,7 @@ export const ADMIN_EYEBROW =
 export const ADMIN_SUBHEADING = "mt-1 text-sm font-body text-muted-foreground";
 
 export const ADMIN_LABEL = "text-xs font-body font-medium text-muted-foreground";
+export const ADMIN_TEXT_LABEL = ADMIN_LABEL;
 
 export const ADMIN_NAV_WRAP = "bg-card border border-border/60 rounded-2xl overflow-hidden shadow-sm";
 

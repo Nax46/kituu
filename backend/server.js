@@ -120,6 +120,7 @@ const ordersRoutes = require("./routes/orders");
 const addressRoutes = require("./routes/addresses");
 const notificationRoutes = require("./routes/notifications");
 const productRoutes = require("./routes/products");
+const adminRoutes = require("./routes/admin");
 
 app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
@@ -142,7 +143,9 @@ app.use("/notifications", notificationRoutes);
 app.use("/api/products", productRoutes);
 app.use("/products", productRoutes);
 
-// Render: bind to 0.0.0.0 in production
+app.use("/api/admin", adminRoutes);
+app.use("/admin", adminRoutes);
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Backend running on port ${PORT}`);
   const { keyId, keySecret } = {
@@ -151,4 +154,8 @@ app.listen(PORT, "0.0.0.0", () => {
   };
   console.log(`Razorpay: ${keyId && keySecret ? "configured" : "NOT configured"}`);
   console.log(`JWT: ${process.env.JWT_SECRET ? "configured" : "NOT configured"}`);
+  const adminConfigured = Boolean(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD);
+  console.log(
+    `Admin panel: ${adminConfigured ? "configured" : "NOT configured — set ADMIN_EMAIL + ADMIN_PASSWORD on Render"}`
+  );
 });

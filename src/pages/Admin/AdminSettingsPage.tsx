@@ -7,8 +7,7 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
-  ADMIN_LOADER,
-  ADMIN_TEXT_LABEL,
+  ADMIN_LABEL,
   formatAdminError,
 } from "@/lib/adminUi";
 
@@ -20,6 +19,7 @@ export default function AdminSettingsPage() {
     storeName: "",
     contactNumber: "",
     email: "",
+    storeAddress: "",
     shippingCharges: "",
     freeShippingThreshold: "",
     gstPercent: "",
@@ -39,6 +39,7 @@ export default function AdminSettingsPage() {
           storeName: String(s.storeName || ""),
           contactNumber: String(s.contactNumber || ""),
           email: String(s.email || ""),
+          storeAddress: String(s.storeAddress || ""),
           shippingCharges: String(s.shippingCharges ?? ""),
           freeShippingThreshold: String(s.freeShippingThreshold ?? ""),
           gstPercent: String(s.gstPercent ?? ""),
@@ -60,6 +61,7 @@ export default function AdminSettingsPage() {
         storeName: form.storeName,
         contactNumber: form.contactNumber,
         email: form.email,
+        storeAddress: form.storeAddress,
         shippingCharges: Number(form.shippingCharges),
         freeShippingThreshold: Number(form.freeShippingThreshold),
         gstPercent: Number(form.gstPercent),
@@ -81,7 +83,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -89,8 +91,17 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-4 max-w-2xl">
       <h1 className={ADMIN_HEADING}>Store settings</h1>
-      {error ? <p className="text-sm text-red-600 font-body">{error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <form onSubmit={submit} className={`${ADMIN_CARD} space-y-4`}>
+        <label className="block sm:col-span-2">
+          <span className={ADMIN_LABEL}>Store address</span>
+          <textarea
+            value={form.storeAddress}
+            onChange={(e) => setForm({ ...form, storeAddress: e.target.value })}
+            rows={2}
+            className={`${ADMIN_INPUT} mt-1 min-h-[72px]`}
+          />
+        </label>
         {[
           ["storeName", "Store name"],
           ["contactNumber", "Contact number"],
@@ -100,7 +111,7 @@ export default function AdminSettingsPage() {
           ["gstPercent", "GST %"],
         ].map(([key, label]) => (
           <label key={key} className="block">
-            <span className={ADMIN_TEXT_LABEL}>{label}</span>
+            <span className={ADMIN_LABEL}>{label}</span>
             <input
               value={form[key as keyof typeof form]}
               onChange={(e) => setForm({ ...form, [key]: e.target.value })}
@@ -108,10 +119,10 @@ export default function AdminSettingsPage() {
             />
           </label>
         ))}
-        <p className="text-sm font-semibold text-[#4A2511] pt-2 font-body">Social links</p>
+        <p className="text-sm font-semibold text-foreground pt-2">Social links</p>
         {(["facebook", "instagram", "twitter", "youtube"] as const).map((key) => (
           <label key={key} className="block">
-            <span className={`${ADMIN_TEXT_LABEL} capitalize`}>{key}</span>
+            <span className={`${ADMIN_LABEL} capitalize`}>{key}</span>
             <input
               value={form[key]}
               onChange={(e) => setForm({ ...form, [key]: e.target.value })}

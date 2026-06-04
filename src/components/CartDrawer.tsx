@@ -279,7 +279,7 @@ const CartDrawer = () => {
                     You qualify for <strong>free delivery</strong>!
                   </span>
                 ) : (
-                  <span>Add ₹{(999 - total).toLocaleString("en-IN")} more for free delivery</span>
+                  <span className="font-numeric">Add ₹{(999 - total).toLocaleString("en-IN")} more for free delivery</span>
                 )}
               </p>
             </div>
@@ -344,7 +344,7 @@ const CartDrawer = () => {
 
                     <div className="flex-1 min-w-0">
                       <p className="font-body text-sm font-medium text-foreground line-clamp-2">{item.name}</p>
-                      <p className="font-display text-base font-semibold text-primary mt-1">
+                      <p className="font-numeric text-base font-semibold text-primary mt-1">
                         ₹{item.price.toLocaleString("en-IN")}
                       </p>
 
@@ -356,7 +356,7 @@ const CartDrawer = () => {
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="font-body text-sm w-8 text-center border-x border-border">{item.qty}</span>
+                          <span className="font-numeric text-sm w-8 text-center border-x border-border">{item.qty}</span>
                           <button
                             onClick={() => updateQty(item.id, item.qty + 1)}
                             className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
@@ -364,7 +364,7 @@ const CartDrawer = () => {
                             <Plus className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <p className="font-body text-sm font-semibold text-foreground">
+                        <p className="font-numeric text-sm font-semibold text-foreground">
                           ₹{(item.price * item.qty).toLocaleString("en-IN")}
                         </p>
                       </div>
@@ -399,7 +399,7 @@ const CartDrawer = () => {
                 <span className="font-body text-sm text-muted-foreground flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5" /> Subtotal
                 </span>
-                <span className="font-body text-sm text-foreground">₹{total.toLocaleString("en-IN")}</span>
+                <span className="font-numeric text-sm text-foreground">₹{total.toLocaleString("en-IN")}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-body text-sm text-muted-foreground flex items-center gap-1.5">
@@ -417,13 +417,13 @@ const CartDrawer = () => {
               {savings > 0 && (
                 <div className="flex items-center justify-between text-green-600">
                   <span className="font-body text-xs">You save</span>
-                  <span className="font-body text-xs font-medium">₹{savings.toLocaleString("en-IN")}</span>
+                  <span className="font-numeric text-xs font-medium">₹{savings.toLocaleString("en-IN")}</span>
                 </div>
               )}
               <div className="h-px bg-border/50" />
               <div className="flex items-center justify-between">
                 <span className="font-display text-base font-medium text-foreground">Total</span>
-                <span className="font-display text-xl font-semibold text-primary">
+                <span className="font-numeric text-xl font-semibold text-primary">
                   ₹{orderTotal.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -454,7 +454,7 @@ const CartDrawer = () => {
             <p className="font-display text-lg font-medium text-foreground mb-1">Choose Payment Method</p>
             <p className="font-body text-xs text-muted-foreground mb-5">
               Order Total:{" "}
-              <span className="font-semibold text-primary text-sm">₹{orderTotal.toLocaleString("en-IN")}</span>
+              <span className="font-numeric font-semibold text-primary text-sm">₹{orderTotal.toLocaleString("en-IN")}</span>
             </p>
 
             <div className="space-y-3">

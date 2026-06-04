@@ -110,22 +110,22 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
                 )}
               />
             ))}
-            <span className="text-sm text-[#8b1a1a]/60 font-body ml-2">
+            <span className="text-sm text-[#8b1a1a]/60 font-numeric ml-2">
               {product.rating} · {product.reviewCount} reviews
             </span>
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3 mb-6">
-            <span className="font-display text-3xl font-bold text-[#8b1a1a]">
+            <span className="font-numeric text-3xl font-bold text-[#8b1a1a]">
               ₹{product.price.toLocaleString("en-IN")}
             </span>
             {product.originalPrice && (
-              <span className="text-lg text-[#8b1a1a]/40 line-through font-body">
+              <span className="text-lg text-[#8b1a1a]/40 line-through font-numeric">
                 ₹{product.originalPrice.toLocaleString("en-IN")}
               </span>
             )}
             {discount && (
-              <span className="text-xs bg-[#8b1a1a] text-white px-2 py-1 rounded-full font-bold">
+              <span className="text-xs bg-[#8b1a1a] text-white px-2 py-1 rounded-full font-bold font-numeric">
                 {discount}% OFF
               </span>
             )}

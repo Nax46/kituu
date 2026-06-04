@@ -28,11 +28,11 @@ export default function OrderItemsTable({ order, className }: { order: CustomerO
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-body font-semibold text-sm text-[#4A2511] line-clamp-2">{it.name}</p>
-              <p className="mt-0.5 text-[11px] font-body text-[#4A2511]/55">
+              <p className="mt-0.5 text-[11px] font-numeric text-[#4A2511]/55">
                 Qty {it.quantity} · ₹{it.price.toLocaleString("en-IN")}
               </p>
             </div>
-            <p className="font-display font-bold text-[#8b1a1a] text-sm shrink-0">
+            <p className="font-numeric font-bold text-[#8b1a1a] text-sm shrink-0">
               ₹{(it.price * it.quantity).toLocaleString("en-IN")}
             </p>
           </div>
@@ -62,9 +62,9 @@ export default function OrderItemsTable({ order, className }: { order: CustomerO
                     <p className="font-body font-semibold text-[#4A2511]">{it.name}</p>
                   </div>
                 </td>
-                <td className="px-5 py-4 font-body text-[#4A2511]/80">{it.quantity}</td>
-                <td className="px-5 py-4 font-body text-[#4A2511]/80">₹{it.price.toLocaleString("en-IN")}</td>
-                <td className="px-5 py-4 text-right font-display font-bold text-[#8b1a1a]">
+                <td className="px-5 py-4 font-numeric text-[#4A2511]/80">{it.quantity}</td>
+                <td className="px-5 py-4 font-numeric text-[#4A2511]/80">₹{it.price.toLocaleString("en-IN")}</td>
+                <td className="px-5 py-4 text-right font-numeric font-bold text-[#8b1a1a]">
                   ₹{(it.price * it.quantity).toLocaleString("en-IN")}
                 </td>
               </tr>

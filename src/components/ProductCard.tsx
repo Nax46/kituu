@@ -100,7 +100,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
         <div className="mt-auto">
           <div className="flex items-center justify-between mb-4">
-            <p className="font-body text-base font-semibold text-foreground">
+            <p className="font-numeric text-base font-semibold text-foreground">
               ₹{product.price.toLocaleString("en-IN")}
             </p>
           </div>

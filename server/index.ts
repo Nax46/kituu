@@ -40,7 +40,10 @@ function logStartupDiagnostics() {
   console.log('----------------------');
 }
 
+import { ensureDocumentDirs } from './lib/documentPaths';
+
 logStartupDiagnostics();
+ensureDocumentDirs();
 void connectDB();
 
 const app = express();

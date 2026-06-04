@@ -18,7 +18,7 @@ import OrderProgressTracker from "./OrderProgressTracker";
 import CancelOrderDialog from "./CancelOrderDialog";
 import { canCancelOrder } from "@/lib/orderCancellation";
 import { cancelOrder } from "@/lib/ordersApi";
-import { downloadOrderInvoice } from "@/lib/invoiceDownload";
+import { downloadCustomerInvoice } from "@/lib/orderDocuments";
 import { accountOrdersUrl } from "@/lib/accountRoutes";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +35,7 @@ export default function OrderCard({
 }) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [downloadingInvoice, setDownloadingInvoice] = useState(false);
   const [localStatus, setLocalStatus] = useState(order.status);
 
   const items = Array.isArray(order.items) ? order.items : [];
@@ -91,7 +92,7 @@ export default function OrderCard({
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-[#8b1a1a]/45" /> {placedLabel}
                 </span>
-                <span className="font-display font-bold text-[#8b1a1a] text-sm">
+                <span className="font-numeric font-bold text-[#8b1a1a] text-sm">
                   ₹{(order.totalAmount ?? 0).toLocaleString("en-IN")}
                 </span>
               </div>
@@ -184,13 +185,31 @@ export default function OrderCard({
                 <Eye className="w-3.5 h-3.5" /> View Details
               </Link>
             )}
-            <button
-              type="button"
-              onClick={() => downloadOrderInvoice(order)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#8b1a1a]/15 bg-white px-3 py-2 text-xs font-body font-semibold text-[#8b1a1a] hover:bg-[#8b1a1a]/5"
-            >
-              <Download className="w-3.5 h-3.5" /> Download Invoice
-            </button>
+            {status === "delivered" ? (
+              <button
+                type="button"
+                disabled={downloadingInvoice}
+                onClick={async () => {
+                  setDownloadingInvoice(true);
+                  try {
+                    await downloadCustomerInvoice(orderRef);
+                    toast.success("Invoice downloaded");
+                  } catch (e) {
+                    toast.error(e instanceof Error ? e.message : "Could not download invoice");
+                  } finally {
+                    setDownloadingInvoice(false);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#8b1a1a]/15 bg-white px-3 py-2 text-xs font-body font-semibold text-[#8b1a1a] hover:bg-[#8b1a1a]/5 disabled:opacity-60"
+              >
+                {downloadingInvoice ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Download className="w-3.5 h-3.5" />
+                )}{" "}
+                Download Invoice
+              </button>
+            ) : null}
             {canCancelOrder(status) ? (
               <button
                 type="button"

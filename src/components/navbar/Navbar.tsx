@@ -23,7 +23,7 @@ const Navbar = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setSearchOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.pathname]);
 
   /* Shadow only on scroll, background never changes */
   useEffect(() => {
@@ -62,14 +62,14 @@ const Navbar = () => {
       <header
         ref={navRef}
         className={cn(
-          "w-full nav-bar-solid transition-shadow duration-300 ease-out",
+          "w-full nav-bar-solid overflow-visible transition-shadow duration-300 ease-out",
           scrolled
             ? "shadow-[0_8px_32px_rgba(26,14,8,0.38)]"
             : "shadow-[0_4px_20px_rgba(26,14,8,0.22)]",
         )}
       >
-        <div className="page-container">
-          <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0">
+        <div className="page-container overflow-visible">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0 overflow-visible">
             <button
               type="button"
               onClick={() => navigate("/")}

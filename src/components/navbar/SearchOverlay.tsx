@@ -81,11 +81,11 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
           onSubmit={handleSubmit}
           className="rounded-2xl border border-[#8b1a1a]/20 bg-[#F9F7F5] shadow-[0_24px_64px_rgba(139,26,26,0.18)] overflow-hidden"
         >
-          <div className="flex items-center gap-3 px-4 sm:px-6 py-4 border-b border-primary/10">
+          <div className="flex items-center gap-2 px-4 sm:px-6 py-4 border-b border-primary/10">
             <Search className="w-5 h-5 text-primary/50 shrink-0" />
             <input
               ref={inputRef}
-              type="search"
+              type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search lamps, wall art, clocks..."
@@ -93,11 +93,21 @@ const SearchOverlay = ({ open, onClose }: SearchOverlayProps) => {
               aria-label="Search products"
               autoComplete="off"
             />
+            {searchQuery.trim() && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="px-2 py-1 rounded-lg text-xs font-body font-semibold text-primary/70 hover:text-primary hover:bg-primary/5 transition-all duration-300"
+                aria-label="Clear search"
+              >
+                Clear
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
               className="p-2 rounded-lg text-primary/60 hover:text-primary hover:bg-primary/5 transition-all duration-300"
-              aria-label="Close"
+              aria-label="Close search"
             >
               <X className="w-5 h-5" />
             </button>

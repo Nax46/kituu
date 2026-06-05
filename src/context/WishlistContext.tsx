@@ -162,6 +162,44 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [collections],
   );
 
+  const addItemToCollection = useCallback(
+    (collectionId: string, item: PendingWishlistItem) => {
+      const wishlistItem = { ...item, addedAt: new Date().toISOString() };
+      const next = collections.map((c) =>
+        c._id === collectionId && !c.items.some((i) => i.productId === item.productId)
+          ? { ...c, items: [...c.items, wishlistItem] }
+          : c,
+      );
+      persist(next);
+      const name = collections.find((c) => c._id === collectionId)?.name ?? "wishlist";
+      toast.success(`Saved to "${name}"`);
+    },
+    [collections, persist],
+  );
+
+  const promptWishlistSelection = useCallback(
+    (item: PendingWishlistItem) => {
+      setPendingItem(item);
+      setSelectModalOpen(true);
+    },
+    [],
+  );
+
+  const addToWishlist = useCallback(
+    (item: PendingWishlistItem) => {
+      if (!requireAuth()) return;
+      if (isInWishlist(item.productId)) return;
+
+      if (collections.length > 1) {
+        promptWishlistSelection(item);
+        return;
+      }
+
+      addItemToCollection(getDefaultCollectionId(), item);
+    },
+    [requireAuth, isInWishlist, collections.length, promptWishlistSelection, addItemToCollection, getDefaultCollectionId],
+  );
+
   const toggleWishlist = useCallback(
     (item: PendingWishlistItem) => {
       if (!requireAuth()) return;
@@ -173,17 +211,10 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         persist(next);
         toast.success("Removed from wishlist");
       } else {
-        const defaultId = getDefaultCollectionId();
-        const next = collections.map((c) =>
-          c._id === defaultId
-            ? { ...c, items: [...c.items, { ...item, addedAt: new Date().toISOString() }] }
-            : c,
-        );
-        persist(next);
-        toast.success("Added to wishlist");
+        addToWishlist(item);
       }
     },
-    [collections, isInWishlist, persist, requireAuth, getDefaultCollectionId],
+    [collections, isInWishlist, persist, requireAuth, addToWishlist],
   );
 
   const removeFromAllCollections = useCallback(
@@ -215,12 +246,9 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const openSelectModal = useCallback(
     (item: PendingWishlistItem) => {
-      if (!requireAuth()) return;
-      if (isInWishlist(item.productId)) return;
-      setPendingItem(item);
-      setSelectModalOpen(true);
+      addToWishlist(item);
     },
-    [isInWishlist, requireAuth],
+    [addToWishlist],
   );
 
   const closeSelectModal = useCallback(() => {
@@ -250,7 +278,19 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       });
 
       persist(next);
-      toast.success("Added to wishlist");
+
+      const savedNames: string[] = [];
+      for (const id of collectionIds) {
+        const col = next.find((c) => c._id === id);
+        if (col) savedNames.push(col.name);
+      }
+      if (newListName?.trim()) savedNames.push(newListName.trim());
+
+      toast.success(
+        savedNames.length === 1
+          ? `Saved to "${savedNames[0]}"`
+          : `Saved to ${savedNames.length} wishlists`,
+      );
       closeSelectModal();
     },
     [collections, persist, closeSelectModal, requireAuth],

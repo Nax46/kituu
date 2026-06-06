@@ -11,7 +11,6 @@ import PersonalizedBanner from "@/components/home/PersonalizedBanner";
 import Testimonials from "@/components/home/Testimonials";
 import Newsletter from "@/components/home/Newsletter";
 import HomeFooter from "@/components/home/Footer";
-import CustomOrderForm from "@/components/CustomOrderForm";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
 import AuthModal from "@/components/AuthModal";
@@ -56,7 +55,6 @@ const Index = () => {
       <PersonalizedBanner />
       <Testimonials />
       <Newsletter />
-      <CustomOrderForm />
       <HomeFooter />
       <CartDrawer />
       <WishlistDrawer />

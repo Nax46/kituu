@@ -112,7 +112,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
 
           <div
             className={cn(
-              "hidden md:flex absolute inset-x-0 bottom-0 z-10 p-2.5 gap-2",
+              "hidden md:flex absolute inset-x-0 bottom-0 z-20 p-2.5 gap-2 pointer-events-none",
               "translate-y-full opacity-0",
               "group-hover:translate-y-0 group-hover:opacity-100",
               "transition-all duration-300 ease-out",
@@ -121,7 +121,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             <button
               type="button"
               onClick={handleQuickView}
-              className="type-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/95 text-foreground text-xs hover:bg-white"
+              className="type-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/95 text-foreground text-xs hover:bg-white pointer-events-auto"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               Quick View
@@ -129,7 +129,7 @@ const ProductCard = ({ product, className }: ProductCardProps) => {
             <button
               type="button"
               onClick={handleCart}
-              className="type-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs hover:bg-primary/90"
+              className="type-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs hover:bg-primary/90 pointer-events-auto"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               Add

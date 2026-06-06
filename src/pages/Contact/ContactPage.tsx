@@ -149,10 +149,9 @@ const ContactPage = () => {
 
         <div className="space-y-6">
           <div className="rounded-2xl border border-[#8b1a1a]/10 bg-gradient-to-br from-[#2a1810] to-[#4a2511] p-6 text-[#F9F7F5]">
-            <Clock className="w-8 h-8 text-[#E8D5C4] mb-3" />
+            <Clock className="w-8 h-8 text-primary mb-3" />
             <h3 className="font-display text-xl font-bold italic mb-2">Working Hours</h3>
-            <ul className="space-y-2 text-sm font-body text-[#F9F7F5]/85">
-              <li>Monday – Friday: 10:00 AM – 7:00 PM</li>
+            <ul className="space-y-1.5 text-sm font-body text-[#4A2511]/75">
               <li>Saturday: 10:00 AM – 5:00 PM</li>
               <li>Sunday: Closed</li>
             </ul>

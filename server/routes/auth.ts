@@ -90,13 +90,23 @@ router.post('/signup', async (req: Request, res: Response) => {
       if (existingEmail) {
         return res.status(409).json({ success: false, message: "Email already registered" });
       }
+
+      const { createSignupOtp } = await import('../services/otpService');
+      const otpResult = await createSignupOtp({ name, email, password, mobileNumber });
+      return res.status(201).json({
+        success: true,
+        requiresVerification: true,
+        data: { email: otpResult.email, expiresInMinutes: otpResult.expiresInMinutes },
+        message: 'Verification code sent to your email',
+      });
     }
 
     const user = new User({
       name,
       password,
       ...(mobileNumber ? { mobileNumber } : {}),
-      ...(email ? { email } : {}),
+      emailVerified: true,
+      verifiedAt: new Date(),
     });
 
     await user.save();
@@ -112,7 +122,6 @@ router.post('/signup', async (req: Request, res: Response) => {
 
     const token = generateToken(user._id);
 
-    // Remove password from response
     const userObj = user.toObject();
     delete userObj.password;
 
@@ -178,6 +187,15 @@ router.post('/login', async (req: Request, res: Response) => {
     }
     if (!user.isActive) {
       return res.status(403).json({ success: false, message: 'Your account has been deactivated' });
+    }
+
+    if (user.email && user.emailVerified === false) {
+      return res.status(403).json({
+        success: false,
+        message: 'Please verify your email before logging in.',
+        code: 'EMAIL_NOT_VERIFIED',
+        email: user.email,
+      });
     }
 
     // Migrate legacy plain-text password to bcrypt hash
@@ -383,5 +401,67 @@ router.put('/password', verifyToken, changePasswordHandler);
 
 // @route POST /api/auth/change-password (alias for clients that block PUT)
 router.post('/change-password', verifyToken, changePasswordHandler);
+
+router.post('/verify-otp', async (req: Request, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const otp = String(req.body.otp || '');
+    if (!email || !otp) {
+      return res.status(400).json({ success: false, message: 'Email and OTP are required' });
+    }
+
+    const { verifySignupOtp } = await import('../services/otpService');
+    const user = await verifySignupOtp(email, otp);
+    const token = generateToken(user._id);
+
+    const { notifyAdmin } = await import('../services/adminNotificationService');
+    await notifyAdmin({
+      title: 'New user registered',
+      message: `${user.name} joined OnCanvas`,
+      type: 'new_user',
+      href: '/admin/users',
+      meta: { userId: String(user._id) },
+    });
+
+    const userObj = user.toObject();
+    delete userObj.password;
+
+    res.status(201).json({
+      success: true,
+      data: { user: formatUserResponse(userObj), token },
+      message: 'Email verified successfully',
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Verification failed';
+    const status = message.includes('expired') || message.includes('Incorrect') ? 400 : 500;
+    res.status(status).json({ success: false, message });
+  }
+});
+
+router.post('/resend-otp', async (req: Request, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const email = String(req.body.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Email is required' });
+    }
+
+    const { resendSignupOtp } = await import('../services/otpService');
+    const result = await resendSignupOtp(email);
+    res.json({
+      success: true,
+      data: result,
+      message: 'A new verification code has been sent',
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Could not resend OTP';
+    res.status(400).json({ success: false, message });
+  }
+});
 
 export default router;

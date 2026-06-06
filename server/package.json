@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon --exec ts-node index.ts",
     "fix-user-indexes": "ts-node scripts/fixUserIndexes.ts",
+    "seed:products": "ts-node scripts/seedProducts.ts",
     "build": "npx tsc",
     "start": "node dist/index.js"
   },

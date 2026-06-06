@@ -37,6 +37,9 @@ export interface StoreProduct {
   description: string;
   features: string[];
   inStock: boolean;
+  stock?: number;
+  reservedStock?: number;
+  availableStock?: number;
 }
 
 export type SortOption =
@@ -111,7 +114,15 @@ export function mapRawToStoreProduct(raw: Record<string, unknown>): StoreProduct
       "Precision CNC detailing",
       "Secure packaging for safe delivery",
     ],
-    inStock: raw.inStock !== false && raw.isActive !== false,
+    inStock:
+      (Number(raw.availableStock ?? raw.stock) || 0) > 0 &&
+      raw.inStock !== false &&
+      raw.isActive !== false,
+    stock: Number(raw.stock) || 0,
+    reservedStock: Number(raw.reservedStock) || 0,
+    availableStock: Number(
+      raw.availableStock ?? Math.max(0, (Number(raw.stock) || 0) - (Number(raw.reservedStock) || 0)),
+    ),
   };
 }
 

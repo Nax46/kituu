@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Quote, Star } from "lucide-react";
+import { ArrowRight, Package, Quote, Star } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { usePageTitle } from "@/components/layout/usePageTitle";
 import SectionHeader from "@/components/home/SectionHeader";
@@ -27,18 +27,45 @@ interface CategoryCatalogPageProps {
   path: string;
 }
 
+const isValidProduct = (product: ReturnType<typeof getFeaturedForPath>[number]) =>
+  Boolean(product?.id && product?.name);
+
 const ProductGrid = ({
   products,
   columns = "grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
 }: {
   products: ReturnType<typeof getFeaturedForPath>;
   columns?: string;
-}) => (
-  <div className={`grid ${columns} gap-2.5 sm:gap-4 md:gap-5`}>
-    {products.map((product) => (
-      <ProductCard key={product.id} product={product} />
-    ))}
-  </div>
+}) => {
+  const safe = products.filter(isValidProduct);
+  if (safe.length === 0) return null;
+
+  return (
+    <div className={`grid ${columns} gap-2.5 sm:gap-4 md:gap-5`}>
+      {safe.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  );
+};
+
+const EmptyProductsState = ({ label }: { label: string }) => (
+  <section className="py-12 sm:py-16 text-center rounded-2xl border border-dashed border-[#8b1a1a]/15 bg-[#F9F7F5]/40">
+    <div className="w-16 h-16 rounded-full bg-[#8b1a1a]/8 flex items-center justify-center mx-auto mb-4">
+      <Package className="w-7 h-7 text-[#8b1a1a]/35" />
+    </div>
+    <p className="font-display text-xl text-[#4A2511] mb-2">No products found</p>
+    <p className="font-body text-sm text-[#4A2511]/60 mb-6 max-w-md mx-auto">
+      We could not find items in {label} right now. Browse other collections or check back soon.
+    </p>
+    <Link
+      to="/categories"
+      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#8b1a1a] text-white font-body text-sm font-semibold hover:bg-[#6c1212]"
+    >
+      Browse Categories
+      <ArrowRight className="w-4 h-4" />
+    </Link>
+  </section>
 );
 
 const CategoryHero = ({ config }: { config: CategoryPageConfig }) => (
@@ -234,14 +261,26 @@ const ProductSections = ({
   featured,
   trending,
   recommended,
+  categoryLabel,
 }: {
   path: string;
   featured: ReturnType<typeof getFeaturedForPath>;
   trending: ReturnType<typeof getTrendingForPath>;
   recommended: ReturnType<typeof getRecommendedForPath>;
-}) => (
+  categoryLabel: string;
+}) => {
+  const hasProducts =
+    featured.some(isValidProduct) ||
+    trending.some(isValidProduct) ||
+    recommended.some(isValidProduct);
+
+  if (!hasProducts) {
+    return <EmptyProductsState label={categoryLabel} />;
+  }
+
+  return (
   <>
-    {featured.length > 0 && (
+    {featured.some(isValidProduct) && (
       <section className="py-6 sm:py-8">
         <SectionHeader
           eyebrow="Curated Selection"
@@ -252,7 +291,7 @@ const ProductSections = ({
       </section>
     )}
 
-    {trending.length > 0 && (
+    {trending.some(isValidProduct) && (
       <section className="py-6 sm:py-8 border-t border-[#8b1a1a]/8">
         <SectionHeader
           eyebrow="Collector Favorites"
@@ -263,7 +302,7 @@ const ProductSections = ({
       </section>
     )}
 
-    {recommended.length > 0 && (
+    {recommended.some(isValidProduct) && (
       <section className="py-6 sm:py-8 border-t border-[#8b1a1a]/8">
         <SectionHeader
           eyebrow="Picked For You"
@@ -274,14 +313,40 @@ const ProductSections = ({
       </section>
     )}
   </>
-);
+  );
+};
+
+function buildFallbackConfig(path: string): CategoryPageConfig {
+  const segments = path.replace(/^\/categories\/?/, "").split("/").filter(Boolean);
+  const label = segments.length
+    ? segments[segments.length - 1].replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+    : "Categories";
+
+  return {
+    path,
+    categoryLabel: label,
+    subcategoryLabel: segments.length > 1 ? label : undefined,
+    hero: {
+      title: label,
+      description: `Explore our ${label.toLowerCase()} collection — handcrafted wooden decor from Bundi.`,
+      bannerImage: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80",
+      eyebrow: "Handcrafted Collection",
+    },
+    relatedCollections: [],
+    reviews: [],
+    cta: {
+      headline: "Craft your space with timeless wooden designs",
+      subtext: "Every piece is made to order in our Bundi workshop.",
+      buttonLabel: "Explore Custom Design",
+      buttonPath: "/custom-design",
+    },
+  };
+}
 
 const CategoryCatalogPage = ({ path }: CategoryCatalogPageProps) => {
   const meta = getPageMeta(path);
-  const config = getCategoryPageConfig(path);
+  const config = getCategoryPageConfig(path) ?? buildFallbackConfig(path);
   usePageTitle(meta.title);
-
-  if (!config) return null;
 
   const isIndex = path === "/categories";
   const isParent = isParentCategoryPath(path);
@@ -308,10 +373,11 @@ const CategoryCatalogPage = ({ path }: CategoryCatalogPageProps) => {
           featured={featured}
           trending={trending}
           recommended={recommended}
+          categoryLabel={config.categoryLabel}
         />
       )}
 
-      <CustomerReviews config={config} />
+      {config.reviews.length > 0 && <CustomerReviews config={config} />}
       <PremiumCta config={config} />
     </div>
   );

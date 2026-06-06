@@ -122,12 +122,50 @@ export async function fetchAdminStats() {
   return res.data;
 }
 
+export interface AdminProductRow {
+  _id: string;
+  productId: number;
+  name: string;
+  category: string;
+  price: number;
+  salePrice?: number;
+  stock: number;
+  reservedStock: number;
+  availableStock: number;
+  image: string;
+  isActive: boolean;
+}
+
+function normalizeAdminProductRow(raw: Record<string, unknown>): AdminProductRow {
+  const stock = Math.max(0, Number(raw.stock) || 0);
+  const reservedStock = Math.max(0, Number(raw.reservedStock) || 0);
+  const availableStock = Math.max(0, Number(raw.availableStock ?? stock - reservedStock));
+  return {
+    _id: String(raw._id ?? ""),
+    productId: Number(raw.productId) || 0,
+    name: String(raw.name ?? "Untitled"),
+    category: String(raw.category ?? ""),
+    price: Number(raw.price) || 0,
+    salePrice: raw.salePrice != null ? Number(raw.salePrice) : undefined,
+    stock,
+    reservedStock,
+    availableStock,
+    image: String(raw.image ?? ""),
+    isActive: raw.isActive !== false,
+  };
+}
+
 // Products
 export async function fetchAdminProducts(includeInactive = true) {
-  const res = await adminFetch<{ success: boolean; data: unknown[] }>(
-    `/admin/products?includeInactive=${includeInactive}`,
-  );
-  return res.data;
+  const res = await adminFetch<{
+    success: boolean;
+    data: unknown[];
+    count?: number;
+    seeded?: boolean;
+  }>(`/admin/products?includeInactive=${includeInactive}`);
+  const list = Array.isArray(res.data) ? res.data : [];
+  const rows = list.map((item) => normalizeAdminProductRow(item as Record<string, unknown>));
+  return { rows, count: res.count ?? rows.length, seeded: Boolean(res.seeded) };
 }
 
 export async function fetchAdminProduct(id: string) {
@@ -161,6 +199,18 @@ export async function setAdminProductActive(id: string, isActive: boolean) {
 
 export async function deleteAdminProduct(id: string, hard = false) {
   await adminFetch(`/admin/products/${id}?hard=${hard}`, { method: "DELETE" });
+}
+
+export async function updateAdminProductStock(
+  id: string,
+  action: "increase" | "decrease" | "set",
+  quantity: number,
+) {
+  const res = await adminFetch<{ success: boolean; data: unknown }>(`/admin/products/${id}/stock`, {
+    method: "PATCH",
+    body: JSON.stringify({ action, quantity }),
+  });
+  return res.data;
 }
 
 export async function uploadProductImage(file: File): Promise<string> {
@@ -273,7 +323,12 @@ export async function fetchAdminCustomDesigns(status?: string) {
 
 export async function updateAdminCustomDesign(
   id: string,
-  payload: { status?: string; adminNotes?: string },
+  payload: {
+    status?: string;
+    adminNotes?: string;
+    quotation?: { amount: number; summary?: string; validUntil?: string };
+    notifyCustomer?: boolean;
+  },
 ) {
   const res = await adminFetch<{ success: boolean; data: unknown }>(
     `/admin/custom-designs/${id}/status`,

@@ -25,6 +25,7 @@ export interface User {
   email?: string;
   role: string;
   username?: string;
+  emailVerified?: boolean;
   profile?: UserProfile;
   createdAt?: string;
 }
@@ -42,6 +43,8 @@ interface AuthContextType {
   isAuthenticated: boolean;
   login: (loginId: string, password: string, rememberMe?: boolean) => Promise<void>;
   signup: (name: string, mobileNumber: string | undefined, password: string, email?: string, username?: string) => Promise<void>;
+  verifyOtp: (email: string, otp: string) => Promise<void>;
+  resendOtp: (email: string) => Promise<void>;
   logout: () => void;
   refreshUser: () => Promise<void>;
   updateProfile: (data: ProfileUpdateData) => Promise<void>;
@@ -218,6 +221,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (!result.success) {
+        if (result.code === "EMAIL_NOT_VERIFIED" && result.email) {
+          window.location.assign(`/verify-otp?email=${encodeURIComponent(result.email)}`);
+          return;
+        }
         throw new Error(result.message || "Login failed");
       }
 
@@ -306,6 +313,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (!result.success) {
         throw new Error(result.message || "Signup failed");
+      }
+
+      if (result.requiresVerification && result.data?.email) {
+        setIsAuthModalOpen(false);
+        toast.success("Verification code sent to your email");
+        window.location.assign(`/verify-otp?email=${encodeURIComponent(result.data.email)}`);
+        return;
       }
 
       const { user: userData, token: authToken } = result.data;
@@ -398,6 +412,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const verifyOtp = async (email: string, otp: string) => {
+    setIsLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/auth/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim().toLowerCase(), otp }),
+      });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message || "Verification failed");
+
+      const { user: userData, token: authToken } = result.data;
+      setUser(normalizeUser(userData));
+      setToken(authToken);
+      localStorage.setItem("canvas_token", authToken);
+      toast.success("Email verified! Welcome to OnCanvas.");
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Verification failed";
+      toast.error(message);
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const resendOtp = async (email: string) => {
+    const res = await fetch(`${API_URL}/auth/resend-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    });
+    const result = await res.json();
+    if (!result.success) throw new Error(result.message || "Could not resend code");
+    toast.success("A new verification code has been sent");
+  };
+
   const logout = () => {
     setUser(null);
     setToken(null);
@@ -417,6 +467,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAuthenticated: !!user,
         login,
         signup,
+        verifyOtp,
+        resendOtp,
         logout,
         refreshUser,
         updateProfile,

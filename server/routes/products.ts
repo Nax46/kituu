@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import Product from '../models/Product';
 import connectDB from '../lib/db';
 import { normalizeProductImages, syncLegacyImageFields } from '../lib/productImages';
+import { seedProductsIfEmpty } from '../services/productSeedService';
 
 const router = Router();
 
@@ -39,13 +40,15 @@ function toPublicProduct(p: Record<string, unknown>) {
     rating: p.rating ?? 4.5,
     reviewCount: p.reviewCount ?? 0,
     badge,
-    inStock: p.inStock !== false && p.isActive !== false,
+    inStock: (Number(p.availableStock ?? p.stock) || 0) > 0 && p.isActive !== false,
+    stock: Number(p.stock) || 0,
+    reservedStock: Number(p.reservedStock) || 0,
+    availableStock: Number(p.availableStock ?? Math.max(0, (Number(p.stock) || 0) - (Number(p.reservedStock) || 0))),
     isFeatured: p.isFeatured,
     isTrending: p.isTrending,
     isBestSeller: p.isBestSeller,
     tags: p.tags,
     sku: p.sku,
-    stock: p.stock,
   };
 }
 
@@ -53,6 +56,8 @@ router.get('/', async (req: Request, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable', data: [] });
+
+    await seedProductsIfEmpty();
 
     const filter: Record<string, unknown> = { isActive: true };
     if (req.query.category) filter.category = req.query.category;

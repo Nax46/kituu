@@ -23,6 +23,7 @@ const PageFallback = () => <PageCatalogSkeleton />;
 
 const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
 const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
+const VerifyOtpPage = lazy(() => import("@/pages/VerifyOtpPage"));
 
 const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
@@ -46,6 +47,14 @@ const AppRoutes = () => (
     <Route path="/category/*" element={<CategoryPage />} />
     <Route path="/search" element={<SearchResults />} />
     <Route path="/account" element={<AccountPage />} />
+    <Route
+      path="/verify-otp"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <VerifyOtpPage />
+        </Suspense>
+      }
+    />
     <Route
       path="/track/:orderId"
       element={
@@ -108,6 +117,7 @@ const AppRoutes = () => (
       />
       <Route path="/checkout" element={<Navigate to="/cart" replace />} />
       <Route path="/profile" element={<Navigate to="/account" replace />} />
+      <Route path="/wishlist" element={<Navigate to="/account?tab=wishlist" replace />} />
 
       {Object.entries(SITE_PATH_ALIASES).map(([alias, canonical]) => (
         <Route key={alias} path={alias} element={<Navigate to={canonical} replace />} />

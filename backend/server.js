@@ -15,6 +15,8 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const nodemailer = require("nodemailer");
+const path = require("path");
+const fs = require("fs");
 
 dotenv.config();
 
@@ -34,6 +36,12 @@ app.use(
 );
 
 app.use(express.json());
+
+const uploadsDir = path.join(__dirname, "../uploads");
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+app.use("/uploads", express.static(uploadsDir));
 
 // Email Validation Regex
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

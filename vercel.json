@@ -26,6 +26,10 @@
       "destination": "https://oncanvas-backend.onrender.com/api/:path*"
     },
     {
+      "source": "/uploads/:path*",
+      "destination": "https://oncanvas-backend.onrender.com/uploads/:path*"
+    },
+    {
       "source": "/((?!.*\\..*).*)",
       "destination": "/index.html"
     }

@@ -84,8 +84,24 @@ export const ADMIN_BADGE =
 export function resolveMediaUrl(url: string): string {
   if (!url) return "";
   if (url.startsWith("http") || url.startsWith("data:")) return url;
+
+  const normalized = url.startsWith("/") ? url : `/${url}`;
+
+  // Static catalog assets ship with the storefront (Vercel), not the API host.
+  if (
+    normalized.startsWith("/products/") ||
+    normalized.startsWith("/images/") ||
+    normalized.startsWith("/blog/") ||
+    normalized.startsWith("/favicon") ||
+    normalized.startsWith("/og-")
+  ) {
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "https://www.oncanvas.in";
+    return `${origin}${normalized}`;
+  }
+
   const api = getApiUrl().replace(/\/api\/?$/, "");
-  return `${api}${url.startsWith("/") ? url : `/${url}`}`;
+  return `${api}${normalized}`;
 }
 
 export const ORDER_STATUSES = [

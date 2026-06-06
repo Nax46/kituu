@@ -21,6 +21,7 @@ import {
   ADMIN_INPUT,
   ADMIN_TEXT_LABEL,
   ORDER_STATUSES,
+  resolveMediaUrl,
 } from "@/lib/adminUi";
 import { CANCELLATION_REASONS } from "@/lib/orderCancellation";
 import {
@@ -190,13 +191,30 @@ export default function AdminOrderDetailPage() {
 
       <div className={ADMIN_CARD}>
         <p className="font-semibold text-foreground mb-3">Products</p>
-        <div className="space-y-2">
+        <div className="space-y-3">
           {items.map((it, i) => (
-            <div key={i} className="flex justify-between text-sm border-b border-border/60 pb-2 font-body">
-              <span className="text-foreground">
-                {String(it.name)} × {Number(it.quantity)}
+            <div
+              key={i}
+              className="flex items-center gap-3 border-b border-border/60 pb-3 font-body last:border-0 last:pb-0"
+            >
+              {it.image ? (
+                <img
+                  src={resolveMediaUrl(String(it.image))}
+                  alt={String(it.name)}
+                  className="h-14 w-14 rounded-lg object-cover bg-muted shrink-0"
+                />
+              ) : (
+                <div className="h-14 w-14 rounded-lg bg-muted shrink-0 flex items-center justify-center">
+                  <Package className="w-5 h-5 text-muted-foreground" />
+                </div>
+              )}
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-foreground truncate">{String(it.name)}</p>
+                <p className="text-xs text-muted-foreground">Qty {Number(it.quantity)}</p>
+              </div>
+              <span className="text-sm text-primary font-medium shrink-0">
+                ₹{Number(it.price).toLocaleString("en-IN")}
               </span>
-              <span className="text-primary">₹{Number(it.price).toLocaleString("en-IN")}</span>
             </div>
           ))}
         </div>

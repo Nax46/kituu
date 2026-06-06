@@ -22,6 +22,9 @@ function toPublicProduct(p: Record<string, unknown>) {
     }),
   );
 
+  const stock = Number(p.stock) || 0;
+  const active = p.isActive !== false;
+
   return {
     id: p.productId,
     _id: p._id,
@@ -39,13 +42,15 @@ function toPublicProduct(p: Record<string, unknown>) {
     rating: p.rating ?? 4.5,
     reviewCount: p.reviewCount ?? 0,
     badge,
-    inStock: p.inStock !== false && p.isActive !== false,
+    stock,
+    inStock: active && stock > 0,
+    isSoldOut: !active || stock <= 0,
+    isActive: active,
     isFeatured: p.isFeatured,
     isTrending: p.isTrending,
     isBestSeller: p.isBestSeller,
     tags: p.tags,
     sku: p.sku,
-    stock: p.stock,
   };
 }
 

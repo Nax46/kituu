@@ -1,0 +1,196 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const Product = require("../models/Product");
+const { normalizeProductImages, syncLegacyImageFields } = require("../lib/productImages");
+const { nextProductId, uniqueSlug } = require("../lib/productHelpers");
+
+const router = express.Router();
+
+const dbReady = () => mongoose.connection.readyState === 1;
+
+function parseProductBody(body, existing) {
+  const name = String(body.name || "").trim();
+  const category = String(body.category || "").trim();
+  if (!name || !category) throw new Error("Name and category are required");
+
+  const price = Number(body.price);
+  if (Number.isNaN(price) || price < 0) throw new Error("Valid price is required");
+
+  const salePrice =
+    body.salePrice != null && body.salePrice !== "" ? Number(body.salePrice) : undefined;
+  const stock = body.stock != null ? Number(body.stock) : 0;
+  const tags = Array.isArray(body.tags)
+    ? body.tags.map(String)
+    : String(body.tags || "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+  const synced = syncLegacyImageFields(
+    normalizeProductImages({
+      images: body.images,
+      image: body.image != null ? String(body.image) : undefined,
+      galleryImages: Array.isArray(body.galleryImages) ? body.galleryImages : undefined,
+    })
+  );
+
+  const stockNum = Number.isNaN(stock) ? 0 : stock;
+
+  return {
+    name,
+    category,
+    subcategory: String(body.subcategory || "").trim(),
+    price,
+    salePrice: salePrice != null && !Number.isNaN(salePrice) ? salePrice : undefined,
+    originalPrice: body.originalPrice != null ? Number(body.originalPrice) : undefined,
+    description: String(body.description || ""),
+    shortDescription: String(body.shortDescription || ""),
+    ...synced,
+    stock: stockNum,
+    sku: String(body.sku || "").trim(),
+    tags,
+    isFeatured: Boolean(body.isFeatured),
+    isTrending: Boolean(body.isTrending),
+    isBestSeller: Boolean(body.isBestSeller),
+    isActive: body.isActive !== false && body.isActive !== "false",
+    inStock: stockNum > 0,
+    rating: body.rating != null ? Number(body.rating) : 4.5,
+    reviewCount: body.reviewCount != null ? Number(body.reviewCount) : 0,
+    _existingSlug: existing?.slug,
+  };
+}
+
+router.get("/", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+    const includeInactive = req.query.includeInactive !== "false";
+    const filter = includeInactive ? {} : { isActive: true };
+    const products = await Product.find(filter).sort({ createdAt: -1 });
+    return res.json({ success: true, data: products });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+router.post("/upload", (_req, res) => {
+  return res.status(501).json({
+    success: false,
+    message: "Image upload is not available on Render yet. Paste an image URL in the product form.",
+  });
+});
+
+router.get("/:id", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+    return res.json({ success: true, data: product });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+router.post("/", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+
+    const parsed = parseProductBody(req.body);
+    const productId = await nextProductId();
+    const slug = await uniqueSlug(parsed.name);
+    const { _existingSlug, ...fields } = parsed;
+
+    const product = await Product.create({
+      ...fields,
+      productId,
+      slug,
+    });
+
+    return res.status(201).json({ success: true, data: product });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message || "Could not create product" });
+  }
+});
+
+router.put("/:id", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+
+    const existing = await Product.findById(req.params.id);
+    if (!existing) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+
+    const parsed = parseProductBody(req.body, { slug: existing.slug });
+    const { _existingSlug, ...fields } = parsed;
+
+    if (req.body.name && String(req.body.name).trim() !== existing.name) {
+      existing.slug = await uniqueSlug(String(req.body.name), String(existing._id));
+    }
+    Object.assign(existing, fields);
+    await existing.save();
+
+    return res.json({ success: true, data: existing });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message || "Could not update product" });
+  }
+});
+
+router.patch("/:id/status", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+
+    if (req.body.isActive !== undefined) {
+      product.isActive = Boolean(req.body.isActive);
+    }
+    await product.save();
+    return res.json({ success: true, data: product });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+});
+
+router.delete("/:id", async (req, res) => {
+  try {
+    if (!dbReady()) {
+      return res.status(503).json({ success: false, message: "Database unavailable" });
+    }
+
+    const hard = req.query.hard === "true";
+    if (hard) {
+      const product = await Product.findByIdAndDelete(req.params.id);
+      if (!product) {
+        return res.status(404).json({ success: false, message: "Product not found" });
+      }
+      return res.json({ success: true, message: "Product permanently deleted" });
+    }
+
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+    product.isActive = false;
+    await product.save();
+    return res.json({ success: true, data: product, message: "Product hidden" });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+module.exports = router;

@@ -111,7 +111,10 @@ export function mapRawToStoreProduct(raw: Record<string, unknown>): StoreProduct
       "Precision CNC detailing",
       "Secure packaging for safe delivery",
     ],
-    inStock: raw.inStock !== false && raw.isActive !== false,
+    inStock:
+      raw.stock != null
+        ? Number(raw.stock) > 0 && raw.isActive !== false
+        : raw.inStock !== false && raw.isActive !== false,
   };
 }
 

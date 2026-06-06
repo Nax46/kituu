@@ -45,7 +45,7 @@ Also ensure `JWT_SECRET` is set (same secret used for customer login tokens).
 | Orders (list, detail, status, cancel) | Yes |
 | Users (list, detail) | Yes |
 | Analytics (basic) | Yes |
-| Products CMS / image upload | Coming soon (stub) |
+| Products CMS (list, create, edit, stock) | Yes |
 | Custom designs admin | Coming soon (stub) |
 
 ## Local development

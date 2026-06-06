@@ -4,7 +4,6 @@ import { useWishlist } from "@/context/WishlistContext";
 import { useQuickView } from "@/context/QuickViewContext";
 import { Product } from "@/lib/data";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import WishlistHeart from "@/components/WishlistHeart";
 import { onProductImageError } from "@/lib/productImage";
@@ -15,27 +14,18 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const { addItem: addToCart, setIsOpen: setCartOpen } = useCart();
-  const { isInWishlist, openSelectModal, removeFromAllCollections } = useWishlist();
+  const { isInWishlist, toggleWishlist } = useWishlist();
   const { openQuickView } = useQuickView();
-  const { isAuthenticated, setIsAuthModalOpen } = useAuth();
   const isWished = isInWishlist(product.id.toString());
   const navigate = useNavigate();
 
   const handleWishlistClick = () => {
-    if (!isAuthenticated) {
-      setIsAuthModalOpen(true);
-      return;
-    }
-    if (isWished) {
-      removeFromAllCollections(product.id.toString());
-    } else {
-      openSelectModal({
-        productId: product.id.toString(),
-        name: product.name,
-        price: product.price,
-        image: product.image,
-      });
-    }
+    toggleWishlist({
+      productId: product.id.toString(),
+      name: product.name,
+      price: product.price,
+      image: product.image,
+    });
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {

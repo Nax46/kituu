@@ -31,8 +31,6 @@ const AnnouncementBar = () => {
           setBarVisible(true);
         } else if (delta >= SCROLL_THRESHOLD) {
           setBarVisible(false);
-        } else if (delta <= -SCROLL_THRESHOLD) {
-          setBarVisible(true);
         }
 
         lastY.current = y;

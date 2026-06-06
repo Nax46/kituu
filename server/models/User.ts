@@ -16,6 +16,8 @@ export interface IUser extends Document {
   deletedAt?: Date;
   lastLoginAt?: Date;
   loginCount: number;
+  emailVerified: boolean;
+  verifiedAt?: Date;
   profile: {
     avatar?: string;
     address?: string;
@@ -57,6 +59,8 @@ const UserSchema: Schema = new Schema(
     deletedAt: { type: Date },
     lastLoginAt: { type: Date },
     loginCount: { type: Number, default: 0, min: 0 },
+    emailVerified: { type: Boolean, default: true },
+    verifiedAt: { type: Date },
     profile: {
       avatar: { type: String, default: '' },
       address: { type: String, default: '' },

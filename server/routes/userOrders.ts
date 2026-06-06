@@ -2,17 +2,20 @@ import { Router, Response } from 'express';
 import mongoose from 'mongoose';
 import UserOrder from '../models/Order';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
+import { requireActiveUser } from '../middleware/requireActiveUser';
+import { requireEmailVerified } from '../middleware/requireEmailVerified';
 import connectDB from '../lib/db';
 import { createCustomerOrder } from '../services/orderService';
 
 const router = Router();
+const protect = [verifyToken, requireActiveUser, requireEmailVerified];
 
 function resolveUserId(req: AuthRequest): string {
   const decoded = req.user as { id?: string; _id?: string; userId?: string };
   return String(decoded.id || decoded._id || decoded.userId || '');
 }
 
-router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
+router.post('/', ...protect, async (req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });

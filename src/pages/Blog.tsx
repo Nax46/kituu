@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { Search, CalendarDays, Clock3, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { usePageTitle } from "@/components/layout/usePageTitle";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const POSTS_PER_PAGE = 6;
 
 const Blog = () => {
-  usePageTitle("Blog | OnCanvas");
+  usePageTitle("Blog — Wooden Art, Craft & Home Decor Inspiration | OnCanvas Bundi");
   const [query, setQuery] = useState("");
   const [activeSection, setActiveSection] = useState<"all" | (typeof BLOG_SECTIONS)[number]["id"]>("all");
   const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
@@ -44,12 +44,30 @@ const Blog = () => {
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">
       <Helmet>
-        <title>OnCanvas Blog | Canvas Art, Decor Tips, Styling Guides</title>
+        <title>Blog — Wooden Art, Craft & Home Decor Inspiration | OnCanvas Bundi</title>
         <meta
           name="description"
-          content="Read OnCanvas blog for canvas styling ideas, home decor tips, art care guides, and handcrafted design trends. Fresh articles to inspire your space."
+          content="Read about handcrafted wooden art, Bundi craft traditions, home decor ideas, gifting guides & more from OnCanvas by Aryans Art."
+        />
+        <meta
+          name="keywords"
+          content="wooden art blog India, Bundi craft, handmade decor ideas, gifting guide India, Rajasthan art"
         />
         <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Blog — Wooden Art, Craft & Home Decor Inspiration | OnCanvas Bundi" />
+        <meta property="og:description" content="Read about handcrafted wooden art, Bundi craft traditions, home decor ideas, gifting guides & more from OnCanvas by Aryans Art." />
+        <meta property="og:image" content="https://www.oncanvas.in/og-image.jpg" />
+        <meta property="og:site_name" content="OnCanvas by Aryans Art" />
+        <meta property="og:url" content={pageUrl} />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Blog — Wooden Art, Craft & Home Decor Inspiration | OnCanvas Bundi" />
+        <meta name="twitter:description" content="Read about handcrafted wooden art, Bundi craft traditions, home decor ideas, gifting guides & more from OnCanvas by Aryans Art." />
+        <meta name="twitter:image" content="https://www.oncanvas.in/og-image.jpg" />
       </Helmet>
 
       <div className="px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">

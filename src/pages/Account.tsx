@@ -6,7 +6,6 @@ import {
   MapPin,
   Lock,
   Heart,
-  LogOut,
   Smartphone,
   Mail,
   Home,
@@ -14,11 +13,12 @@ import {
   Hash,
   Landmark,
   Loader2,
-  ChevronRight,
   ShoppingBag,
   Shield,
   Eye,
   EyeOff,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react";
 import FixedSiteHeader from "@/components/layout/FixedSiteHeader";
 import HeaderSpacer from "@/components/layout/HeaderSpacer";
@@ -26,7 +26,6 @@ import Footer from "@/components/Footer";
 import AuthModal from "@/components/AuthModal";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -34,16 +33,14 @@ import { useMyOrders } from "@/hooks/useOrdersQuery";
 import AddressBook from "@/components/account/AddressBook";
 import AccountOrderDetail from "@/components/account/AccountOrderDetail";
 import OrderCard from "@/components/orders/OrderCard";
+import AccountSidebar, {
+  ACCOUNT_NAV_ITEMS,
+  type AccountTab,
+} from "@/components/account/AccountSidebar";
+import WishlistCard from "@/components/wishlist/WishlistCard";
+import { usePincodeDelivery } from "@/hooks/usePincodeDelivery";
 import { cn } from "@/lib/utils";
-
-type AccountTab = "profile" | "orders" | "address" | "security";
-
-const NAV_ITEMS: { id: AccountTab; label: string; icon: typeof User; desc: string }[] = [
-  { id: "profile", label: "Profile", icon: User, desc: "Personal details" },
-  { id: "orders", label: "My Orders", icon: Package, desc: "Order history" },
-  { id: "address", label: "Address", icon: MapPin, desc: "Delivery address" },
-  { id: "security", label: "Security", icon: Lock, desc: "Password & login" },
-];
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const Field = ({
   icon: Icon,
@@ -112,7 +109,15 @@ const AccountPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { user, isAuthenticated, isLoading: authLoading, logout, updateProfile, changePassword } = useAuth();
-  const { totalItemCount, setIsOpen: setWishlistOpen } = useWishlist();
+  const { items: wishlistItems, totalItemCount } = useWishlist();
+  const {
+    pincodeLoading,
+    deliveryStatus,
+    deliveryMessage,
+    handlePincodeChange,
+    ensureDeliverable,
+    canSave: canSaveProfileAddress,
+  } = usePincodeDelivery();
 
   const tabParam = searchParams.get("tab") as AccountTab | null;
   const selectedOrderId = searchParams.get("orderId");
@@ -120,7 +125,7 @@ const AccountPage = () => {
   const activeTab: AccountTab =
     selectedOrderId
       ? "orders"
-      : tabParam && NAV_ITEMS.some((n) => n.id === tabParam)
+      : tabParam && ACCOUNT_NAV_ITEMS.some((n) => n.id === tabParam)
         ? tabParam
         : "profile";
 
@@ -183,6 +188,10 @@ const AccountPage = () => {
 
   const handleAddressSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    const pin = pincode.replace(/\D/g, "").slice(0, 6);
+    const deliverable = await ensureDeliverable(pin);
+    if (!deliverable) return;
+
     setProfileSaving(true);
     try {
       await updateProfile({
@@ -190,7 +199,7 @@ const AccountPage = () => {
           address: address.trim(),
           city: city.trim(),
           state: state.trim(),
-          pincode: pincode.replace(/\D/g, "").slice(0, 6),
+          pincode: pin,
           landmark: landmark.trim(),
         },
       });
@@ -246,10 +255,6 @@ const AccountPage = () => {
     );
   }
 
-  const memberSince = user.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-IN", { month: "long", year: "numeric" })
-    : null;
-
   return (
     <div className="min-h-[100dvh] bg-background">
       <FixedSiteHeader />
@@ -265,98 +270,16 @@ const AccountPage = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-          <aside className="lg:w-72 flex-shrink-0">
-            <div className="bg-card border border-border/60 rounded-2xl p-5 mb-4 shadow-sm">
-              <div className="flex items-center gap-4">
-                <Avatar className="w-14 h-14 border-2 border-primary/20">
-                  <AvatarImage src={user.profile?.avatar} />
-                  <AvatarFallback className="bg-primary text-primary-foreground font-display text-lg">
-                    {user.name?.substring(0, 2).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex-1 min-w-0">
-                  <p className="font-display text-lg font-medium text-foreground truncate">{user.name}</p>
-                  <p className="font-body text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                    <Smartphone className="w-3 h-3" />
-                    +91 {user.mobileNumber}
-                  </p>
-                  {memberSince && (
-                    <p className="text-[10px] text-muted-foreground mt-1">Member since {memberSince}</p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-border/50">
-                <button
-                  type="button"
-                  onClick={() => setTab("orders")}
-                  className="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-primary/5 hover:bg-primary/10 transition-colors"
-                >
-                  <Package className="w-4 h-4 text-primary" />
-                  <span className="text-[10px] font-body text-muted-foreground">Orders</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWishlistOpen(true)}
-                  className="flex flex-col items-center gap-1 p-2.5 rounded-xl bg-primary/5 hover:bg-primary/10 transition-colors"
-                >
-                  <Heart className="w-4 h-4 text-primary" />
-                  <span className="text-[10px] font-body text-muted-foreground">
-                    Wishlist{totalItemCount > 0 ? ` (${totalItemCount})` : ""}
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <nav className="bg-card border border-border/60 rounded-2xl overflow-hidden shadow-sm">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setTab(item.id)}
-                    className={cn(
-                      "w-full flex items-center gap-3 px-4 py-3.5 text-left transition-all border-b border-border/30 last:border-0",
-                      isActive ? "bg-primary/8 text-primary" : "hover:bg-muted/50 text-foreground/80"
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0",
-                        isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-                      )}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0 text-left">
-                      <p className="font-body text-sm font-medium">{item.label}</p>
-                      <p className="text-[10px] text-muted-foreground">{item.desc}</p>
-                    </div>
-                    <ChevronRight
-                      className={cn("w-4 h-4 flex-shrink-0", isActive ? "text-primary" : "text-muted-foreground/40")}
-                    />
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => {
-                  logout();
-                  navigate("/");
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3.5 text-left text-destructive hover:bg-destructive/5 transition-colors border-t border-border/30"
-              >
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-destructive/10">
-                  <LogOut className="w-4 h-4" />
-                </div>
-                <span className="font-body text-sm font-medium">Logout</span>
-              </button>
-            </nav>
-          </aside>
+          <AccountSidebar
+            user={user}
+            activeTab={activeTab}
+            wishlistCount={totalItemCount}
+            onTabChange={setTab}
+            onLogout={logout}
+          />
 
           <div className="flex-1 min-w-0">
+            <ErrorBoundary fallbackTitle="This section couldn't load">
             {activeTab === "profile" && (
               <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
                 <SectionHeader icon={User} title="Personal Information" subtitle="Update your name and contact details" />
@@ -407,25 +330,91 @@ const AccountPage = () => {
                     <Field icon={Building2} label="City" required>
                       <Input value={city} onChange={(e) => setCity(e.target.value)} required className="font-body" />
                     </Field>
-                    <Field icon={MapPin} label="State">
-                      <Input value={state} onChange={(e) => setState(e.target.value)} className="font-body" />
+                    <Field icon={MapPin} label="State" required>
+                      <Input
+                        value={state}
+                        onChange={(e) => setState(e.target.value)}
+                        required
+                        readOnly={deliveryStatus === "available"}
+                        className={cn("font-body", deliveryStatus === "available" && "bg-muted/40")}
+                      />
                     </Field>
                     <Field icon={Hash} label="Pincode" required>
-                      <Input
-                        value={pincode}
-                        onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                        maxLength={6}
-                        required
-                        className="font-body"
-                      />
+                      <div className="relative">
+                        <Input
+                          value={pincode}
+                          onChange={(e) => {
+                            const pin = e.target.value.replace(/\D/g, "").slice(0, 6);
+                            setPincode(pin);
+                            void handlePincodeChange(pin, (lookup) => {
+                              setCity(lookup.city);
+                              setState(lookup.state);
+                            });
+                          }}
+                          maxLength={6}
+                          required
+                          className="font-body"
+                        />
+                        {pincodeLoading ? (
+                          <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />
+                        ) : null}
+                      </div>
                     </Field>
                     <Field icon={Landmark} label="Landmark (Optional)">
                       <Input value={landmark} onChange={(e) => setLandmark(e.target.value)} className="font-body" />
                     </Field>
                   </div>
-                  <SaveButton loading={profileSaving} label="Save Address" />
+                  {deliveryMessage ? (
+                    <p
+                      className={cn(
+                        "flex items-center gap-1.5 text-xs font-body font-medium",
+                        deliveryStatus === "available" ? "text-emerald-700" : "text-red-600",
+                      )}
+                    >
+                      {deliveryStatus === "available" ? (
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      ) : (
+                        <XCircle className="w-3.5 h-3.5" />
+                      )}
+                      {deliveryMessage}
+                    </p>
+                  ) : null}
+                  <SaveButton
+                    loading={profileSaving}
+                    label="Save Address"
+                    disabled={!canSaveProfileAddress}
+                  />
                 </form>
               </div>
+              </div>
+            )}
+
+            {activeTab === "wishlist" && (
+              <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
+                <SectionHeader icon={Heart} title="My Wishlist" subtitle="Items you've saved for later" />
+                {wishlistItems.length === 0 ? (
+                  <div className="text-center py-16">
+                    <div className="w-20 h-20 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-4">
+                      <Heart className="w-8 h-8 text-primary/30" />
+                    </div>
+                    <p className="font-display text-lg text-foreground/80 mb-1">Your wishlist is empty</p>
+                    <p className="font-body text-sm text-muted-foreground mb-6">
+                      Save pieces you love while browsing
+                    </p>
+                    <Link
+                      to="/#arrivals"
+                      className="inline-flex px-6 py-2.5 bg-primary text-primary-foreground rounded-xl font-body text-sm font-medium"
+                    >
+                      Explore Collection
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {wishlistItems.map((item) => (
+                      <WishlistCard key={item.productId} item={item} />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -527,6 +516,7 @@ const AccountPage = () => {
                 </form>
               </div>
             )}
+            </ErrorBoundary>
           </div>
         </div>
       </main>

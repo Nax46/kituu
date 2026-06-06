@@ -3,10 +3,11 @@ import mongoose from 'mongoose';
 import WishlistCollection from '../models/Wishlist';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
 import { requireActiveUser } from '../middleware/requireActiveUser';
+import { requireEmailVerified } from '../middleware/requireEmailVerified';
 import connectDB from '../lib/db';
 
 const router = Router();
-const protect = [verifyToken, requireActiveUser];
+const protect = [verifyToken, requireActiveUser, requireEmailVerified];
 
 router.use(protect);
 

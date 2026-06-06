@@ -28,6 +28,10 @@ function mapApiProduct(raw: Record<string, unknown>): Product {
     rating: store.rating,
     reviewCount: store.reviewCount,
     badge: store.badge,
+    stock: store.stock,
+    reservedStock: store.reservedStock,
+    availableStock: store.availableStock,
+    inStock: store.inStock,
   };
 }
 

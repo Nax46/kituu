@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import Map3D from "@/components/Map3d";
+// Add this with the other imports at the top
 import {
   Mail,
   Phone,
@@ -146,29 +148,33 @@ const ContactCards = () => (
 );
 
 const WorkingHours = () => (
-  <div className="rounded-2xl border border-[#8b1a1a]/10 bg-gradient-to-br from-[#2a1810] to-[#4a2511] p-5 sm:p-6 text-[#F9F7F5]">
-    <Clock className="w-7 h-7 text-[#E8D5C4] mb-3" />
-    <h3 className="font-display text-xl font-bold italic mb-2">Working Hours</h3>
-    <ul className="space-y-1.5 text-sm font-body text-[#F9F7F5]/85">
-      <li>Monday – Friday: 10:00 AM – 7:00 PM</li>
-      <li>Saturday: 10:00 AM – 5:00 PM</li>
-      <li>Sunday: Closed</li>
+  <div className="rounded-2xl border border-[#8b1a1a]/15 bg-white p-5 sm:p-6">
+    <div className="flex items-center gap-2 mb-3">
+      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+        <Clock className="w-4 h-4 text-primary" />
+      </div>
+      <h3 className="font-display text-xl font-bold italic text-primary mb-2">Working Hours</h3>
+    </div>
+    <ul className="space-y-2 text-sm font-body text-[#4A2511]/75">
+      <li className="flex items-center justify-between py-1.5 border-b border-[#8b1a1a]/08">
+        <span>Monday – Friday</span>
+        <span className="font-semibold text-[#4A2511]">10:00 AM – 7:00 PM</span>
+      </li>
+      <li className="flex items-center justify-between py-1.5 border-b border-[#8b1a1a]/08">
+        <span>Saturday</span>
+        <span className="font-semibold text-[#4A2511]">10:00 AM – 5:00 PM</span>
+      </li>
+      <li className="flex items-center justify-between py-1.5">
+        <span>Sunday</span>
+        <span className="font-semibold text-primary/60">Closed</span>
+      </li>
     </ul>
   </div>
 );
 
 const MapSection = () => (
-  <div className="rounded-2xl border border-[#8b1a1a]/10 overflow-hidden aspect-[16/10] sm:aspect-[2/1] bg-[#F3EDE8] relative">
-    <img
-      src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80"
-      alt=""
-      className="w-full h-full object-cover opacity-90"
-    />
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#2a1810]/35 px-4 text-center">
-      <MapPin className="w-8 h-8 text-white/90 mb-2" />
-      <p className="font-display text-lg font-bold text-white italic">OnCanvas Workshop</p>
-      <p className="font-body text-sm text-white/85 mt-1">Bundi, Rajasthan, India</p>
-    </div>
+  <div className="rounded-2xl border border-[#8b1a1a]/10 overflow-hidden">
+    <Map3D />
   </div>
 );
 

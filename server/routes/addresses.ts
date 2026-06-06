@@ -54,6 +54,13 @@ router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ success: false, message: 'Missing required address fields' });
     }
 
+    const pin = String(pincode).replace(/\D/g, '').slice(0, 6);
+    const { validateAddressForDelivery } = await import('../services/indiaAddressService');
+    const deliveryCheck = await validateAddressForDelivery({ pincode: pin, state, city });
+    if (!deliveryCheck.valid) {
+      return res.status(400).json({ success: false, message: deliveryCheck.message });
+    }
+
     if (isDefault) {
       await Address.updateMany({ userId }, { $set: { isDefault: false } });
     }
@@ -66,9 +73,9 @@ router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
       phone: phone.trim(),
       addressLine1: addressLine1.trim(),
       addressLine2: addressLine2?.trim() || '',
-      city: city.trim(),
-      state: state?.trim() || '',
-      pincode: String(pincode).replace(/\D/g, '').slice(0, 6),
+      city: deliveryCheck.lookup?.city || city.trim(),
+      state: deliveryCheck.lookup?.state || state?.trim() || '',
+      pincode: pin,
       landmark: landmark?.trim() || '',
       isDefault: Boolean(isDefault) || count === 0,
     });
@@ -117,6 +124,19 @@ router.put('/:id', verifyToken, async (req: AuthRequest, res: Response) => {
 
     if (address.pincode) {
       address.pincode = String(address.pincode).replace(/\D/g, '').slice(0, 6);
+      const { validateAddressForDelivery } = await import('../services/indiaAddressService');
+      const deliveryCheck = await validateAddressForDelivery({
+        pincode: address.pincode,
+        state: address.state,
+        city: address.city,
+      });
+      if (!deliveryCheck.valid) {
+        return res.status(400).json({ success: false, message: deliveryCheck.message });
+      }
+      if (deliveryCheck.lookup) {
+        address.city = deliveryCheck.lookup.city || address.city;
+        address.state = deliveryCheck.lookup.state || address.state;
+      }
     }
 
     await address.save();

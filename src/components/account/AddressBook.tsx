@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2, MapPin, Plus, Trash2 } from "lucide-react";
+import { CheckCircle2, Loader2, MapPin, Plus, Trash2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import {
   createAddress,
@@ -9,6 +9,8 @@ import {
   type SavedAddress,
 } from "@/lib/addressesApi";
 import { Input } from "@/components/ui/input";
+import { usePincodeDelivery } from "@/hooks/usePincodeDelivery";
+import { cn } from "@/lib/utils";
 
 const emptyForm = {
   label: "Home",
@@ -29,6 +31,15 @@ export default function AddressBook() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const {
+    pincodeLoading,
+    deliveryStatus,
+    deliveryMessage,
+    handlePincodeChange,
+    ensureDeliverable,
+    canSave,
+    resetDelivery,
+  } = usePincodeDelivery();
 
   const load = () => {
     setLoading(true);
@@ -44,6 +55,12 @@ export default function AddressBook() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const deliverable = await ensureDeliverable(form.pincode);
+    if (!deliverable) {
+      toast.error("Currently we do not deliver to this location.");
+      return;
+    }
+
     setSaving(true);
     try {
       if (editingId) {
@@ -55,6 +72,7 @@ export default function AddressBook() {
       }
       setForm(emptyForm);
       setEditingId(null);
+      resetDelivery();
       load();
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Could not save address");
@@ -65,6 +83,7 @@ export default function AddressBook() {
 
   const startEdit = (addr: SavedAddress) => {
     setEditingId(addr._id);
+    resetDelivery();
     setForm({
       label: addr.label,
       name: addr.name,
@@ -77,6 +96,9 @@ export default function AddressBook() {
       landmark: addr.landmark || "",
       isDefault: addr.isDefault,
     });
+    if (addr.pincode?.length === 6) {
+      void handlePincodeChange(addr.pincode);
+    }
   };
 
   const onDelete = async (id: string) => {
@@ -86,6 +108,7 @@ export default function AddressBook() {
       if (editingId === id) {
         setEditingId(null);
         setForm(emptyForm);
+        resetDelivery();
       }
       load();
     } catch {
@@ -156,12 +179,50 @@ export default function AddressBook() {
           <Input placeholder="Label (Home, Office)" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
           <Input placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
           <Input placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
-          <Input placeholder="Pincode" value={form.pincode} onChange={(e) => setForm({ ...form, pincode: e.target.value.replace(/\D/g, "").slice(0, 6) })} required />
+          <div className="relative">
+            <Input
+              placeholder="Pincode"
+              value={form.pincode}
+              onChange={(e) => {
+                const pin = e.target.value.replace(/\D/g, "").slice(0, 6);
+                setForm((f) => ({ ...f, pincode: pin }));
+                void handlePincodeChange(pin, (lookup) => {
+                  setForm((f) => ({ ...f, city: lookup.city, state: lookup.state }));
+                });
+              }}
+              required
+            />
+            {pincodeLoading ? (
+              <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />
+            ) : null}
+          </div>
           <Input className="sm:col-span-2" placeholder="Address line 1" value={form.addressLine1} onChange={(e) => setForm({ ...form, addressLine1: e.target.value })} required />
           <Input className="sm:col-span-2" placeholder="Address line 2 (optional)" value={form.addressLine2} onChange={(e) => setForm({ ...form, addressLine2: e.target.value })} />
           <Input placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required />
-          <Input placeholder="State" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} />
+          <Input
+            placeholder="State"
+            value={form.state}
+            onChange={(e) => setForm({ ...form, state: e.target.value })}
+            required
+            readOnly={deliveryStatus === "available"}
+            className={deliveryStatus === "available" ? "bg-muted/40" : undefined}
+          />
         </div>
+        {deliveryMessage ? (
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-body font-medium",
+              deliveryStatus === "available" ? "text-emerald-700" : "text-red-600",
+            )}
+          >
+            {deliveryStatus === "available" ? (
+              <CheckCircle2 className="w-3.5 h-3.5" />
+            ) : (
+              <XCircle className="w-3.5 h-3.5" />
+            )}
+            {deliveryMessage}
+          </p>
+        ) : null}
         <label className="flex items-center gap-2 text-sm font-body">
           <input
             type="checkbox"
@@ -172,7 +233,7 @@ export default function AddressBook() {
         </label>
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || !canSave}
           className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-body font-semibold disabled:opacity-60"
         >
           {saving ? "Saving..." : editingId ? "Update address" : "Add address"}

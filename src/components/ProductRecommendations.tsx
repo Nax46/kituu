@@ -169,7 +169,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                       "flex flex-col rounded-sm overflow-hidden",
                       "border border-border/40 bg-card",
                       "shadow-[0_4px_24px_-8px_hsl(var(--foreground)/0.08)]",
-                      "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      "transition-all duration-500 ease-out",
                       "data-[center=true]:border-primary/25",
                       "data-[center=true]:shadow-[0_16px_48px_-16px_hsl(var(--primary)/0.22)]",
                       "hover:-translate-y-1 hover:border-primary/35",
@@ -183,7 +183,7 @@ const ProductRecommendations = ({ currentProductId }: ProductRecommendationsProp
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="h-full w-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:scale-[1.06]"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/btn:scale-[1.06]"
                           loading="lazy"
                           draggable={false}
                         />

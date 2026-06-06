@@ -20,6 +20,8 @@ export interface IProduct extends Document {
   /** @deprecated Synced from images.slice(1) for backward compatibility. */
   galleryImages: string[];
   stock: number;
+  reservedStock: number;
+  availableStock: number;
   sku: string;
   tags: string[];
   isFeatured: boolean;
@@ -57,6 +59,8 @@ const ProductSchema = new Schema<IProduct>(
     image: { type: String, default: '' },
     galleryImages: { type: [String], default: [] },
     stock: { type: Number, default: 0, min: 0 },
+    reservedStock: { type: Number, default: 0, min: 0 },
+    availableStock: { type: Number, default: 0, min: 0 },
     sku: { type: String, default: '', trim: true },
     tags: { type: [String], default: [] },
     isFeatured: { type: Boolean, default: false, index: true },
@@ -81,6 +85,14 @@ ProductSchema.pre('save', function syncImages(next) {
   doc.images = synced.images;
   doc.image = synced.image;
   doc.galleryImages = synced.galleryImages;
+
+  const reserved = Math.max(0, Number(doc.reservedStock) || 0);
+  const stock = Math.max(0, Number(doc.stock) || 0);
+  doc.reservedStock = reserved;
+  doc.stock = stock;
+  doc.availableStock = Math.max(0, stock - reserved);
+  doc.inStock = doc.availableStock > 0;
+
   next();
 });
 

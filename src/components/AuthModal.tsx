@@ -154,8 +154,13 @@ const AuthModal = () => {
     const mobile = signupData.mobileNumber.trim();
     const email = signupData.email.trim();
 
-    if (!mobile && !email) {
-      setError("Enter your email or mobile number (at least one is required)");
+    if (!email) {
+      setError("Email is required. We will send a verification code to complete registration.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Enter a valid email address");
       return;
     }
 
@@ -464,7 +469,7 @@ const AuthModal = () => {
                   </div>
                   <div className="min-w-0 space-y-1.5 sm:space-y-2">
                     <Label htmlFor="signupEmail" className={LABEL}>
-                      Email
+                      Email *
                     </Label>
                     <div className="group relative">
                       <Mail

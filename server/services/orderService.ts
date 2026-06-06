@@ -92,6 +92,26 @@ export async function createCustomerOrder(params: {
     throw new Error('Please add a delivery address before placing an order');
   }
 
+  const pin = String(address.pincode).replace(/\D/g, '').slice(0, 6);
+  if (pin.length !== 6) {
+    throw new Error('Please add a valid 6-digit delivery pincode');
+  }
+
+  const { validateAddressForDelivery } = await import('./indiaAddressService');
+  const deliveryCheck = await validateAddressForDelivery({
+    pincode: pin,
+    state: address.state,
+    city: address.city,
+  });
+  if (!deliveryCheck.valid) {
+    throw new Error(deliveryCheck.message || 'Currently we do not deliver to this location.');
+  }
+
+  const { reserveAndDecrementStock } = await import('./inventoryService');
+  await reserveAndDecrementStock(
+    items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+  );
+
   const { subtotal, deliveryCharge, totalAmount } = await calculateOrderTotals(items);
   const { getOrCreateSettings } = await import('../models/Settings');
   const settings = await getOrCreateSettings();

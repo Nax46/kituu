@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Building2, Home, Loader2, MapPin, Plus, Tag } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Building2, CheckCircle2, Home, Loader2, MapPin, Plus, Tag, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import {
   createAddress,
@@ -15,6 +15,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
+import { searchLocations, type LocationSuggestion } from "@/lib/locationApi";
+import { usePincodeDelivery } from "@/hooks/usePincodeDelivery";
 
 const LABEL_OPTIONS = [
   { id: "Home", icon: Home },
@@ -32,6 +34,7 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
   const [addresses, setAddresses] = useState<SavedAddress[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [continuing, setContinuing] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [form, setForm] = useState<AddressFormData>(() => ({
@@ -39,6 +42,18 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
     name: user?.name || "",
     phone: user?.mobileNumber || "",
   }));
+  const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const {
+    pincodeLoading,
+    deliveryStatus,
+    deliveryMessage,
+    handlePincodeChange,
+    ensureDeliverable,
+    validatePincodeForCheckout,
+    canSave,
+  } = usePincodeDelivery();
 
   const loadAddresses = async () => {
     setLoading(true);
@@ -64,11 +79,55 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
     void loadAddresses();
   }, []);
 
+  const onPincodeInput = (raw: string) => {
+    void handlePincodeChange(raw, (lookup) => {
+      setForm((f) => ({
+        ...f,
+        city: lookup.city || f.city,
+        state: lookup.state || f.state,
+      }));
+    }).then((pin) => {
+      setForm((f) => ({ ...f, pincode: pin }));
+    });
+  };
+
+  const handleLocationSearch = (value: string) => {
+    setForm((f) => ({ ...f, city: value }));
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    if (value.trim().length < 3) {
+      setSuggestions([]);
+      setShowSuggestions(false);
+      return;
+    }
+    searchTimer.current = setTimeout(async () => {
+      const results = await searchLocations(value);
+      setSuggestions(results);
+      setShowSuggestions(results.length > 0);
+    }, 300);
+  };
+
+  const applySuggestion = (s: LocationSuggestion) => {
+    setForm((f) => ({
+      ...f,
+      city: s.city,
+      state: s.state,
+      pincode: s.pincode,
+    }));
+    void handlePincodeChange(s.pincode);
+    setShowSuggestions(false);
+  };
+
   const handleSaveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     const error = validateAddressForm(form);
     if (error) {
       toast.error(error);
+      return;
+    }
+
+    const deliverable = await ensureDeliverable(form.pincode);
+    if (!deliverable) {
+      toast.error("Currently we do not deliver to this location.");
       return;
     }
 
@@ -103,13 +162,24 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
     }
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     const addr = addresses.find((a) => a._id === selectedId);
     if (!addr) {
       toast.error("Please select a delivery address");
       return;
     }
-    onAddressConfirmed(addr);
+
+    setContinuing(true);
+    try {
+      const deliverable = await validatePincodeForCheckout(addr.pincode);
+      if (!deliverable) {
+        toast.error("Currently we do not deliver to this location.");
+        return;
+      }
+      onAddressConfirmed(addr);
+    } finally {
+      setContinuing(false);
+    }
   };
 
   if (loading) {
@@ -195,10 +265,11 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
 
           <button
             type="button"
-            onClick={handleContinue}
-            className="w-full bg-primary text-primary-foreground py-3.5 font-body text-sm font-semibold tracking-wider uppercase rounded-xl hover:bg-primary/90 transition-all"
+            onClick={() => void handleContinue()}
+            disabled={continuing}
+            className="w-full bg-primary text-primary-foreground py-3.5 font-body text-sm font-semibold tracking-wider uppercase rounded-xl hover:bg-primary/90 disabled:opacity-60"
           >
-            Continue to Payment
+            {continuing ? "Verifying delivery..." : "Continue to Payment"}
           </button>
         </div>
       ) : (
@@ -236,13 +307,42 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
               className="col-span-2"
               required
             />
-            <Input
-              placeholder="Pincode *"
-              value={form.pincode}
-              onChange={(e) => setForm({ ...form, pincode: e.target.value.replace(/\D/g, "").slice(0, 6) })}
-              required
-            />
-            <Input placeholder="City *" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required />
+            <div className="relative">
+              <Input
+                placeholder="Pincode *"
+                value={form.pincode}
+                onChange={(e) => onPincodeInput(e.target.value)}
+                required
+              />
+              {pincodeLoading ? (
+                <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-muted-foreground" />
+              ) : null}
+            </div>
+            <div className="relative">
+              <Input
+                placeholder="City *"
+                value={form.city}
+                onChange={(e) => handleLocationSearch(e.target.value)}
+                onFocus={() => suggestions.length && setShowSuggestions(true)}
+                required
+                autoComplete="off"
+              />
+              {showSuggestions ? (
+                <ul className="absolute z-20 left-0 right-0 mt-1 bg-card border border-border rounded-xl shadow-lg overflow-hidden">
+                  {suggestions.map((s) => (
+                    <li key={s.pincode + s.city}>
+                      <button
+                        type="button"
+                        onClick={() => applySuggestion(s)}
+                        className="w-full text-left px-3 py-2.5 text-xs hover:bg-muted/60 font-body"
+                      >
+                        {s.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
             <Input
               placeholder="Address line 1 *"
               value={form.addressLine1}
@@ -256,7 +356,28 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
               onChange={(e) => setForm({ ...form, addressLine2: e.target.value })}
               className="col-span-2"
             />
-            <Input placeholder="State *" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} required />
+            <Input
+              placeholder="State *"
+              value={form.state}
+              onChange={(e) => setForm({ ...form, state: e.target.value })}
+              required
+              readOnly={deliveryStatus === "available"}
+              className={deliveryStatus === "available" ? "bg-muted/40" : undefined}
+            />
+            {deliveryMessage ? (
+              <p
+                className={`col-span-2 flex items-center gap-1.5 text-xs font-body font-medium ${
+                  deliveryStatus === "available" ? "text-emerald-700" : "text-red-600"
+                }`}
+              >
+                {deliveryStatus === "available" ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : (
+                  <XCircle className="w-3.5 h-3.5" />
+                )}
+                {deliveryMessage}
+              </p>
+            ) : null}
             <Input
               placeholder="Landmark (optional)"
               value={form.landmark}
@@ -266,7 +387,7 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
 
           <button
             type="submit"
-            disabled={saving}
+            disabled={saving || !canSave}
             className="w-full bg-primary text-primary-foreground py-3.5 font-body text-sm font-semibold tracking-wider uppercase rounded-xl hover:bg-primary/90 disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save Address & Continue"}

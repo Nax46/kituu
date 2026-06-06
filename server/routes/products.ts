@@ -2,6 +2,8 @@ import { Router, Request, Response } from 'express';
 import Product from '../models/Product';
 import connectDB from '../lib/db';
 import { normalizeProductImages, syncLegacyImageFields } from '../lib/productImages';
+import { seedProductsIfEmpty } from '../services/productSeedService';
+import { computeAvailableStock, computeInStock } from '../services/inventoryService';
 
 const router = Router();
 
@@ -23,6 +25,8 @@ function toPublicProduct(p: Record<string, unknown>) {
   );
 
   const stock = Number(p.stock) || 0;
+  const reservedStock = Number(p.reservedStock) || 0;
+  const availableStock = computeAvailableStock({ stock, reservedStock });
   const active = p.isActive !== false;
 
   return {
@@ -43,8 +47,10 @@ function toPublicProduct(p: Record<string, unknown>) {
     reviewCount: p.reviewCount ?? 0,
     badge,
     stock,
-    inStock: active && stock > 0,
-    isSoldOut: !active || stock <= 0,
+    reservedStock,
+    availableStock,
+    inStock: computeInStock({ stock, reservedStock, isActive: active }),
+    isSoldOut: !active || availableStock <= 0,
     isActive: active,
     isFeatured: p.isFeatured,
     isTrending: p.isTrending,
@@ -58,6 +64,8 @@ router.get('/', async (req: Request, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable', data: [] });
+
+    await seedProductsIfEmpty();
 
     const filter: Record<string, unknown> = { isActive: true };
     if (req.query.category) filter.category = req.query.category;
@@ -83,6 +91,25 @@ router.get('/featured', async (_req: Request, res: Response) => {
     res.json({ success: true, data: products.map((p) => toPublicProduct(p as Record<string, unknown>)) });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message, data: [] });
+  }
+});
+
+/** Resolve legacy static storefront ids → Mongo product by image path. */
+router.get('/lookup', async (req: Request, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const image = String(req.query.image || '').trim();
+    if (!image) {
+      return res.status(400).json({ success: false, message: 'image query parameter is required' });
+    }
+
+    const product = await Product.findOne({ isActive: true, image }).lean();
+    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+    res.json({ success: true, data: toPublicProduct(product as Record<string, unknown>) });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 

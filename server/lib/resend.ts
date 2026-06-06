@@ -1,11 +1,74 @@
 import { Resend } from 'resend';
 import dotenv from 'dotenv';
+import {
+  backInStockHtml,
+  customOrderUpdateHtml,
+  luxuryEmailShell,
+  otpEmailHtml,
+  quotationEmailHtml,
+} from './emailTemplates';
 
 dotenv.config();
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_dummy_key_123');
 const fromEmail = 'orders@canvasbundi.in';
 const adminEmail = process.env.ADMIN_EMAIL || 'sunil@canvasbundi.in';
+
+export const sendOtpEmail = async (
+  to: string,
+  otp: string,
+  expiryMinutes: number,
+  name: string,
+) => {
+  return resend.emails.send({
+    from: fromEmail,
+    to,
+    subject: `${otp} — Your OnCanvas verification code`,
+    html: otpEmailHtml(name, otp, expiryMinutes),
+  });
+};
+
+export const sendBackInStockEmail = async (
+  to: string,
+  productName: string,
+  productId: number,
+) => {
+  return resend.emails.send({
+    from: fromEmail,
+    to,
+    subject: `${productName} is back in stock — OnCanvas`,
+    html: backInStockHtml(productName, productId),
+  });
+};
+
+export const sendCustomOrderStatusEmail = async (
+  to: string,
+  customerName: string,
+  statusLabel: string,
+  message: string,
+) => {
+  return resend.emails.send({
+    from: fromEmail,
+    to,
+    subject: `Custom order update — ${statusLabel}`,
+    html: customOrderUpdateHtml(customerName, statusLabel, message),
+  });
+};
+
+export const sendCustomQuotationEmail = async (
+  to: string,
+  customerName: string,
+  amount: number,
+  summary: string,
+  validUntil?: string,
+) => {
+  return resend.emails.send({
+    from: fromEmail,
+    to,
+    subject: `Your OnCanvas custom quotation`,
+    html: quotationEmailHtml(customerName, amount, summary, validUntil),
+  });
+};
 
 export const sendOrderConfirmationEmail = async (orderId: string, itemsCount: number, total: number) => {
   return resend.emails.send({
@@ -48,15 +111,16 @@ export const sendCustomOrderConfirmationEmail = async (customerName: string, cus
   return resend.emails.send({
     from: fromEmail,
     to: customerEmail || adminEmail,
-    subject: `We received your custom order — Canvas`,
-    html: `
-      <div>
-        <h2>Hi ${customerName},</h2>
-        <p>Thank you for reaching out for a custom piece.</p>
-        <p>We have received your custom order request and will contact you within 24 hours to discuss the details.</p>
-        <p>Regards,<br/>Canvas Team</p>
-      </div>
-    `,
+    subject: `We received your custom order — OnCanvas`,
+    html: luxuryEmailShell(
+      'Request received',
+      `
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#4A2511;font-family:sans-serif;">Hi ${customerName},</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#4A2511;font-family:sans-serif;">
+        Thank you for your custom order request. Our team will review your details and contact you within 24 hours.
+      </p>
+      `,
+    ),
   });
 };
 

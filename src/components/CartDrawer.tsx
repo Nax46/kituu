@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import CheckoutAddressStep from "@/components/checkout/CheckoutAddressStep";
 import { savedAddressToShipping } from "@/lib/addressHelpers";
 import type { SavedAddress } from "@/lib/addressesApi";
+import { validateDelivery } from "@/lib/locationApi";
 
 const loadScript = (src: string) =>
   new Promise((resolve) => {
@@ -40,6 +41,13 @@ const CartDrawer = () => {
   const deliveryCharge = total >= 999 ? 0 : 99;
   const orderTotal = total + deliveryCharge;
 
+  const ensureAddressDeliverable = async (address: SavedAddress) => {
+    const result = await validateDelivery(address.pincode);
+    if (!result.valid) {
+      throw new Error(result.message || "Currently we do not deliver to this location.");
+    }
+  };
+
   const placeOrder = async (
     paymentMethod: "cod" | "online",
     razorpayOrderId?: string,
@@ -48,6 +56,8 @@ const CartDrawer = () => {
     if (!selectedAddress) {
       throw new Error("Please select a delivery address");
     }
+
+    await ensureAddressDeliverable(selectedAddress);
 
     const orderItems = items.map((item) => ({
       productId: Number.parseInt(String(item.id), 10) || 0,

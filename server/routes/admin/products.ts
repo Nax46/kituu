@@ -5,6 +5,12 @@ import { AuthRequest } from '../../middleware/authMiddleware';
 import { productImageUpload } from '../../lib/upload';
 import { nextProductId, uniqueSlug } from '../../lib/productHelpers';
 import { normalizeProductImages, syncLegacyImageFields } from '../../lib/productImages';
+import { adjustProductStock, syncStockFields } from '../../services/inventoryService';
+import {
+  getProductCount,
+  normalizeAdminProduct,
+  seedProductsIfEmpty,
+} from '../../services/productSeedService';
 
 const router = Router();
 
@@ -20,6 +26,7 @@ function parseProductBody(body: Record<string, unknown>, existing?: { slug?: str
 
   const salePrice = body.salePrice != null && body.salePrice !== '' ? Number(body.salePrice) : undefined;
   const stock = body.stock != null ? Number(body.stock) : 0;
+  const reservedStock = body.reservedStock != null ? Number(body.reservedStock) : 0;
   const tags = Array.isArray(body.tags)
     ? body.tags.map(String)
     : String(body.tags || '')
@@ -46,13 +53,13 @@ function parseProductBody(body: Record<string, unknown>, existing?: { slug?: str
       }),
     ),
     stock: Number.isNaN(stock) ? 0 : stock,
+    reservedStock: Number.isNaN(reservedStock) ? 0 : reservedStock,
     sku: String(body.sku || '').trim(),
     tags,
     isFeatured: Boolean(body.isFeatured),
     isTrending: Boolean(body.isTrending),
     isBestSeller: Boolean(body.isBestSeller),
     isActive: body.isActive !== false && body.isActive !== 'false',
-    inStock: body.inStock !== false && body.inStock !== 'false' && stock > 0,
     rating: body.rating != null ? Number(body.rating) : 4.5,
     reviewCount: body.reviewCount != null ? Number(body.reviewCount) : 0,
     _existingSlug: existing?.slug,
@@ -63,10 +70,22 @@ router.get('/', async (_req: AuthRequest, res: Response) => {
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const countBefore = await getProductCount();
+    if (countBefore === 0) {
+      await seedProductsIfEmpty();
+    }
+
     const includeInactive = _req.query.includeInactive !== 'false';
     const filter = includeInactive ? {} : { isActive: true };
-    const products = await Product.find(filter).sort({ createdAt: -1 });
-    res.json({ success: true, data: products });
+    const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
+    const data = products.map((p) => normalizeAdminProduct(p as Record<string, unknown>));
+    res.json({
+      success: true,
+      data,
+      count: data.length,
+      seeded: countBefore === 0 && data.length > 0,
+    });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -127,11 +146,34 @@ router.put('/:id', async (req: AuthRequest, res: Response) => {
       existing.slug = await uniqueSlug(String(req.body.name), String(existing._id));
     }
     Object.assign(existing, fields);
+    syncStockFields(existing);
     await existing.save();
 
     res.json({ success: true, data: existing });
   } catch (error: any) {
     res.status(400).json({ success: false, message: error.message || 'Could not update product' });
+  }
+});
+
+router.patch('/:id/stock', async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const action = req.body.action as 'increase' | 'decrease' | 'set';
+    const quantity = Number(req.body.quantity);
+    if (!['increase', 'decrease', 'set'].includes(action)) {
+      return res.status(400).json({ success: false, message: 'action must be increase, decrease, or set' });
+    }
+    if (Number.isNaN(quantity) || quantity < 0) {
+      return res.status(400).json({ success: false, message: 'Valid quantity is required' });
+    }
+
+    const product = await adjustProductStock(req.params.id, action, quantity, req.body.note);
+    res.json({ success: true, data: product });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Stock update failed';
+    res.status(400).json({ success: false, message });
   }
 });
 

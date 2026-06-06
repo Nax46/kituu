@@ -9,6 +9,10 @@ export interface ISettings extends Document {
   shippingCharges: number;
   freeShippingThreshold: number;
   gstPercent: number;
+  /** If set, only these states receive delivery. Empty = all valid Indian pincodes. */
+  serviceableStates?: string[];
+  /** Pincodes where delivery is blocked */
+  blockedPincodes?: string[];
   socialLinks: {
     facebook?: string;
     instagram?: string;
@@ -27,6 +31,8 @@ const SettingsSchema = new Schema<ISettings>(
     shippingCharges: { type: Number, default: 99, min: 0 },
     freeShippingThreshold: { type: Number, default: 1999, min: 0 },
     gstPercent: { type: Number, default: 18, min: 0, max: 100 },
+    serviceableStates: { type: [String], default: [] },
+    blockedPincodes: { type: [String], default: [] },
     socialLinks: {
       facebook: { type: String, default: '' },
       instagram: { type: String, default: '' },

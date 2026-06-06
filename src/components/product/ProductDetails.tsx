@@ -12,7 +12,13 @@ import { useWishlist } from "@/context/WishlistContext";
 import WishlistHeart from "@/components/WishlistHeart";
 import { cn } from "@/lib/utils";
 import ProductDescriptionBlock from "./ProductDescriptionBlock";
-import { getStockBadgeClass, getStockLabel, getStockLevel } from "@/lib/stockStatus";
+import {
+  getAvailableStock,
+  getStockBadgeClass,
+  getStockLabel,
+  getStockLevel,
+  isSoldOut,
+} from "@/lib/stockStatus";
 import NotifyMeModal from "./NotifyMeModal";
 
 interface ProductDetailsProps {
@@ -26,9 +32,9 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
   const { isInWishlist, toggleWishlist } = useWishlist();
   const wished = isInWishlist(product.id);
   const related = getRelatedProducts(product).filter((p) => p?.id && p?.name);
+  const available = getAvailableStock(product);
   const stockLevel = getStockLevel(product);
-  const soldOut = stockLevel === "sold_out";
-  const available = Math.max(0, product.availableStock ?? product.stock ?? 0);
+  const soldOut = isSoldOut(product);
   const rating = Number.isFinite(product.rating) ? product.rating : 0;
   const reviewCount = Number.isFinite(product.reviewCount) ? product.reviewCount : 0;
   const features = product.features ?? [];

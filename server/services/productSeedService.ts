@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Product from '../models/Product';
-import { syncStockFields } from './inventoryService';
+import { computeAvailableStock, syncStockFields } from './inventoryService';
 
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
 
@@ -168,7 +168,7 @@ export async function seedProductsIfEmpty(): Promise<number> {
 export function normalizeAdminProduct(raw: Record<string, unknown>) {
   const stock = Math.max(0, Number(raw.stock) || 0);
   const reservedStock = Math.max(0, Number(raw.reservedStock) || 0);
-  const availableStock = Math.max(0, Number(raw.availableStock ?? stock - reservedStock));
+  const availableStock = computeAvailableStock({ stock, reservedStock });
   return {
     ...raw,
     _id: String(raw._id ?? raw.id ?? ''),

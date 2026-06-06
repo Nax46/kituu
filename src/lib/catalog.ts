@@ -6,13 +6,13 @@ import {
   type ProductBadge,
 } from "@/lib/data";
 import { getMongoCatalogProducts } from "@/lib/liveCatalog";
-import { getProductsForPagePath } from "@/lib/categoryProducts";
 import { rankProductsBySearch, type SearchOptions } from "@/lib/search";
 import {
   primaryProductImage,
   resolveProductImages,
   type ProductImageItem,
 } from "@/lib/productImages";
+import { getAvailableStock } from "@/lib/stockStatus";
 
 export type { ProductImageItem };
 
@@ -82,6 +82,9 @@ export function mapRawToStoreProduct(raw: Record<string, unknown>): StoreProduct
   const price = Number(raw.price) || 0;
   const originalPrice =
     raw.originalPrice != null ? Number(raw.originalPrice) : undefined;
+  const stock = Number(raw.stock) || 0;
+  const reservedStock = Number(raw.reservedStock) || 0;
+  const availableStock = getAvailableStock({ stock, reservedStock });
 
   return {
     id: String(id),
@@ -114,21 +117,22 @@ export function mapRawToStoreProduct(raw: Record<string, unknown>): StoreProduct
       "Precision CNC detailing",
       "Secure packaging for safe delivery",
     ],
-    inStock:
-      (Number(raw.availableStock ?? raw.stock) || 0) > 0 &&
-      raw.inStock !== false &&
-      raw.isActive !== false,
-    stock: Number(raw.stock) || 0,
-    reservedStock: Number(raw.reservedStock) || 0,
-    availableStock: Number(
-      raw.availableStock ?? Math.max(0, (Number(raw.stock) || 0) - (Number(raw.reservedStock) || 0)),
-    ),
+    stock,
+    reservedStock,
+    availableStock,
+    inStock: availableStock > 0 && raw.isActive !== false,
   };
 }
 
 function productToStore(p: Product): StoreProduct {
   const images = resolveProductImages(p);
   const image = primaryProductImage(images);
+  const stock = p.stock;
+  const reservedStock = p.reservedStock ?? 0;
+  const availableStock =
+    stock != null ? getAvailableStock({ stock, reservedStock }) : p.availableStock;
+  const inStock = stock != null ? (availableStock ?? 0) > 0 : (p.inStock ?? true);
+
   return {
     id: String(p.id),
     slug: `product-${p.id}`,
@@ -157,16 +161,22 @@ function productToStore(p: Product): StoreProduct {
       "Precision CNC detailing",
       "Secure packaging for safe delivery",
     ],
-    inStock: true,
+    inStock,
+    stock,
+    reservedStock: stock != null ? reservedStock : p.reservedStock,
+    availableStock,
   };
 }
 
 const STATIC_CATALOG: StoreProduct[] = products.map(productToStore);
 
+/** Mongo seeded products use productId >= 10000; static data.ts uses 1–999. */
+export const MONGO_PRODUCT_ID_MIN = 10000;
+
 function buildMergedCatalog(): StoreProduct[] {
   const mongo = getMongoCatalogProducts().map(productToStore);
-  const mongoIds = new Set(mongo.map((p) => p.id));
-  const staticOnly = STATIC_CATALOG.filter((p) => !mongoIds.has(p.id));
+  const mongoImages = new Set(mongo.map((p) => p.image).filter(Boolean));
+  const staticOnly = STATIC_CATALOG.filter((p) => !p.image || !mongoImages.has(p.image));
   return [...mongo, ...staticOnly];
 }
 
@@ -181,14 +191,48 @@ export function getAllProducts(): StoreProduct[] {
   return getCatalog();
 }
 
+function findMongoByStaticProduct(staticProduct: Product): StoreProduct | undefined {
+  if (!staticProduct.image) return undefined;
+  return getCatalog().find(
+    (p) =>
+      p.image === staticProduct.image && Number(p.id) >= MONGO_PRODUCT_ID_MIN,
+  );
+}
+
+/** Map legacy static URL ids (e.g. 272) → live Mongo productId (e.g. 10271). */
+export function resolveProductApiId(id: string): string {
+  const numeric = Number(id);
+  if (Number.isNaN(numeric)) return id;
+  if (numeric >= MONGO_PRODUCT_ID_MIN) return id;
+
+  const catalog = getCatalog();
+  const fromCatalog = catalog.find((p) => Number(p.id) === numeric);
+  if (fromCatalog && Number(fromCatalog.id) >= MONGO_PRODUCT_ID_MIN) {
+    return fromCatalog.id;
+  }
+
+  const fromData = getProductByNumericId(numeric);
+  if (fromData) {
+    const mongo = findMongoByStaticProduct(fromData);
+    if (mongo) return mongo.id;
+  }
+
+  return id;
+}
+
 export function getProductById(id: string): StoreProduct | undefined {
   const catalog = getCatalog();
   const numeric = Number(id);
   if (!Number.isNaN(numeric)) {
     const fromCatalog = catalog.find((p) => Number(p.id) === numeric);
     if (fromCatalog) return fromCatalog;
+
     const fromData = getProductByNumericId(numeric);
-    if (fromData) return productToStore(fromData);
+    if (fromData) {
+      const mongo = findMongoByStaticProduct(fromData);
+      if (mongo) return mongo;
+      return productToStore(fromData);
+    }
   }
   return catalog.find((p) => p.id === id || p.slug === id);
 }
@@ -196,10 +240,6 @@ export function getProductById(id: string): StoreProduct | undefined {
 export function getRelatedProducts(product: StoreProduct, limit = 4): StoreProduct[] {
   const source = getProductByNumericId(Number(product.id));
   return getRecommendedProducts(source, [Number(product.id)], limit).map(productToStore);
-}
-
-export function getProductsByPagePath(path: string): StoreProduct[] {
-  return getProductsForPagePath(path).map((p) => getProductById(p.id)!);
 }
 
 export function filterAndSortProducts(

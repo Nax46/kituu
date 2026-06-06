@@ -139,7 +139,7 @@ export interface AdminProductRow {
 function normalizeAdminProductRow(raw: Record<string, unknown>): AdminProductRow {
   const stock = Math.max(0, Number(raw.stock) || 0);
   const reservedStock = Math.max(0, Number(raw.reservedStock) || 0);
-  const availableStock = Math.max(0, Number(raw.availableStock ?? stock - reservedStock));
+  const availableStock = Math.max(0, stock - reservedStock);
   return {
     _id: String(raw._id ?? ""),
     productId: Number(raw.productId) || 0,

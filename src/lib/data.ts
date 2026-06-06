@@ -14,6 +14,10 @@ export interface Product {
   reviewCount?: number;
   badge?: ProductBadge;
   originalPrice?: number;
+  stock?: number;
+  reservedStock?: number;
+  availableStock?: number;
+  inStock?: boolean;
 }
 
 /** Auto-generated from public/products/ — one product per image (279 items) */

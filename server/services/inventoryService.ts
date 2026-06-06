@@ -2,17 +2,35 @@ import Product from '../models/Product';
 import StockNotification from '../models/StockNotification';
 import { sendBackInStockEmail } from '../lib/resend';
 
+export function computeAvailableStock(input: {
+  stock?: number;
+  reservedStock?: number;
+}): number {
+  const stock = Math.max(0, Number(input.stock) || 0);
+  const reserved = Math.max(0, Number(input.reservedStock) || 0);
+  return Math.max(0, stock - reserved);
+}
+
+export function computeInStock(input: {
+  stock?: number;
+  reservedStock?: number;
+  isActive?: boolean;
+}): boolean {
+  if (input.isActive === false) return false;
+  return computeAvailableStock(input) > 0;
+}
+
 export function syncStockFields(product: {
   stock: number;
   reservedStock?: number;
   availableStock?: number;
   inStock?: boolean;
 }) {
-  const reserved = Math.max(0, Number(product.reservedStock) || 0);
   const stock = Math.max(0, Number(product.stock) || 0);
-  product.reservedStock = reserved;
+  const reserved = Math.max(0, Number(product.reservedStock) || 0);
   product.stock = stock;
-  product.availableStock = Math.max(0, stock - reserved);
+  product.reservedStock = reserved;
+  product.availableStock = computeAvailableStock({ stock, reservedStock: reserved });
   product.inStock = product.availableStock > 0;
   return product;
 }

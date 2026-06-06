@@ -60,7 +60,6 @@ function parseProductBody(body: Record<string, unknown>, existing?: { slug?: str
     isTrending: Boolean(body.isTrending),
     isBestSeller: Boolean(body.isBestSeller),
     isActive: body.isActive !== false && body.isActive !== 'false',
-    inStock: body.inStock !== false && body.inStock !== 'false' && stock > 0,
     rating: body.rating != null ? Number(body.rating) : 4.5,
     reviewCount: body.reviewCount != null ? Number(body.reviewCount) : 0,
     _existingSlug: existing?.slug,

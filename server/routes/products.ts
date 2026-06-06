@@ -3,6 +3,7 @@ import Product from '../models/Product';
 import connectDB from '../lib/db';
 import { normalizeProductImages, syncLegacyImageFields } from '../lib/productImages';
 import { seedProductsIfEmpty } from '../services/productSeedService';
+import { computeAvailableStock, computeInStock } from '../services/inventoryService';
 
 const router = Router();
 
@@ -40,10 +41,17 @@ function toPublicProduct(p: Record<string, unknown>) {
     rating: p.rating ?? 4.5,
     reviewCount: p.reviewCount ?? 0,
     badge,
-    inStock: (Number(p.availableStock ?? p.stock) || 0) > 0 && p.isActive !== false,
     stock: Number(p.stock) || 0,
     reservedStock: Number(p.reservedStock) || 0,
-    availableStock: Number(p.availableStock ?? Math.max(0, (Number(p.stock) || 0) - (Number(p.reservedStock) || 0))),
+    availableStock: computeAvailableStock({
+      stock: Number(p.stock) || 0,
+      reservedStock: Number(p.reservedStock) || 0,
+    }),
+    inStock: computeInStock({
+      stock: Number(p.stock) || 0,
+      reservedStock: Number(p.reservedStock) || 0,
+      isActive: p.isActive !== false,
+    }),
     isFeatured: p.isFeatured,
     isTrending: p.isTrending,
     isBestSeller: p.isBestSeller,
@@ -83,6 +91,25 @@ router.get('/featured', async (_req: Request, res: Response) => {
     res.json({ success: true, data: products.map((p) => toPublicProduct(p as Record<string, unknown>)) });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message, data: [] });
+  }
+});
+
+/** Resolve legacy static storefront ids → Mongo product by image path. */
+router.get('/lookup', async (req: Request, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const image = String(req.query.image || '').trim();
+    if (!image) {
+      return res.status(400).json({ success: false, message: 'image query parameter is required' });
+    }
+
+    const product = await Product.findOne({ isActive: true, image }).lean();
+    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+    res.json({ success: true, data: toPublicProduct(product as Record<string, unknown>) });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 

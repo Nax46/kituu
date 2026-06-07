@@ -11,8 +11,8 @@ import {
 dotenv.config();
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_dummy_key_123');
-const fromEmail = 'orders@canvasbundi.in';
-const adminEmail = process.env.ADMIN_EMAIL || 'sunil@canvasbundi.in';
+const fromEmail = process.env.FROM_EMAIL || 'orders@oncanvas.in';
+const adminEmail = process.env.ADMIN_EMAIL || 'sunil@oncanvas.in';
 
 export const sendOtpEmail = async (
   to: string,

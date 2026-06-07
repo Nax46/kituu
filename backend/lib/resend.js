@@ -1,7 +1,7 @@
 const { Resend } = require("resend");
 
 const resend = new Resend(process.env.RESEND_API_KEY || "");
-const fromEmail = process.env.RESEND_FROM_EMAIL || "orders@canvasbundi.in";
+const fromEmail = process.env.RESEND_FROM_EMAIL || "orders@oncanvas.in";
 
 async function sendOtpEmail(to, otp, expiryMinutes, name) {
   if (!process.env.RESEND_API_KEY) {

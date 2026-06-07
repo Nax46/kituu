@@ -22,8 +22,11 @@ import {
   ADMIN_NAV_INACTIVE,
   ADMIN_SHELL_BG,
   ADMIN_SIDEBAR,
+  ADMIN_CONTENT,
   ADMIN_EYEBROW,
   ADMIN_HEADER,
+  ADMIN_LAYOUT_CONTAINER,
+  ADMIN_LAYOUT_ROW,
   ADMIN_NAV_ACTIVE,
   ADMIN_NAV_ICON_ACTIVE,
   ADMIN_NAV_ICON_IDLE,
@@ -32,9 +35,11 @@ import {
   ADMIN_NAV_WRAP,
   ADMIN_PROFILE_CARD,
   ADMIN_SHELL,
+  ADMIN_SIDEBAR,
 } from "@/lib/adminUi";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 import AdminDbBanner from "@/components/admin/AdminDbBanner";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const navItems = [
   { to: "/admin/dashboard", label: "Dashboard", desc: "Overview & stats", icon: LayoutDashboard },
@@ -227,6 +232,7 @@ export default function AdminLayout() {
                 <p className="text-sm font-body text-[#4A2511]">{admin?.email}</p>
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Administrator</p>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+      <div className={ADMIN_LAYOUT_CONTAINER}>
         <div className="mb-8 hidden lg:block">
           <p className={ADMIN_EYEBROW}>Administration</p>
           <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
@@ -234,13 +240,13 @@ export default function AdminLayout() {
           </h1>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-          <aside className="hidden lg:block lg:w-72 shrink-0">
+        <div className={ADMIN_LAYOUT_ROW}>
+          <aside className={ADMIN_SIDEBAR}>
             <AdminProfileCard />
             <SidebarNav onLogout={handleLogout} />
           </aside>
 
-          <div className="flex-1 min-w-0">
+          <div className={ADMIN_CONTENT}>
             <div className={`${ADMIN_HEADER} hidden lg:flex mb-6 rounded-2xl border border-border/60 shadow-sm`}>
               <p className="font-body text-sm text-muted-foreground">
                 Signed in as{" "}
@@ -261,7 +267,9 @@ export default function AdminLayout() {
 
           <main className="p-4 sm:p-6 bg-[#fffaf8] min-h-[calc(100vh-4rem)]">
             <AdminDbBanner />
-            <Outlet />
+            <ErrorBoundary fallbackTitle="This section couldn't load">
+              <Outlet />
+            </ErrorBoundary>
           </div>
         </div>
       </div>

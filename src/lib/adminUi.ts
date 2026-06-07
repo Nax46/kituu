@@ -49,6 +49,17 @@ export const ADMIN_SHELL = "min-h-screen bg-background text-foreground";
 
 export const ADMIN_PAGE_BG = "min-h-full";
 
+export const ADMIN_LAYOUT_CONTAINER =
+  "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10";
+
+export const ADMIN_LAYOUT_ROW =
+  "flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-8";
+
+export const ADMIN_SIDEBAR =
+  "hidden lg:block lg:w-72 shrink-0 h-fit lg:sticky lg:top-6 lg:self-start";
+
+export const ADMIN_CONTENT = "flex-1 min-w-0";
+
 export const ADMIN_HEADER =
   "h-14 sm:h-16 px-4 sm:px-6 border-b border-border/60 bg-card/95 backdrop-blur-sm flex items-center justify-between sticky top-0 z-30 shadow-sm";
 
@@ -79,6 +90,7 @@ export const ADMIN_EYEBROW =
 export const ADMIN_SUBHEADING = "mt-1 text-sm font-body text-muted-foreground";
 
 export const ADMIN_LABEL = "text-xs font-body font-medium text-muted-foreground";
+export const ADMIN_TEXT_LABEL = ADMIN_LABEL;
 
 export const ADMIN_NAV_WRAP = "bg-card border border-border/60 rounded-2xl overflow-hidden shadow-sm";
 
@@ -132,11 +144,13 @@ export const ORDER_STATUSES = [
 export const CUSTOM_DESIGN_STATUSES = [
   { value: "received", label: "Received" },
   { value: "under_review", label: "Under Review" },
-  { value: "quoted", label: "Quoted" },
+  { value: "quotation_sent", label: "Quotation Sent" },
   { value: "approved", label: "Approved" },
   { value: "in_production", label: "In Production" },
-  { value: "completed", label: "Completed" },
-  { value: "rejected", label: "Rejected" },
+  { value: "ready", label: "Ready" },
+  { value: "shipped", label: "Shipped" },
+  { value: "delivered", label: "Delivered" },
+  { value: "cancelled", label: "Cancelled" },
 ];
 
 export function formatAdminError(err: unknown, fallback = "Request failed"): string {

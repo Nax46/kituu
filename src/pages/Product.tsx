@@ -10,7 +10,14 @@ import WishlistDrawer from "@/components/WishlistDrawer";
 import AuthModal from "@/components/AuthModal";
 import ProductRecommendations from "@/components/ProductRecommendations";
 import ProductDetails from "@/components/product/ProductDetails";
-import { getProductById, mapRawToStoreProduct, type StoreProduct } from "@/lib/catalog";
+import {
+  getProductById,
+  mapRawToStoreProduct,
+  MONGO_PRODUCT_ID_MIN,
+  resolveProductApiId,
+  type StoreProduct,
+} from "@/lib/catalog";
+import { getProductByNumericId } from "@/lib/data";
 import { usePageTitle } from "@/components/layout/usePageTitle";
 import { useCatalog } from "@/context/CatalogContext";
 import { getApiUrl } from "@/lib/api";
@@ -31,24 +38,49 @@ const ProductPage = () => {
     let cancelled = false;
     setLoading(true);
 
-    const applyLocal = () => {
-      const local = getProductById(id);
-      if (!cancelled) setProduct(local);
-    };
-
     const load = async () => {
-      applyLocal();
-      try {
-        const res = await fetch(`${getApiUrl()}/products/${encodeURIComponent(id)}`);
+      const applyApiProduct = (data: Record<string, unknown>) => {
+        if (!cancelled) setProduct(mapRawToStoreProduct(data));
+      };
+
+      const fetchById = async (productId: string) => {
+        const res = await fetch(`${getApiUrl()}/products/${encodeURIComponent(productId)}`);
         const json = await res.json();
-        if (!cancelled && json?.success && json.data) {
-          setProduct(mapRawToStoreProduct(json.data as Record<string, unknown>));
-          return;
+        if (json?.success && json.data) {
+          applyApiProduct(json.data as Record<string, unknown>);
+          return true;
+        }
+        return false;
+      };
+
+      const fetchByImage = async (image: string) => {
+        const res = await fetch(
+          `${getApiUrl()}/products/lookup?image=${encodeURIComponent(image)}`,
+        );
+        const json = await res.json();
+        if (json?.success && json.data) {
+          applyApiProduct(json.data as Record<string, unknown>);
+          return true;
+        }
+        return false;
+      };
+
+      try {
+        const apiId = resolveProductApiId(id);
+        if (await fetchById(apiId)) return;
+
+        const numeric = Number(id);
+        if (!Number.isNaN(numeric) && numeric < MONGO_PRODUCT_ID_MIN) {
+          const staticProduct = getProductByNumericId(numeric);
+          if (staticProduct?.image && (await fetchByImage(staticProduct.image))) return;
         }
       } catch {
-        /* use merged catalog fallback */
+        /* fall through to catalog */
       }
-      if (!cancelled) applyLocal();
+
+      if (!cancelled) {
+        setProduct(getProductById(id));
+      }
     };
 
     void load().finally(() => {

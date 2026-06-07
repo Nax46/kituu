@@ -20,6 +20,8 @@ import { getPageMeta } from "@/config/pageRegistry";
 const PageFallback = () => <PageCatalogSkeleton />;
 
 const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
+const VerifyOtpPage = lazy(() => import("@/pages/VerifyOtpPage"));
+
 const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
 const AdminDashboardPage = lazy(() => import("@/pages/Admin/AdminDashboardPage"));
@@ -39,6 +41,28 @@ const AppRoutes = () => (
     <Route path="/" element={<Index />} />
 
     {/* ADMIN ROUTES */}
+    <Route path="/product/:id" element={<ProductPage />} />
+    <Route path="/products" element={<Navigate to="/categories" replace />} />
+    <Route path="/category/*" element={<CategoryPage />} />
+    <Route path="/search" element={<SearchResults />} />
+    <Route path="/account" element={<AccountPage />} />
+    <Route
+      path="/verify-otp"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <VerifyOtpPage />
+        </Suspense>
+      }
+    />
+    <Route
+      path="/track/:orderId"
+      element={
+        <Suspense fallback={<PageFallback />}>
+          <TrackOrderPage />
+        </Suspense>
+      }
+    />
+
     <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
     <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />
     <Route
@@ -83,6 +107,24 @@ const AppRoutes = () => (
       
       <Route path="/faq" element={<Navigate to="/contact/faq" replace />} />
       <Route path="/shipping" element={<Navigate to="/contact/support" replace />} />
+
+      <Route path="/my-orders" element={<MyOrdersRedirect />} />
+      <Route path="/orders" element={<MyOrdersRedirect />} />
+      <Route path="/order/:id" element={<OrderDetailRedirect />} />
+      <Route path="/order-tracking" element={<OrderTrackingRedirect />} />
+      <Route
+        path="/order-success"
+        element={
+          <Suspense fallback={<PageFallback />}>
+            <RequireAuth>
+              <OrderSuccessPage />
+            </RequireAuth>
+          </Suspense>
+        }
+      />
+      <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+      <Route path="/profile" element={<Navigate to="/account" replace />} />
+      <Route path="/wishlist" element={<Navigate to="/account?tab=wishlist" replace />} />
 
       {Object.entries(SITE_PATH_ALIASES).map(([alias, canonical]) => (
         <Route key={alias} path={alias} element={<Navigate to={canonical} replace />} />

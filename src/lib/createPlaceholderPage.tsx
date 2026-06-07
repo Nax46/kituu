@@ -1,32 +1,46 @@
+import { lazy, Suspense, type ComponentType } from "react";
 import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import CategoryCatalogPage from "@/components/category/CategoryCatalogPage";
-import ContactCatalogPage from "@/components/contact/ContactCatalogPage";
-import CustomDesignCatalogPage from "@/components/custom-design/CustomDesignCatalogPage";
-import SiteCatalogPage from "@/components/site/SiteCatalogPage";
+import PageCatalogSkeleton from "@/components/site/PageCatalogSkeleton";
 import { getPageMeta } from "@/config/pageRegistry";
-import { getCategoryPageConfig, isCategoryCatalogPath } from "@/lib/categoryCatalogData";
+import { isCategoryCatalogPath } from "@/lib/categoryCatalogData";
 import { isCustomDesignPath } from "@/lib/customDesignConfig";
 import { getSitePageConfig, isSiteCatalogPath } from "@/lib/siteCatalogData";
+
+/** Lazy — pulls maplibre-gl only for contact routes, not category/product chunks */
+const ContactCatalogPage = lazy(() => import("@/components/contact/ContactCatalogPage"));
+const CustomDesignCatalogPage = lazy(() => import("@/components/custom-design/CustomDesignCatalogPage"));
+const SiteCatalogPage = lazy(() => import("@/components/site/SiteCatalogPage"));
 
 function isContactPath(path: string): boolean {
   return path === "/contact" || path.startsWith("/contact/");
 }
 
+function lazyPage<P extends { path: string }>(
+  LazyComponent: ComponentType<P>,
+  path: string,
+  props: Omit<P, "path"> = {} as Omit<P, "path">,
+) {
+  const Component = () => (
+    <Suspense fallback={<PageCatalogSkeleton />}>
+      <LazyComponent path={path} {...(props as P)} />
+    </Suspense>
+  );
+  Component.displayName = `Page(${path})`;
+  return Component;
+}
+
 /** Factory for thin route page modules */
 export function createPlaceholderPage(path: string) {
   if (isContactPath(path)) {
-    const Component = () => <ContactCatalogPage path={path} />;
-    Component.displayName = `ContactPage(${path})`;
-    return Component;
+    return lazyPage(ContactCatalogPage, path);
   }
 
   if (isCustomDesignPath(path)) {
-    const Component = () => <CustomDesignCatalogPage path={path} />;
-    Component.displayName = `CustomDesignPage(${path})`;
-    return Component;
+    return lazyPage(CustomDesignCatalogPage, path);
   }
 
-  if (isCategoryCatalogPath(path) && getCategoryPageConfig(path)) {
+  if (isCategoryCatalogPath(path)) {
     const Component = () => <CategoryCatalogPage path={path} />;
     Component.displayName = `CategoryPage(${path})`;
     return Component;
@@ -35,9 +49,7 @@ export function createPlaceholderPage(path: string) {
   if (isSiteCatalogPath(path)) {
     const config = getSitePageConfig(path);
     if (config) {
-      const Component = () => <SiteCatalogPage path={path} config={config} />;
-      Component.displayName = `SitePage(${path})`;
-      return Component;
+      return lazyPage(SiteCatalogPage, path, { config });
     }
   }
 

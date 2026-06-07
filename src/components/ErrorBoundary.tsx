@@ -18,7 +18,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("UI error:", error, info.componentStack);
+    console.error("[ErrorBoundary]", error.message, error, info.componentStack);
   }
 
   render() {

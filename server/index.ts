@@ -18,6 +18,8 @@ import newsletterRouter from './routes/newsletter';
 import contactRouter from './routes/contact';
 import adminRouter from './routes/admin/index';
 import settingsRouter from './routes/settings';
+import stockNotificationsRouter from './routes/stockNotifications';
+import locationRouter from './routes/location';
 import connectDB from './lib/db';
 
 const envPath = path.resolve(__dirname, '.env');
@@ -114,6 +116,8 @@ app.use('/api/user-orders', userOrdersRouter);
 app.use('/api/newsletter', newsletterRouter);
 app.use('/api/contact', contactRouter);
 app.use('/api/settings', settingsRouter);
+app.use('/api/stock-notifications', stockNotificationsRouter);
+app.use('/api/location', locationRouter);
 app.use('/api/admin', adminRouter);
 
 export default app;

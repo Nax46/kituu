@@ -3,8 +3,9 @@ import mongoose from 'mongoose';
 import UserOrder from '../models/Order';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
 import { requireActiveUser } from '../middleware/requireActiveUser';
+import { requireEmailVerified } from '../middleware/requireEmailVerified';
 
-const protect = [verifyToken, requireActiveUser];
+const protect = [verifyToken, requireActiveUser, requireEmailVerified];
 import connectDB from '../lib/db';
 import { createUserNotification } from '../services/notificationService';
 import { createCustomerOrder } from '../services/orderService';
@@ -50,7 +51,11 @@ router.post('/create', ...protect, async (req, res) => {
   } catch (error: any) {
     console.error('Create order error:', error);
     const status =
-      error.message?.includes('address') || error.message?.includes('Cart') || error.message?.includes('Invalid')
+      error.message?.includes('address') ||
+      error.message?.includes('deliver') ||
+      error.message?.includes('Cart') ||
+      error.message?.includes('Invalid') ||
+      error.message?.includes('pincode')
         ? 400
         : 500;
     res.status(status).json({ success: false, message: error.message || 'Internal server error' });

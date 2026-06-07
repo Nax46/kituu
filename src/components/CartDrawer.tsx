@@ -151,7 +151,7 @@ const CartDrawer = () => {
       }
 
       const options = {
-        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: orderData.order?.amount ?? orderData.amount,
         currency: orderData.order?.currency || orderData.currency || "INR",
         name: "OnCanvas",

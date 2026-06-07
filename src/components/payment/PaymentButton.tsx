@@ -82,7 +82,7 @@ const PaymentButton = ({ amount, items, disabled = false, className = "", onSucc
       }
 
       const options = {
-        key: orderResult.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        key: orderResult.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency || "INR",
         name: "OnCanvas",

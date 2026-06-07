@@ -90,21 +90,13 @@ router.post('/signup', async (req: Request, res: Response) => {
       if (existingEmail) {
         return res.status(409).json({ success: false, message: "Email already registered" });
       }
-
-      const { createSignupOtp } = await import('../services/otpService');
-      const otpResult = await createSignupOtp({ name, email, password, mobileNumber });
-      return res.status(201).json({
-        success: true,
-        requiresVerification: true,
-        data: { email: otpResult.email, expiresInMinutes: otpResult.expiresInMinutes },
-        message: 'Verification code sent to your email',
-      });
     }
 
     const user = new User({
       name,
       password,
       ...(mobileNumber ? { mobileNumber } : {}),
+      ...(email ? { email } : {}),
       emailVerified: true,
       verifiedAt: new Date(),
     });

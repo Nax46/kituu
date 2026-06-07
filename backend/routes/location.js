@@ -4,7 +4,7 @@ const router = express.Router();
 router.get('/pincode/:pin', async (req, res) => {
   try {
     const pin = req.params.pin;
-    const response = await fetch(https://api.postalpincode.in/pincode/);
+    const response = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
     const data = await response.json();
     let block = data?.[0];
     if (!data || !block || block.Status !== 'Success') {
@@ -20,7 +20,7 @@ router.get('/pincode/:pin', async (req, res) => {
 router.post('/validate-delivery', async (req, res) => {
   try {
     const pincode = req.body.pincode;
-    const response = await fetch(https://api.postalpincode.in/pincode/);
+    const response = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
     const data = await response.json();
     let block = data?.[0];
     if (!data || !block || block.Status !== 'Success') {

@@ -361,8 +361,8 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
               value={form.state}
               onChange={(e) => setForm({ ...form, state: e.target.value })}
               required
-              readOnly={deliveryStatus === "available"}
-              className={deliveryStatus === "available" ? "bg-muted/40" : undefined}
+              readOnly={deliveryStatus === "available" && form.state.trim().length > 0 && form.state !== "Unknown"}
+              className={deliveryStatus === "available" && form.state.trim().length > 0 && form.state !== "Unknown" ? "bg-muted/40" : undefined}
             />
             {deliveryMessage ? (
               <p

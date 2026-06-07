@@ -87,7 +87,7 @@ export default function OrderCard({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="font-body text-[10px] uppercase tracking-[0.2em] text-[#8b1a1a]/55">Order ID</p>
-              <p className="font-display text-lg font-bold text-[#4A2511] truncate">{orderRef}</p>
+              <span className="order-code mt-1">{orderRef}</span>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs font-body text-[#4A2511]/65">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-[#8b1a1a]/45" /> {placedLabel}

@@ -79,8 +79,9 @@ export default function OrderSuccessPage() {
                     Thank you — your order is confirmed
                   </h1>
                   {orderId && (
-                    <p className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-body">
-                      <Package className="w-4 h-4" /> Order ID <span className="font-semibold">{orderId}</span>
+                    <p className="mt-3 inline-flex items-center gap-2 font-body text-xs text-[#4A2511]/60">
+                      <Package className="w-4 h-4" /> Order ID
+                      <span className="order-code">{orderId}</span>
                     </p>
                   )}
                   {order && (

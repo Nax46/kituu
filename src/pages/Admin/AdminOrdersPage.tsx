@@ -176,8 +176,8 @@ export default function AdminOrdersPage() {
                 <Link to={`/admin/orders/${ref}`} className="flex-1 min-w-0 block hover:opacity-90">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-foreground">{ref}</p>
-                      <p className="text-xs text-muted-foreground mt-1">
+                      <span className="order-code">{ref}</span>
+                      <p className="text-xs text-muted-foreground mt-1.5">
                         {order.shippingAddress?.name || order.userId?.name || "Customer"} ·{" "}
                         {order.shippingAddress?.city || "—"}
                       </p>

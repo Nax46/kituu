@@ -141,7 +141,10 @@ export default function AdminOrderDetailPage() {
         ← Back to orders
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={`${ADMIN_HEADING} italic`}>Order {String(order.orderId || id)}</h1>
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-body">Order ID</p>
+          <span className="order-code mt-1">{String(order.orderId || id)}</span>
+        </div>
         {canCancel ? (
           <button type="button" onClick={() => setCancelOpen(true)} className={ADMIN_BTN_OUTLINE}>
             Cancel order

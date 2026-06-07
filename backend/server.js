@@ -129,6 +129,7 @@ const addressRoutes = require("./routes/addresses");
 const notificationRoutes = require("./routes/notifications");
 const productRoutes = require("./routes/products");
 const adminRoutes = require("./routes/admin");
+const locationRoutes = require("./routes/location");
 
 app.use("/api/auth", authRoutes);
 app.use("/auth", authRoutes);
@@ -153,6 +154,9 @@ app.use("/products", productRoutes);
 
 app.use("/api/admin", adminRoutes);
 app.use("/admin", adminRoutes);
+
+app.use("/api/location", locationRoutes);
+app.use("/location", locationRoutes);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Backend running on port ${PORT}`);

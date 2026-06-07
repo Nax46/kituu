@@ -72,23 +72,14 @@ const handleSignup = async (req, res) => {
     }
 
     if (email) {
-      const { createSignupOtp } = require("../services/otpService");
-      const otpResult = await createSignupOtp({
-        name: name.trim(),
-        email,
-        password,
-        mobileNumber: phone,
-      });
-      return res.status(201).json({
-        success: true,
-        requiresVerification: true,
-        data: { email: otpResult.email, expiresInMinutes: otpResult.expiresInMinutes },
-        message: "Verification code sent to your email",
-      });
+      const existingUserEmail = await User.findOne({ email });
+      if (existingUserEmail) {
+        return res.status(400).json({ success: false, message: "Email already exists" });
+      }
     }
 
     const existingUser = await User.findOne({ phone });
-    if (existingUser) {
+    if (existingUser && phone) {
       return res.status(400).json({ success: false, message: "User already exists" });
     }
 
@@ -96,6 +87,7 @@ const handleSignup = async (req, res) => {
     const newUser = new User({
       name: name.trim(),
       phone,
+      ...(email ? { email } : {}),
       password: hashedPassword,
     });
     await newUser.save();

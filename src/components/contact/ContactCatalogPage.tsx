@@ -135,11 +135,11 @@ const ContactCards = () => (
         </div>
         <h3 className="font-body font-semibold text-foreground text-sm">{card.title}</h3>
         {card.href ? (
-          <a href={card.href} className="font-display text-lg font-bold text-primary mt-1 block hover:underline">
-            {card.line}
-          </a>
+          <a href={card.href} className={`${card.title === "Phone" ? "font-sans italic font-normal whitespace-nowrap" : "font-display italic font-bold"} text-lg text-primary mt-1 block hover:underline`}>
+  {card.line}
+</a>
         ) : (
-          <p className="font-display text-lg font-bold text-primary mt-1">{card.line}</p>
+          <p className="font-display italic text-lg font-bold text-primary mt-1">{card.line}</p>
         )}
         <p className="text-xs text-muted-foreground font-body mt-1">{card.sub}</p>
       </motion.div>
@@ -417,15 +417,7 @@ const ContactCatalogPage = ({ path }: ContactCatalogPageProps) => {
           <div className="space-y-5">
             <WorkingHours />
             <MapSection />
-            <a
-              href="https://wa.me/919413087970"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-2xl border border-[#8b1a1a]/15 bg-white p-4 sm:p-5 hover:bg-primary/5 transition-colors min-h-[52px]"
-            >
-              <MessageCircle className="w-6 h-6 text-primary shrink-0" />
-              <span className="font-body font-semibold text-primary">Chat on WhatsApp</span>
-            </a>
+            
           </div>
         </div>
       )}

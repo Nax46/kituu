@@ -197,5 +197,4 @@ const BlogArticlePage = () => {
     </div>
   );
 };
-
 export default BlogArticlePage;

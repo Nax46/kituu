@@ -1,5 +1,5 @@
-
-import { Suspense } from "react";
+import RequireAdmin from "./RequireAdmin";
+import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import SiteLayout from "@/components/layout/SiteLayout";
 import PageCatalogSkeleton from "@/components/site/PageCatalogSkeleton";
@@ -17,12 +17,9 @@ import { PLACEHOLDER_ROUTES } from "./placeholderRoutes";
 import { SITE_PATH_ALIASES } from "@/lib/siteCatalogData";
 import { getPageMeta } from "@/config/pageRegistry";
 
-
 const PageFallback = () => <PageCatalogSkeleton />;
 
-const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
 const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
-
 const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));
 const AdminDashboardPage = lazy(() => import("@/pages/Admin/AdminDashboardPage"));
@@ -38,24 +35,12 @@ const AdminSettingsPage = lazy(() => import("@/pages/Admin/AdminSettingsPage"));
 
 const AppRoutes = () => (
   <Routes>
-    {/* PUBLIC MAIN ROUTES */}
+    {/* 🌟 HOME PAGE YAHAN HAI (SiteLayout ke bahar, taaki ye apna special design use kare) */}
     <Route path="/" element={<Index />} />
-    <Route path="/product/:id" element={<ProductPage />} />
-    <Route path="/category/:id" element={<CategoryPage />} />
-    <Route path="/search" element={<SearchResults />} />
-    <Route path="/account" element={<AccountPage />} />
-    <Route
-      path="/track/:orderId"
-      element={
-        <Suspense fallback={<PageFallback />}>
-          <TrackOrderPage />
-        </Suspense>
-      }
-    />
 
+    {/* ADMIN ROUTES */}
     <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
     <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />
-
     <Route
       path="/admin"
       element={
@@ -80,34 +65,29 @@ const AppRoutes = () => (
       <Route path="settings" element={<Suspense fallback={<PageFallback />}><AdminSettingsPage /></Suspense>} />
     </Route>
 
-    {/* SITE LAYOUT ROUTING (Header + Footer Persistent) */}
+    {/* 🌟 BAAKI SAARE PAGES YAHAN HAIN (SiteLayout ke andar, global footer inpe aayega) */}
     <Route element={<SiteLayout />}>
-      {/* Blog Directory Catalog */}
+      <Route path="/product/:id" element={<ProductPage />} />
+      <Route path="/category/:id" element={<CategoryPage />} />
+      <Route path="/search" element={<SearchResults />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="/track/:orderId" element={<Suspense fallback={<PageFallback />}><TrackOrderPage /></Suspense>} />
+      
       <Route path="/blog" element={<BlogPage />} />
-     
-      {/* Blog Studio Creator Workspace */}
       <Route path="/blog-studio" element={<BlogStudioPage />} />
-     
-      {/* Dynamic SEO-Friendly Blog Articles */}
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
-     
-      {/* Informational Pages */}
+      
       <Route path="/about" element={<PlaceholderPage meta={getPageMeta("/about")} />} />
       <Route path="/privacy-policy" element={<PlaceholderPage meta={getPageMeta("/privacy-policy")} />} />
       <Route path="/terms" element={<PlaceholderPage meta={getPageMeta("/terms")} />} />
-     
-      {/* Vastu Compliant Context Redirects */}
+      
       <Route path="/faq" element={<Navigate to="/contact/faq" replace />} />
       <Route path="/shipping" element={<Navigate to="/contact/support" replace />} />
 
-
-      {/* Dynamic Site Path Aliases Mapping */}
       {Object.entries(SITE_PATH_ALIASES).map(([alias, canonical]) => (
         <Route key={alias} path={alias} element={<Navigate to={canonical} replace />} />
       ))}
 
-
-      {/* Lazy Loaded Placeholder Modules */}
       {PLACEHOLDER_ROUTES.map(({ path, Component }) => (
         <Route
           key={path}
@@ -121,11 +101,8 @@ const AppRoutes = () => (
       ))}
     </Route>
 
-
-    {/* CATCH-ALL 404 FALLBACK */}
     <Route path="*" element={<NotFound />} />
   </Routes>
 );
-
 
 export default AppRoutes;

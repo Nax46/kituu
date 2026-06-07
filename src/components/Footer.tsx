@@ -1,77 +1,115 @@
-// import { MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Facebook, Instagram, MessageCircle, Twitter, Youtube } from "lucide-react";
+
+const companyLinks = [
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
+];
+
+const supportLinks = [
+  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/contact/faq" },
+  { label: "Shipping", href: "/contact/support" },
+];
+
+const social = [
+  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
+];
 
 const Footer = () => (
-  <footer className="bg-ink text-parchment pt-16 pb-8 px-4">
+  <footer className="bg-ink text-parchment pt-16 pb-8 px-4 sm:px-6 lg:px-8 border-t border-parchment/5">
     <div className="page-container">
-      <div className="grid md:grid-cols-5 gap-10 mb-12">
-        {/* Brand */}
-        <div className="md:col-span-2">
-          <img 
-            src="/ON_CANVAS_FULL_Logo-removebg-preview.png" 
-            alt="Canvas Logo" 
-            className="h-24 sm:h-32 w-auto object-contain mb-4 filter brightness-0 invert"
-          />
-          <p className="font-body text-sm text-sand/50 leading-relaxed max-w-xs mb-4">
-            Precision CNC & laser-cut temples and customized interior decor items like lamps. Crafted in Bundi, Rajasthan. Delivered across India.
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="lg:col-span-2 flex flex-col items-start gap-4">
+          
+          <button 
+            onClick={() => window.scrollTo(0, 0)}
+            className="flex items-center gap-4 min-w-0 text-left pb-6 pt-2"
+          >
+            {/* Pure White aur Bada Logo (Cropping ke baad perfectly scale hoga) */}
+            <img
+              src="/3-removebg-preview.png"
+              alt="OC Logo"
+              className="h-[56px] sm:h-[64px] w-auto object-contain shrink-0 brightness-0 invert" 
+            />
+            
+            {/* Sirf OnCanvas - Straight Font aur Pure White */}
+            <span className="text-3xl font-display font-bold not-italic text-white">
+              OnCanvas
+            </span>
+          </button>
+
+          <p className="font-body text-sm text-sand/50 leading-relaxed max-w-sm mb-4">
+            Premium handcrafted wooden art and decor. CNC precision meets traditional artistry from Bundi,
+            Rajasthan, delivered across India.
           </p>
-          {/* <a
+          <a
             href="https://wa.me/919413087970"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-body text-sm text-parchment border border-parchment/30 px-4 py-2 hover:bg-parchment/10 transition-colors"
+            className="inline-flex items-center gap-2 font-body text-sm text-parchment border border-parchment/30 px-4 py-2.5 rounded-lg hover:bg-parchment/10 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             Chat on WhatsApp
-          </a> */}
+          </a>
         </div>
 
-        {/* Links */}
-        {[
-          {
-            title: "Company",
-            links: [
-              { label: "About", to: "/about" },
-              { label: "Blog", to: "/blog" },
-              { label: "Privacy Policy", to: "/privacy-policy" },
-              { label: "Terms", to: "/terms" },
-            ],
-          },
-          {
-            title: "Customer Support",
-            links: [
-              { label: "Contact", to: "/contact" },
-              { label: "FAQ", to: "/contact/faq" },
-              { label: "Shipping", to: "/contact/support" },
-            ],
-          },
-          {
-            title: "Explore",
-            links: [
-              { label: "Categories", to: "/categories" },
-              { label: "Collections", to: "/collections" },
-              { label: "Custom Design", to: "/custom-design" },
-            ],
-          },
-        ].map((col) => (
-          <div key={col.title}>
-            <h4 className="font-body text-xs tracking-[0.2em] uppercase text-sand/60 mb-4">{col.title}</h4>
-            <ul className="space-y-2">
-              {col.links.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="font-body text-sm text-sand/70 hover:text-parchment transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <div>
+          <h4 className="font-body text-xs tracking-[0.2em] uppercase text-sand/60 mb-4">Company</h4>
+          <ul className="space-y-2.5">
+            {companyLinks.map((link) => (
+              <li key={link.label}>
+                <Link to={link.href} className="font-body text-sm text-sand/70 hover:text-parchment transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-body text-xs tracking-[0.2em] uppercase text-sand/60 mb-4">Customer Support</h4>
+          <ul className="space-y-2.5">
+            {supportLinks.map((link) => (
+              <li key={link.label}>
+                <Link to={link.href} className="font-body text-sm text-sand/70 hover:text-parchment transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-body text-xs tracking-[0.2em] uppercase text-sand/60 mb-4">Follow Us</h4>
+          <div className="flex gap-3">
+            {social.map(({ icon: Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="w-10 h-10 rounded-full border border-parchment/25 flex items-center justify-center text-sand/70 hover:bg-parchment/10 hover:text-parchment transition-all"
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
 
-      <div className="border-t border-parchment/10 pt-6">
-        <p className="font-body text-xs text-sand/40 text-center">
-          © 2026 OnCanvas by Sunil Jangid. All rights reserved. Made with precision in Bundi, Rajasthan.
+      <div className="border-t border-parchment/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="font-body text-xs text-sand/40 text-center sm:text-left">
+          © {new Date().getFullYear()} OnCanvas by Aryans Art. All rights reserved. Crafted in Bundi, Rajasthan.
+        </p>
+        <p className="font-body text-[10px] sm:text-[11px] tracking-[0.2em] text-sand/40 uppercase">
+          WOOD &middot; EMOTION &middot; PRECISION
         </p>
       </div>
     </div>

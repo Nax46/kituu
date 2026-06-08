@@ -1,4 +1,5 @@
 import RequireAdmin from "./RequireAdmin";
+import RequireAuth from "./RequireAuth";
 import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import SiteLayout from "@/components/layout/SiteLayout";
@@ -16,11 +17,13 @@ import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import { PLACEHOLDER_ROUTES } from "./placeholderRoutes";
 import { SITE_PATH_ALIASES } from "@/lib/siteCatalogData";
 import { getPageMeta } from "@/config/pageRegistry";
+import { MyOrdersRedirect, OrderDetailRedirect, OrderTrackingRedirect } from "./orderRedirects";
 
 const PageFallback = () => <PageCatalogSkeleton />;
 
 const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
 const VerifyOtpPage = lazy(() => import("@/pages/VerifyOtpPage"));
+const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
 
 const AdminLoginPage = lazy(() => import("@/pages/Admin/AdminLoginPage"));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout"));

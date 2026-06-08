@@ -61,7 +61,7 @@ export const HOME_LINKS: NavLeaf[] = [
 
 export const CATEGORY_GROUPS: NavGroup[] = [
   {
-    label: "Home DIY",
+    label: "Home Decor",
     path: category("home-diy"),
     description: "Creative kits, wall-mount projects, and decor for your home",
     children: [

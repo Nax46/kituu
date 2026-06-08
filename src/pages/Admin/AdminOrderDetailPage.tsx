@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FileText, Loader2, Package, Printer } from "lucide-react";
 import { toast } from "sonner";
+import { fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
+import {
 import { cancelAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
 import {
   downloadAdminInvoice,
@@ -19,6 +21,11 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
+  ADMIN_TEXT_LABEL,
+  ORDER_STATUSES,
+} from "@/lib/adminUi";
+  ADMIN_LABEL,
   ADMIN_TEXT_LABEL,
   ORDER_STATUSES,
   resolveMediaUrl,
@@ -107,16 +114,24 @@ export default function AdminOrderDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
 
+  if (!order) return <p className="text-red-600 font-body">Order not found</p>;
   if (!order) return <p className="text-destructive">Order not found</p>;
 
   const shipping = (order.shippingAddress || {}) as Record<string, string>;
   const items = (order.items || []) as Array<Record<string, unknown>>;
-  const timeline = (order.timeline || []) as Array<{ status: string; atISO: string; note?: string }>;
+  const timeline = (order.timeline || order.statusHistory || []) as Array<{
+    status: string;
+    atISO?: string;
+    at?: string;
+    note?: string;
+    label?: string;
+  }>;
   const user = order.userId as Record<string, string> | undefined;
   const orderStatus = String(order.status);
   const canCancel = !NON_CANCEL_ADMIN.has(orderStatus);
@@ -137,6 +152,24 @@ export default function AdminOrderDetailPage() {
 
   return (
     <div className="space-y-4 max-w-4xl">
+      <Link to="/admin/orders" className="text-sm text-[#8b1a1a] hover:underline font-body">
+        ← Back to orders
+      </Link>
+      <h1 className={ADMIN_HEADING}>Order {String(order.orderNumber || order.orderId || id)}</h1>
+
+      <div className={`${ADMIN_CARD} grid gap-4 sm:grid-cols-2`}>
+        <div>
+          <p className={ADMIN_TEXT_LABEL}>Customer</p>
+          <p className="text-[#4A2511] mt-1 font-medium">{shipping.name || user?.name}</p>
+          <p className="text-sm text-muted-foreground">{user?.email}</p>
+          <p className="text-sm text-muted-foreground">{shipping.mobile || shipping.phone}</p>
+        </div>
+        <div>
+          <p className={ADMIN_TEXT_LABEL}>Payment</p>
+          <p className="text-[#4A2511] mt-1 capitalize font-medium">
+            {String(order.paymentMethod)} · {String(order.paymentStatus)}
+          </p>
+          <p className="text-lg text-[#8b1a1a] font-semibold mt-1">
       <Link to="/admin/orders" className="text-sm text-primary hover:underline">
         ← Back to orders
       </Link>
@@ -186,6 +219,9 @@ export default function AdminOrderDetailPage() {
       </div>
 
       <div className={ADMIN_CARD}>
+        <p className={`${ADMIN_TEXT_LABEL} mb-2`}>Shipping address</p>
+        <p className="text-sm text-[#4A2511] font-body">
+        <p className={`${ADMIN_LABEL} uppercase mb-2 tracking-wider`}>Shipping address</p>
         <p className={`${ADMIN_TEXT_LABEL} uppercase mb-2 tracking-wider`}>Shipping address</p>
         <p className="text-sm text-foreground font-body">
           {shipping.address}, {shipping.city}, {shipping.state} {shipping.pincode}
@@ -193,6 +229,14 @@ export default function AdminOrderDetailPage() {
       </div>
 
       <div className={ADMIN_CARD}>
+        <p className="font-semibold text-[#4A2511] mb-3">Items</p>
+        <div className="space-y-2">
+          {items.map((it, i) => (
+            <div key={i} className="flex justify-between text-sm border-b border-[#8b1a1a]/10 pb-2 text-[#4A2511]">
+              <span>
+                {String(it.name)} × {Number(it.quantity)}
+              </span>
+              <span className="text-[#8b1a1a] font-medium">₹{Number(it.price).toLocaleString("en-IN")}</span>
         <p className="font-semibold text-foreground mb-3">Products</p>
         <div className="space-y-3">
           {items.map((it, i) => (
@@ -224,6 +268,9 @@ export default function AdminOrderDetailPage() {
       </div>
 
       <div className={ADMIN_CARD}>
+        <p className="font-semibold text-[#4A2511] mb-3">Update status</p>
+        <div className="flex flex-wrap gap-2">
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className={ADMIN_INPUT}>
         <p className="font-semibold text-foreground mb-4">Order timeline</p>
         <ol className="space-y-3">
           {TIMELINE_STEPS.map((step, index) => {
@@ -391,6 +438,22 @@ export default function AdminOrderDetailPage() {
         </div>
       </div>
 
+      <div className={ADMIN_CARD}>
+        <p className="font-semibold text-[#4A2511] mb-3">Timeline</p>
+        <div className="space-y-2">
+          {timeline.map((ev, i) => (
+            <div key={i} className="text-sm text-muted-foreground font-body">
+              <span className="text-[#4A2511] font-medium capitalize">
+                {(ev.label || ev.status).replace(/_/g, " ")}
+              </span>
+              {" · "}
+              {new Date(ev.atISO || ev.at || "").toLocaleString("en-IN")}
+              {ev.note ? ` — ${ev.note}` : ""}
+            </div>
+          ))}
+          {timeline.length === 0 ? <p className="text-muted-foreground text-sm">No timeline entries</p> : null}
+        </div>
+      </div>
       <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <DialogContent className="bg-card border-border text-foreground">
           <DialogHeader>

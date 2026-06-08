@@ -22,16 +22,28 @@ const social = [
 ];
 
 const HomeFooter = () => (
-  <footer className="bg-ink text-parchment pt-16 pb-8 px-4 sm:px-6 lg:px-8">
+  <footer className="bg-ink text-parchment pt-16 pb-8 px-4 sm:px-6 lg:px-8 border-t border-parchment/5">
     <div className="page-container">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
-        <div className="lg:col-span-2">
-          <img
-            src="/ON_CANVAS_FULL_Logo-removebg-preview.png"
-            alt="OnCanvas"
-            className="h-20 sm:h-28 w-auto object-contain mb-4 filter brightness-0 invert"
-          />
-          <p className="font-body text-sm text-sand/50 leading-relaxed max-w-sm mb-6">
+        <div className="lg:col-span-2 flex flex-col items-start gap-4">
+          
+          {/* YAHAN CHANGE HAI: Header size OC (White) + OnCanvas Straight Font (White) */}
+          <button 
+            onClick={() => window.scrollTo(0, 0)}
+            className="flex items-center gap-4 min-w-0 text-left pb-6 pt-2"
+          >
+            <img
+              src="/3-removebg-preview.png"
+              alt="OC Logo"
+              className="h-[56px] w-auto object-contain shrink-0 brightness-0 invert" 
+            />
+            
+            <span className="text-3xl font-display font-bold not-italic text-white">
+              OnCanvas
+            </span>
+          </button>
+
+          <p className="font-body text-sm text-sand/50 leading-relaxed max-w-sm mb-4">
             Premium handcrafted wooden art and decor. CNC precision meets traditional artistry from Bundi,
             Rajasthan, delivered across India.
           </p>
@@ -95,8 +107,8 @@ const HomeFooter = () => (
         <p className="font-body text-xs text-sand/40 text-center sm:text-left">
           © {new Date().getFullYear()} OnCanvas by Aryans Art. All rights reserved. Crafted in Bundi, Rajasthan.
         </p>
-        <p className="font-body text-[10px] text-sand/35 tracking-wider uppercase">
-          Wood · Emotion · Precision
+        <p className="font-body text-[10px] sm:text-[11px] tracking-[0.2em] text-sand/40 uppercase">
+          WOOD &middot; EMOTION &middot; PRECISION
         </p>
       </div>
     </div>
@@ -104,4 +116,3 @@ const HomeFooter = () => (
 );
 
 export default HomeFooter;
-

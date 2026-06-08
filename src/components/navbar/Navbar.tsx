@@ -22,8 +22,8 @@ const Navbar = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setSearchOpen(false);
-  }, [location.pathname]);
+    searchOpen && setSearchOpen(false);
+  }, [location.pathname, location.search]);
 
   /* Shadow only on scroll, background never changes */
   useEffect(() => {
@@ -70,20 +70,24 @@ const Navbar = () => {
       >
         <div className="page-container overflow-visible">
           <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0 overflow-visible">
+            {/* Logo and HTML Text Section */}
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0 group text-left"
+              className="flex items-center gap-2 sm:gap-4 shrink min-w-0 group text-left pl-1 sm:pl-2"
               aria-label="OnCanvas home"
             >
+              {/* Scaled Up Logo with Increased Downward Shift for Crafting Text Alignment */}
               <img
-                src="/ON_CANVAS_Logo-removebg-preview.png"
-                alt=""
-                className="h-9 sm:h-11 w-auto object-contain brightness-110 shrink-0"
+                src="/ON CANVAS FULL Logo - Copy.png"
+                alt="OnCanvas Logo"
+                className="h-12 sm:h-16 w-auto object-contain shrink-0 mix-blend-multiply scale-[2.5] sm:scale-[3.2] origin-center mr-1 sm:mr-3 translate-y-[10px] sm:translate-y-[16px]"
               />
-              <div className="flex flex-col min-w-0">
+              
+              {/* Premium HTML Text */}
+              <div className="flex flex-col min-w-0 justify-center">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-base sm:text-2xl font-display font-bold italic leading-none text-[#7E1E1E] group-hover:text-[#5D1616] transition-colors duration-200 truncate">
+                  <span className="text-base sm:text-2xl font-display font-bold not-italic leading-none text-[#7E1E1E] group-hover:text-[#5D1616] transition-colors duration-200 truncate">
                     OnCanvas
                   </span>
                   <span className="font-body text-[10px] hidden xl:inline text-[#4A2511]/60">

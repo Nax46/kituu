@@ -193,10 +193,6 @@ const BlogArticlePage = () => {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
-  {relatedProducts.map((product, index) => (
-    <ProductCard key={product.id || index} product={product} />
-  ))}
-</div>
       </section>
     </div>
   );

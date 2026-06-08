@@ -21,9 +21,6 @@ import {
   ADMIN_SUBHEADING,
   formatAdminError,
 } from "@/lib/adminUi";
-  ADMIN_SUBHEADING,
-  formatAdminError,
-} from "@/lib/adminUi";
 
 type ChartPoint = { month: string; value: number };
 type TopProduct = { id: number; name: string; units: number; revenue: number };
@@ -103,7 +100,6 @@ export default function AdminDashboardPage() {
     return (
       <div className="flex justify-center py-20">
         <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -120,7 +116,6 @@ export default function AdminDashboardPage() {
             {dbConnected === false ? "Database unavailable" : "Could not load dashboard"}
           </p>
           <p className="text-sm text-amber-800/80 mt-2 font-body">{error}</p>
-          <p className="text-sm text-muted-foreground mt-2 font-body">{error}</p>
           <button
             type="button"
             onClick={() => void load()}
@@ -167,7 +162,6 @@ export default function AdminDashboardPage() {
             ) : null}
           </p>
         </div>
-        <button type="button" onClick={() => void load()} className="text-sm text-[#8b1a1a] hover:underline inline-flex items-center gap-1 font-body">
         <button
           type="button"
           onClick={() => void load()}
@@ -188,11 +182,7 @@ export default function AdminDashboardPage() {
             >
               <div className="flex items-center justify-between">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground font-body">{card.title}</p>
-                <Icon className="w-4 h-4 text-[#8b1a1a]/70 group-hover:text-[#8b1a1a] transition-colors" />
-              </div>
-              <p className="mt-2 font-display text-2xl text-[#4A2511]">{card.value}</p>
-              <p className="mt-1 text-xs text-[#8b1a1a] font-body inline-flex items-center gap-1">
-                <Icon className="w-4 h-4 text-primary group-hover:text-primary/80 transition-colors" />
+                <Icon className="w-4 h-4 text-primary/70 group-hover:text-primary transition-colors" />
               </div>
               <p className="mt-2 font-display text-2xl text-foreground">{card.value}</p>
               <p className="mt-1 text-xs text-emerald-700 font-body inline-flex items-center gap-1">

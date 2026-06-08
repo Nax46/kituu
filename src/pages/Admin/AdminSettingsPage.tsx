@@ -8,7 +8,6 @@ import {
   ADMIN_HEADING,
   ADMIN_INPUT,
   ADMIN_LOADER,
-  ADMIN_TEXT_LABEL,
   ADMIN_LABEL,
   formatAdminError,
 } from "@/lib/adminUi";
@@ -86,7 +85,6 @@ export default function AdminSettingsPage() {
     return (
       <div className="flex justify-center py-20">
         <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -94,7 +92,6 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-4 max-w-2xl">
       <h1 className={ADMIN_HEADING}>Store settings</h1>
-      {error ? <p className="text-sm text-red-600 font-body">{error}</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <form onSubmit={submit} className={`${ADMIN_CARD} space-y-4`}>
         <label className="block sm:col-span-2">
@@ -115,7 +112,6 @@ export default function AdminSettingsPage() {
           ["gstPercent", "GST %"],
         ].map(([key, label]) => (
           <label key={key} className="block">
-            <span className={ADMIN_TEXT_LABEL}>{label}</span>
             <span className={ADMIN_LABEL}>{label}</span>
             <input
               value={form[key as keyof typeof form]}
@@ -124,10 +120,6 @@ export default function AdminSettingsPage() {
             />
           </label>
         ))}
-        <p className="text-sm font-semibold text-[#4A2511] pt-2 font-body">Social links</p>
-        {(["facebook", "instagram", "twitter", "youtube"] as const).map((key) => (
-          <label key={key} className="block">
-            <span className={`${ADMIN_TEXT_LABEL} capitalize`}>{key}</span>
         <p className="text-sm font-semibold text-foreground pt-2">Social links</p>
         {(["facebook", "instagram", "twitter", "youtube"] as const).map((key) => (
           <label key={key} className="block">
@@ -142,7 +134,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60`}
+          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60 flex items-center justify-center gap-2`}
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           Save settings

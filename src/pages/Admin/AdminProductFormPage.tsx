@@ -13,6 +13,9 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
+  ADMIN_SUBHEADING,
+  ADMIN_TEXT_LABEL,
   ADMIN_LABEL,
   ADMIN_SUBHEADING,
   resolveMediaUrl,
@@ -168,6 +171,7 @@ export default function AdminProductFormPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -179,6 +183,7 @@ export default function AdminProductFormPage() {
     <div className="space-y-4 max-w-3xl">
       <div className="flex items-center justify-between gap-3">
         <h1 className={ADMIN_HEADING}>{isEdit ? "Edit product" : "New product"}</h1>
+        <Link to="/admin/products" className="text-sm text-[#8b1a1a] hover:underline font-body">
         <Link to="/admin/products" className="text-sm text-primary hover:underline">
           Back to list
         </Link>
@@ -187,6 +192,11 @@ export default function AdminProductFormPage() {
       <form onSubmit={submit} className={`${ADMIN_CARD} space-y-4`}>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block sm:col-span-2">
+            <span className={ADMIN_TEXT_LABEL}>Name *</span>
+            <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+          </label>
+          <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>Category slug *</span>
             <span className={ADMIN_LABEL}>Name *</span>
             <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
@@ -202,6 +212,7 @@ export default function AdminProductFormPage() {
             <p className={ADMIN_SUBHEADING}>Must match storefront category path (e.g. /categories/lamps)</p>
           </label>
           <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>Subcategory slug</span>
             <span className={ADMIN_LABEL}>Subcategory slug</span>
             <input
               value={form.subcategory}
@@ -211,6 +222,19 @@ export default function AdminProductFormPage() {
             />
           </label>
           <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>Price *</span>
+            <input required type="number" min={0} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+          </label>
+          <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>Sale price</span>
+            <input type="number" min={0} value={form.salePrice} onChange={(e) => setForm({ ...form, salePrice: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+          </label>
+          <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>Stock</span>
+            <input type="number" min={0} value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+          </label>
+          <label className="block">
+            <span className={ADMIN_TEXT_LABEL}>SKU</span>
             <span className={ADMIN_LABEL}>Price *</span>
             <input required type="number" min={0} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
           </label>
@@ -229,6 +253,19 @@ export default function AdminProductFormPage() {
         </div>
 
         <label className="block">
+          <span className={ADMIN_TEXT_LABEL}>Short description</span>
+          <input value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+        </label>
+        <label className="block">
+          <span className={ADMIN_TEXT_LABEL}>Description</span>
+          <textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={`${ADMIN_INPUT} mt-1 min-h-[100px]`} />
+        </label>
+        <label className="block">
+          <span className={ADMIN_TEXT_LABEL}>Tags (comma separated)</span>
+          <input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
+        </label>
+
+        <div className="flex flex-wrap gap-4 text-sm text-[#4A2511] font-body">
           <span className={ADMIN_LABEL}>Short description</span>
           <input value={form.shortDescription} onChange={(e) => setForm({ ...form, shortDescription: e.target.value })} className={`${ADMIN_INPUT} mt-1`} />
         </label>
@@ -251,6 +288,19 @@ export default function AdminProductFormPage() {
         </div>
 
         <div>
+          <p className={`${ADMIN_TEXT_LABEL} mb-2`}>Main image</p>
+          {form.image ? (
+            <img src={resolveMediaUrl(form.image)} alt="" className="h-32 rounded-lg object-cover mb-2" />
+          ) : null}
+          <input type="file" accept="image/*" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
+        </div>
+
+        <div>
+          <p className={`${ADMIN_TEXT_LABEL} mb-2`}>Gallery</p>
+          <div className="flex flex-wrap gap-2 mb-2">
+            {form.galleryImages.map((url) => (
+              <img key={url} src={resolveMediaUrl(url)} alt="" className="h-16 w-16 object-cover rounded" />
+            ))}
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className={ADMIN_LABEL}>Product images</p>
             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -322,6 +372,8 @@ export default function AdminProductFormPage() {
 
         <button
           type="submit"
+          disabled={saving || uploading}
+          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60`}
           disabled={saving || uploadingSlot !== null}
           className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60 inline-flex items-center gap-2`}
         >

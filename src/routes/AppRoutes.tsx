@@ -1,4 +1,5 @@
-import { Suspense, lazy } from "react";
+import RequireAdmin from "./RequireAdmin";
+import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import SiteLayout from "@/components/layout/SiteLayout";
 import PageCatalogSkeleton from "@/components/site/PageCatalogSkeleton";
@@ -15,13 +16,9 @@ import PlaceholderPage from "@/components/layout/PlaceholderPage";
 import { PLACEHOLDER_ROUTES } from "./placeholderRoutes";
 import { SITE_PATH_ALIASES } from "@/lib/siteCatalogData";
 import { getPageMeta } from "@/config/pageRegistry";
-import RequireAuth from "@/routes/RequireAuth";
-import RequireAdmin from "@/routes/RequireAdmin";
-import { MyOrdersRedirect, OrderDetailRedirect, OrderTrackingRedirect } from "@/routes/orderRedirects";
 
 const PageFallback = () => <PageCatalogSkeleton />;
 
-const OrderSuccessPage = lazy(() => import("@/pages/Orders/OrderSuccessPage"));
 const TrackOrderPage = lazy(() => import("@/pages/TrackOrderPage"));
 const VerifyOtpPage = lazy(() => import("@/pages/VerifyOtpPage"));
 
@@ -40,8 +37,10 @@ const AdminSettingsPage = lazy(() => import("@/pages/Admin/AdminSettingsPage"));
 
 const AppRoutes = () => (
   <Routes>
+    {/* 🌟 HOME PAGE YAHAN HAI (SiteLayout ke bahar, taaki ye apna special design use kare) */}
     <Route path="/" element={<Index />} />
 
+    {/* ADMIN ROUTES */}
     <Route path="/product/:id" element={<ProductPage />} />
     <Route path="/products" element={<Navigate to="/categories" replace />} />
     <Route path="/category/*" element={<CategoryPage />} />
@@ -66,7 +65,6 @@ const AppRoutes = () => (
 
     <Route path="/admin-login" element={<Suspense fallback={<PageFallback />}><AdminLoginPage /></Suspense>} />
     <Route path="/admin/login" element={<Navigate to="/admin-login" replace />} />
-
     <Route
       path="/admin"
       element={
@@ -91,13 +89,22 @@ const AppRoutes = () => (
       <Route path="settings" element={<Suspense fallback={<PageFallback />}><AdminSettingsPage /></Suspense>} />
     </Route>
 
+    {/* 🌟 BAAKI SAARE PAGES YAHAN HAIN (SiteLayout ke andar, global footer inpe aayega) */}
     <Route element={<SiteLayout />}>
+      <Route path="/product/:id" element={<ProductPage />} />
+      <Route path="/category/:id" element={<CategoryPage />} />
+      <Route path="/search" element={<SearchResults />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="/track/:orderId" element={<Suspense fallback={<PageFallback />}><TrackOrderPage /></Suspense>} />
+      
       <Route path="/blog" element={<BlogPage />} />
       <Route path="/blog-studio" element={<BlogStudioPage />} />
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
+      
       <Route path="/about" element={<PlaceholderPage meta={getPageMeta("/about")} />} />
       <Route path="/privacy-policy" element={<PlaceholderPage meta={getPageMeta("/privacy-policy")} />} />
       <Route path="/terms" element={<PlaceholderPage meta={getPageMeta("/terms")} />} />
+      
       <Route path="/faq" element={<Navigate to="/contact/faq" replace />} />
       <Route path="/shipping" element={<Navigate to="/contact/support" replace />} />
 

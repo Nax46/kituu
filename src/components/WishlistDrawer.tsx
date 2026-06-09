@@ -49,6 +49,12 @@ const WishlistDrawer = () => {
     }
   };
 
+  const handleDeleteList = async (collectionId: string, name: string) => {
+    const confirmed = window.confirm(`Delete "${name}" wishlist? Saved items in this list will be removed.`);
+    if (!confirmed) return;
+    await deleteCollection(collectionId);
+  };
+
   const handleMoveToCart = (item: (typeof items)[0]) => {
     addToCart({
       id: item.productId,
@@ -95,24 +101,39 @@ const WishlistDrawer = () => {
           </div>
 
           {/* Collection tabs */}
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1">
-            {collections.map((col) => (
-              <button
-                key={col._id}
-                onClick={() => setActiveCollectionId(col._id)}
-                className={cn(
-                  "flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-body font-medium transition-all duration-200 border",
-                  activeCollectionId === col._id
-                    ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                    : "bg-card text-muted-foreground border-border/60 hover:border-primary/30 hover:text-foreground"
-                )}
-              >
-                {col.name}
-                {col.items.length > 0 && (
-                  <span className="ml-1.5 opacity-70">({col.items.length})</span>
-                )}
-              </button>
-            ))}
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1 items-center">
+            {collections.map((col) => {
+              const isActive = activeCollectionId === col._id;
+              return (
+                <div key={col._id} className="flex items-center flex-shrink-0 gap-0.5">
+                  <button
+                    onClick={() => setActiveCollectionId(col._id)}
+                    className={cn(
+                      "px-3.5 py-1.5 rounded-full text-xs font-body font-medium transition-all duration-200 border",
+                      isActive
+                        ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                        : "bg-card text-muted-foreground border-border/60 hover:border-primary/30 hover:text-foreground",
+                    )}
+                  >
+                    {col.name}
+                    {col.items.length > 0 && (
+                      <span className="ml-1.5 opacity-70">({col.items.length})</span>
+                    )}
+                  </button>
+                  {!col.isDefault && isActive ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteList(col._id, col.name)}
+                      className="p-1.5 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                      aria-label={`Delete ${col.name} wishlist`}
+                      title={`Delete ${col.name}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  ) : null}
+                </div>
+              );
+            })}
             <button
               onClick={() => setShowNewList(true)}
               className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-body font-medium border border-dashed border-primary/40 text-primary hover:bg-primary/5 transition-all flex items-center gap-1"
@@ -228,16 +249,18 @@ const WishlistDrawer = () => {
         </div>
 
         {/* Footer */}
-        {items.length > 0 && (
-          <div className="border-t border-border/50 px-6 py-4 bg-gradient-to-t from-primary/[0.02] to-transparent">
-            {!activeCollection?.isDefault && activeCollection && (
-              <button
-                onClick={() => deleteCollection(activeCollection._id)}
-                className="w-full mb-3 py-2 text-xs font-body text-muted-foreground hover:text-destructive transition-colors"
-              >
-                Delete "{activeCollection.name}" wishlist
-              </button>
-            )}
+        <div className="border-t border-border/50 px-6 py-4 bg-gradient-to-t from-primary/[0.02] to-transparent">
+          {!activeCollection?.isDefault && activeCollection && (
+            <button
+              type="button"
+              onClick={() => void handleDeleteList(activeCollection._id, activeCollection.name)}
+              className="w-full mb-3 py-2 inline-flex items-center justify-center gap-1.5 text-xs font-body text-muted-foreground hover:text-destructive transition-colors"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Delete "{activeCollection.name}" wishlist
+            </button>
+          )}
+          {items.length > 0 ? (
             <button
               onClick={() => {
                 setIsOpen(false);
@@ -247,8 +270,18 @@ const WishlistDrawer = () => {
             >
               Continue Shopping
             </button>
-          </div>
-        )}
+          ) : (
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                navigate("/#arrivals");
+              }}
+              className="w-full py-3 border border-primary/20 text-primary rounded-xl font-body text-sm font-medium hover:bg-primary/5 transition-colors"
+            >
+              Explore Products
+            </button>
+          )}
+        </div>
       </div>
     </div>,
     document.body,

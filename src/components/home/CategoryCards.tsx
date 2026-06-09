@@ -49,7 +49,7 @@ const CategoryCards = () => (
               </div>
 
               <div
-                className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#A12A2A] text-white transition-all duration-300 group-hover:scale-110 sm:bottom-5 sm:right-5 sm:h-11 sm:w-11 md:bottom-6 md:right-6 md:h-12 md:w-12"
+                className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-2xl bg-[#A12A2A] text-white transition-all duration-300 group-hover:scale-110 sm:bottom-5 sm:right-5 sm:h-11 sm:w-11 md:bottom-6 md:right-6 md:h-12 md:w-12"
                 aria-hidden
               >
                 <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" />

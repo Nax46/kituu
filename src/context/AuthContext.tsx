@@ -342,6 +342,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (result.requiresVerification && result.data?.email) {
         toast.success("Verification code sent to your email");
+        window.location.assign(`/verify-otp?email=${encodeURIComponent(result.data.email)}`);
         return;
       }
 

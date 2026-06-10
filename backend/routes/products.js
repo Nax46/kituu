@@ -79,9 +79,19 @@ router.get("/", async (req, res) => {
     if (req.query.bestSeller === "true") filter.isBestSeller = true;
 
     const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
+    const data = products
+      .map((p) => {
+        try {
+          return toPublicProduct(p);
+        } catch (mapErr) {
+          console.error("[products] serialize failed", p._id, p.slug, mapErr);
+          return null;
+        }
+      })
+      .filter(Boolean);
     return res.json({
       success: true,
-      data: products.map((p) => toPublicProduct(p)),
+      data,
     });
   } catch (error) {
     console.error("Products list error:", error);

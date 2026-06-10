@@ -7,7 +7,6 @@ import {
   ADMIN_BTN_PRIMARY,
   ADMIN_CARD,
   ADMIN_INPUT,
-  ADMIN_SHELL,
 } from "@/lib/adminUi";
 import FixedSiteHeader from "@/components/layout/FixedSiteHeader";
 import HeaderSpacer from "@/components/layout/HeaderSpacer";
@@ -44,7 +43,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className={ADMIN_SHELL}>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <FixedSiteHeader />
       <HeaderSpacer />
 

@@ -4,6 +4,7 @@ import User from '../models/User';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
 import connectDB from '../lib/db';
 import { mapEmailErrorStatus } from '../lib/resend';
+import { findUserByLoginId, logLoginDebug, parseLoginIdentifier } from '../lib/authLogin';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'canvas_aryan_art_secret_2024_secure';
@@ -30,7 +31,9 @@ function normalizeSignupFields(body: Record<string, unknown>) {
   const mobileNumber = String(mobileRaw).replace(/\D/g, '').slice(-10) || undefined;
   const emailRaw = String(body.email || '').trim().toLowerCase();
   const email = emailRaw || undefined;
-  return { name, password, mobileNumber, email };
+  const usernameRaw = String(body.username || '').trim().toLowerCase();
+  const username = usernameRaw || undefined;
+  return { name, password, mobileNumber, email, username };
 }
 
 function duplicateKeyMessage(error: { keyPattern?: Record<string, unknown> }): string {
@@ -41,6 +44,9 @@ function duplicateKeyMessage(error: { keyPattern?: Record<string, unknown> }): s
   if (keys.includes('email')) {
     return 'Email already registered';
   }
+  if (keys.includes('username')) {
+    return 'Username already taken';
+  }
   return 'Account already exists with these details';
 }
 
@@ -48,7 +54,7 @@ function validateSignupInput(
   fields: ReturnType<typeof normalizeSignupFields>,
   options: { requireEmail?: boolean } = {},
 ) {
-  const { name, password, mobileNumber, email } = fields;
+  const { name, password, mobileNumber, email, username } = fields;
 
   if (!name || !password) {
     return { ok: false as const, status: 400, message: 'Name and password are required' };
@@ -82,7 +88,7 @@ function validateSignupInput(
     return { ok: false as const, status: 400, message: 'Password must be at least 8 characters' };
   }
 
-  return { ok: true as const, fields: { name, password, mobileNumber, email } };
+  return { ok: true as const, fields: { name, password, mobileNumber, email, username } };
 }
 
 // @route POST /api/auth/send-otp
@@ -102,10 +108,12 @@ router.post('/send-otp', async (req: Request, res: Response) => {
       return res.status(validation.status).json({ success: false, message: validation.message });
     }
 
-    const { name, password, mobileNumber, email } = validation.fields;
+    const { name, password, mobileNumber, email, username } = validation.fields;
 
     if (mobileNumber) {
-      const existingMobile = await User.findOne({ mobileNumber });
+      const existingMobile = await User.findOne({
+        $or: [{ mobileNumber }, { phone: mobileNumber }],
+      });
       if (existingMobile) {
         return res.status(409).json({ success: false, message: 'Mobile number already registered' });
       }
@@ -113,11 +121,15 @@ router.post('/send-otp', async (req: Request, res: Response) => {
 
     const existingEmail = await User.findOne({ email });
     if (existingEmail) {
-      return res.status(409).json({ success: false, message: 'Email already registered' });
+      return res.status(409).json({
+        success: false,
+        code: 'ALREADY_REGISTERED',
+        message: 'Email already registered. Please log in with your email and password.',
+      });
     }
 
     const { createSignupOtp } = await import('../services/otpService');
-    const otpResult = await createSignupOtp({ name, email: email!, password, mobileNumber });
+    const otpResult = await createSignupOtp({ name, email: email!, password, mobileNumber, username });
 
     return res.status(201).json({
       success: true,
@@ -149,10 +161,12 @@ router.post('/signup', async (req: Request, res: Response) => {
       return res.status(validation.status).json({ success: false, message: validation.message });
     }
 
-    const { name, password, mobileNumber, email } = validation.fields;
+    const { name, password, mobileNumber, email, username } = validation.fields;
 
     if (mobileNumber) {
-      const existingMobile = await User.findOne({ mobileNumber });
+      const existingMobile = await User.findOne({
+        $or: [{ mobileNumber }, { phone: mobileNumber }],
+      });
       if (existingMobile) {
         return res.status(409).json({ success: false, message: "Mobile number already registered" });
       }
@@ -161,11 +175,15 @@ router.post('/signup', async (req: Request, res: Response) => {
     if (email) {
       const existingEmail = await User.findOne({ email });
       if (existingEmail) {
-        return res.status(409).json({ success: false, message: "Email already registered" });
+        return res.status(409).json({
+          success: false,
+          code: 'ALREADY_REGISTERED',
+          message: 'Email already registered. Please log in with your email and password.',
+        });
       }
 
       const { createSignupOtp } = await import('../services/otpService');
-      const otpResult = await createSignupOtp({ name, email, password, mobileNumber });
+      const otpResult = await createSignupOtp({ name, email, password, mobileNumber, username });
       return res.status(201).json({
         success: true,
         requiresVerification: true,
@@ -177,7 +195,8 @@ router.post('/signup', async (req: Request, res: Response) => {
     const user = new User({
       name,
       password,
-      ...(mobileNumber ? { mobileNumber } : {}),
+      ...(mobileNumber ? { mobileNumber, phone: mobileNumber } : {}),
+      ...(username ? { username } : {}),
       emailVerified: true,
       verifiedAt: new Date(),
     });
@@ -229,23 +248,71 @@ router.post('/login', async (req: Request, res: Response) => {
     }
     
     let { loginId, mobileNumber: mNum, password: pWord } = req.body;
-    const loginIdentifier = (loginId || mNum || '').trim();
-    const password = (pWord || '').trim();
+    const loginIdentifier = String(loginId || mNum || '').trim();
+    const password = String(pWord || '').trim();
+    const parsed = parseLoginIdentifier(loginIdentifier);
 
     if (!loginIdentifier || !password) {
-      return res.status(400).json({ success: false, message: "Please provide mobile/email and password" });
+      return res.status(400).json({
+        success: false,
+        code: 'MISSING_CREDENTIALS',
+        message: 'Please provide email, username, mobile, and password',
+      });
     }
 
-    const user = loginIdentifier.includes('@')
-      ? await User.findOne({ email: loginIdentifier.toLowerCase() }).select('+password')
-      : await User.findOne({ mobileNumber: loginIdentifier.replace(/\D/g, '').slice(-10) }).select('+password');
+    if (!parsed) {
+      return res.status(400).json({
+        success: false,
+        code: 'INVALID_LOGIN_ID',
+        message: 'Enter a valid email, username, or 10-digit mobile number',
+      });
+    }
+
+    const user = await findUserByLoginId(loginIdentifier);
+    const storedHash = user?.password;
+    const hashExists = Boolean(storedHash);
+    const hashIsBcrypt = Boolean(storedHash && /^\$2[aby]\$\d{2}\$/.test(storedHash));
+
+    logLoginDebug({
+      identifierReceived: loginIdentifier,
+      emailReceived: parsed.kind === 'email' ? parsed.value : undefined,
+      usernameReceived: parsed.kind === 'username' ? parsed.value : undefined,
+      mobileReceived: parsed.kind === 'mobile' ? parsed.value : undefined,
+      loginKind: parsed.kind,
+      userFound: Boolean(user),
+      matchedUserId: user ? String(user._id) : undefined,
+      userRole: user?.role,
+      storedPasswordHashExists: hashExists,
+      storedPasswordIsBcrypt: hashIsBcrypt,
+    });
+
     if (!user) {
-      return res.status(401).json({ success: false, message: "Invalid credentials" });
+      return res.status(401).json({
+        success: false,
+        code: 'USER_NOT_FOUND',
+        message: 'No account found with this email, username, or mobile number',
+      });
     }
 
     const isMatch = await user.comparePassword(password);
+
+    logLoginDebug({
+      identifierReceived: loginIdentifier,
+      emailReceived: user.email,
+      usernameReceived: user.username,
+      matchedUserId: String(user._id),
+      userFound: true,
+      userRole: user.role,
+      storedPasswordHashExists: hashExists,
+      bcryptCompareResult: isMatch,
+    });
+
     if (!isMatch) {
-      return res.status(401).json({ success: false, message: "Invalid credentials" });
+      return res.status(401).json({
+        success: false,
+        code: 'PASSWORD_MISMATCH',
+        message: 'Password does not match our records',
+      });
     }
 
     if (user.deletedAt) {
@@ -276,7 +343,25 @@ router.post('/login', async (req: Request, res: Response) => {
       await user.save();
     }
 
-    const token = generateToken(user._id);
+    let token: string;
+    try {
+      token = generateToken(user._id);
+    } catch (jwtErr) {
+      console.error('JWT generation failed:', jwtErr);
+      return res.status(500).json({
+        success: false,
+        code: 'JWT_FAILURE',
+        message: 'Login succeeded but session token could not be created. Check JWT_SECRET.',
+      });
+    }
+
+    logLoginDebug({
+      emailReceived: user.email,
+      userFound: true,
+      userRole: user.role,
+      bcryptCompareResult: true,
+      jwtGenerated: true,
+    });
 
     try {
       const { recordUserLogin } = await import('../lib/loginHistory');

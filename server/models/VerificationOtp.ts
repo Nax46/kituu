@@ -8,6 +8,7 @@ export interface IVerificationOtp extends Document {
   createdAt: Date;
   updatedAt: Date;
   name?: string;
+  username?: string;
   passwordHash?: string;
   mobileNumber?: string;
   attempts: number;
@@ -19,6 +20,7 @@ const VerificationOtpSchema = new Schema<IVerificationOtp>(
     otp: { type: String, required: true },
     expiresAt: { type: Date, required: true, index: true },
     name: { type: String, trim: true },
+    username: { type: String, trim: true, lowercase: true },
     passwordHash: { type: String, select: false },
     mobileNumber: { type: String, trim: true },
     attempts: { type: Number, default: 0, min: 0 },

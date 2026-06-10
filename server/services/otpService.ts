@@ -7,6 +7,16 @@ import { sendOtpEmail } from '../lib/resend';
 const OTP_EXPIRY_MINUTES = 10;
 const MAX_ATTEMPTS = 5;
 const BCRYPT_ROUNDS = 12;
+const DEBUG_OTP = process.env.DEBUG_AUTH_LOGIN === '1' || process.env.NODE_ENV !== 'production';
+const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/;
+
+function logOtpDebug(payload: Record<string, unknown>) {
+  if (DEBUG_OTP) console.log('[auth-otp-debug]', payload);
+}
+
+async function findUserByMobile(digits: string) {
+  return User.findOne({ $or: [{ mobileNumber: digits }, { phone: digits }] });
+}
 
 function generateOtp(): string {
   return String(crypto.randomInt(100000, 999999));
@@ -22,15 +32,29 @@ export async function createSignupOtp(params: {
   email: string;
   password: string;
   mobileNumber?: string;
+  username?: string;
 }) {
   const email = params.email.trim().toLowerCase();
+  const username = params.username?.trim().toLowerCase();
+
   const existing = await User.findOne({ email });
   if (existing) {
-    throw new Error('Email already registered');
+    logOtpDebug({ step: 'create', email, userFound: true, userId: String(existing._id) });
+    throw new Error('Email already registered. Please log in with your email and password.');
+  }
+
+  if (username) {
+    if (!USERNAME_REGEX.test(username)) {
+      throw new Error('Username must be 3–20 characters (letters, numbers, underscore)');
+    }
+    const existingUsername = await User.findOne({ username });
+    if (existingUsername) {
+      throw new Error('Username already taken');
+    }
   }
 
   if (params.mobileNumber) {
-    const existingMobile = await User.findOne({ mobileNumber: params.mobileNumber });
+    const existingMobile = await findUserByMobile(params.mobileNumber);
     if (existingMobile) {
       throw new Error('Mobile number already registered');
     }
@@ -49,10 +73,13 @@ export async function createSignupOtp(params: {
     otp,
     expiresAt,
     name: params.name.trim(),
+    ...(username ? { username } : {}),
     passwordHash,
     mobileNumber: params.mobileNumber,
     attempts: 0,
   });
+
+  logOtpDebug({ step: 'create', email, otpCreated: true, username, mobileNumber: params.mobileNumber });
 
   try {
     await sendOtpEmail(email, otp, OTP_EXPIRY_MINUTES, params.name);
@@ -139,13 +166,30 @@ export async function verifySignupOtp(emailRaw: string, otpInput: string) {
   const user = new User({
     name: row.name || 'OnCanvas Customer',
     email,
-    password: row.passwordHash,
-    ...(row.mobileNumber ? { mobileNumber: row.mobileNumber } : {}),
+    ...(row.username ? { username: row.username } : {}),
+    ...(row.mobileNumber ? { mobileNumber: row.mobileNumber, phone: row.mobileNumber } : {}),
     emailVerified: true,
     verifiedAt: new Date(),
     isActive: true,
   });
-  await user.save();
+  // Pre-hashed by OTP flow — assign after construct so pre-save hook skips re-hash
+  user.password = row.passwordHash;
+  user.markModified('password');
+
+  try {
+    await user.save();
+    logOtpDebug({
+      step: 'verify',
+      email,
+      otpVerified: true,
+      userCreated: true,
+      userId: String(user._id),
+      userSaved: true,
+    });
+  } catch (saveErr) {
+    logOtpDebug({ step: 'verify', email, otpVerified: true, userCreated: false, userSaved: false, error: saveErr });
+    throw saveErr;
+  }
 
   await VerificationOtp.deleteOne({ _id: row._id });
 

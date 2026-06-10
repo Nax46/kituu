@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { authFetch, getApiUrl } from "@/lib/api";
+import { normalizeLoginId } from "@/lib/loginIdentifier";
 
 /** Production: uses Node API + MongoDB. Set VITE_USE_AUTH_BACKEND=false only for offline UI work. */
 const USE_AUTH_BACKEND = import.meta.env.VITE_USE_AUTH_BACKEND !== "false";
@@ -53,6 +54,7 @@ interface AuthContextType {
     email: string,
     password: string,
     mobileNumber?: string,
+    username?: string,
   ) => Promise<SendOtpResult>;
   verifyOtp: (email: string, otp: string) => Promise<void>;
   resendOtp: (email: string) => Promise<void>;
@@ -213,10 +215,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
+      const normalizedLoginId = normalizeLoginId(loginId);
+      if (!normalizedLoginId) {
+        throw new Error("Enter a valid email, username, or 10-digit mobile number");
+      }
+
       const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ loginId: loginId.trim(), password }),
+        body: JSON.stringify({ loginId: normalizedLoginId, password: password.trim() }),
       });
 
       const text = await res.text();
@@ -236,7 +243,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           window.location.assign(`/verify-otp?email=${encodeURIComponent(result.email)}`);
           return;
         }
-        throw new Error(result.message || "Login failed");
+        const detail =
+          (typeof result.message === "string" && result.message) ||
+          (result.code === "USER_NOT_FOUND"
+            ? "No account found with this email, username, or mobile number"
+            : result.code === "PASSWORD_MISMATCH"
+              ? "Password does not match our records"
+              : "Login failed");
+        throw new Error(detail);
       }
 
       const { user: userData, token: authToken } = result.data;
@@ -426,6 +440,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     email: string,
     password: string,
     mobileNumber?: string,
+    username?: string,
   ): Promise<SendOtpResult> => {
     setIsLoading(true);
     try {
@@ -435,6 +450,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         password,
       };
       if (mobileNumber?.trim()) payload.mobileNumber = mobileNumber.trim();
+      if (username?.trim()) payload.username = username.trim().toLowerCase();
 
       const res = await fetch(`${API_URL}/auth/send-otp`, {
         method: "POST",

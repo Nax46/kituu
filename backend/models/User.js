@@ -7,6 +7,13 @@ const userSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    username: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      unique: true,
+      sparse: true,
+    },
     email: {
       type: String,
       trim: true,
@@ -20,6 +27,16 @@ const userSchema = new mongoose.Schema(
       trim: true,
       unique: true,
       sparse: true,
+    },
+    mobileNumber: {
+      type: String,
+      trim: true,
+      unique: true,
+      sparse: true,
+    },
+    emailVerified: {
+      type: Boolean,
+      default: true,
     },
     password: {
       type: String,

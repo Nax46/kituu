@@ -19,6 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
 import OtpVerificationStep from "@/components/OtpVerificationStep";
+import { validateLoginIdentifier as validateLoginId, normalizeLoginId } from "@/lib/loginIdentifier";
 
 type PasswordStrength = "empty" | "weak" | "medium" | "strong";
 
@@ -108,28 +109,19 @@ const AuthModal = () => {
   const normalizeUsername = (value: string) =>
     value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20);
 
-  const validateLoginIdentifier = (raw: string): string | null => {
-    const trimmed = raw.trim();
-    if (!trimmed) return "Enter your email or mobile number";
-    if (trimmed.includes("@")) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return "Enter a valid email address";
-      return null;
-    }
-    const digits = trimmed.replace(/\D/g, "");
-    if (digits.length !== 10) return "Enter a valid 10-digit mobile number";
-    return null;
-  };
-
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    const idErr = validateLoginIdentifier(loginData.identifier);
+    const idErr = validateLoginId(loginData.identifier);
     if (idErr) {
       setError(idErr);
       return;
     }
-    const trimmed = loginData.identifier.trim();
-    const loginId = trimmed.includes("@") ? trimmed : validateMobile(trimmed);
+    const loginId = normalizeLoginId(loginData.identifier);
+    if (!loginId) {
+      setError("Enter a valid email, username, or 10-digit mobile number");
+      return;
+    }
 
     setIsLoading(true);
     try {
@@ -206,6 +198,7 @@ const AuthModal = () => {
           email,
           signupData.password,
           mobile || undefined,
+          signupData.username.trim().toLowerCase(),
         );
         setPendingEmail(result.email);
         setOtpExpiresInMinutes(result.expiresInMinutes);
@@ -385,7 +378,7 @@ const AuthModal = () => {
               <form onSubmit={handleLoginSubmit} className="space-y-4 sm:space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="loginIdentifier" className={LABEL}>
-                    Email or mobile
+                    Email, username, or mobile
                   </Label>
                   <div className="group relative">
                     <AtSign

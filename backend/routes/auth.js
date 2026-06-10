@@ -38,8 +38,9 @@ const sendMailSafe = (payload) => {
 const toUserResponse = (userDoc) => ({
   id: String(userDoc._id),
   name: userDoc.name,
-  mobileNumber: userDoc.phone,
+  mobileNumber: userDoc.mobileNumber || userDoc.phone,
   email: userDoc.email || undefined,
+  username: userDoc.username || undefined,
   role: "customer",
   profile: userDoc.profile || {},
   createdAt: userDoc.createdAt,
@@ -78,6 +79,7 @@ const handleSignup = async (req, res) => {
         email,
         password,
         mobileNumber: phone,
+        username: typeof username === "string" ? username.trim().toLowerCase() : undefined,
       });
       return res.status(201).json({
         success: true,
@@ -96,6 +98,11 @@ const handleSignup = async (req, res) => {
     const newUser = new User({
       name: name.trim(),
       phone,
+      mobileNumber: phone,
+      ...(typeof username === "string" && username.trim()
+        ? { username: username.trim().toLowerCase() }
+        : {}),
+      emailVerified: true,
       password: hashedPassword,
     });
     await newUser.save();
@@ -138,55 +145,148 @@ router.post("/signup", handleSignup);
 router.post("/register", handleSignup);
 
 
+const DEBUG_AUTH = process.env.DEBUG_AUTH_LOGIN === "1" || process.env.NODE_ENV !== "production";
+
+function logLoginDebug(payload) {
+  if (DEBUG_AUTH) console.log("[auth-login-debug]", payload);
+}
+
+const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/;
+
+function parseLoginIdentifier(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return null;
+  if (trimmed.includes("@")) {
+    return { kind: "email", value: trimmed.toLowerCase() };
+  }
+  const digits = trimmed.replace(/\D/g, "").slice(-10);
+  if (/^[6-9]\d{9}$/.test(digits) && trimmed.replace(/\D/g, "").length >= 10) {
+    return { kind: "mobile", value: digits };
+  }
+  if (USERNAME_REGEX.test(trimmed)) {
+    return { kind: "username", value: trimmed.toLowerCase() };
+  }
+  return null;
+}
+
+async function findUserByLoginId(loginIdentifier) {
+  const parsed = parseLoginIdentifier(loginIdentifier);
+  if (!parsed) return null;
+
+  if (parsed.kind === "email") {
+    return User.findOne({ email: parsed.value });
+  }
+  if (parsed.kind === "mobile") {
+    return User.findOne({
+      $or: [{ phone: parsed.value }, { mobileNumber: parsed.value }],
+    });
+  }
+  return User.findOne({ username: parsed.value });
+}
+
 // LOGIN
 const handleLogin = async (req, res) => {
-
   try {
-
-    const { loginId, mobileNumber, password } = req.body;
+    const { loginId, mobileNumber, password: rawPassword } = req.body;
 
     const resolvedLogin =
       typeof loginId === "string" && loginId.trim()
         ? loginId.trim()
         : typeof mobileNumber === "string"
-        ? mobileNumber.trim()
-        : "";
+          ? mobileNumber.trim()
+          : "";
 
-    // Find User
-    const user = await User.findOne({
-      $or: [
-        { email: resolvedLogin },
-        { phone: resolvedLogin }
-      ]
+    const password = String(rawPassword || "").trim();
+
+    if (!resolvedLogin || !password) {
+      return res.status(400).json({
+        success: false,
+        code: "MISSING_CREDENTIALS",
+        message: "Please provide mobile/email and password",
+      });
+    }
+
+    const parsed = parseLoginIdentifier(resolvedLogin);
+    if (!parsed) {
+      return res.status(400).json({
+        success: false,
+        code: "INVALID_LOGIN_ID",
+        message: "Enter a valid email, username, or 10-digit mobile number",
+      });
+    }
+
+    const user = await findUserByLoginId(resolvedLogin);
+    const hashExists = Boolean(user?.password);
+    const hashIsBcrypt = Boolean(user?.password && /^\$2[aby]\$\d{2}\$/.test(user.password));
+
+    logLoginDebug({
+      identifierReceived: resolvedLogin,
+      emailReceived: parsed.kind === "email" ? parsed.value : undefined,
+      usernameReceived: parsed.kind === "username" ? parsed.value : undefined,
+      mobileReceived: parsed.kind === "mobile" ? parsed.value : undefined,
+      loginKind: parsed.kind,
+      userFound: Boolean(user),
+      matchedUserId: user ? String(user._id) : undefined,
+      storedPasswordHashExists: hashExists,
+      storedPasswordIsBcrypt: hashIsBcrypt,
     });
 
-    // User Not Found
     if (!user) {
-
-      return res.status(400).json({
+      return res.status(401).json({
         success: false,
-        message: "User not found"
+        code: "USER_NOT_FOUND",
+        message: "No account found with this email, username, or mobile number",
       });
-
     }
 
-    // Compare Password
-    const isMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
+    if (user.email && user.emailVerified === false) {
+      return res.status(403).json({
+        success: false,
+        code: "EMAIL_NOT_VERIFIED",
+        message: "Please verify your email before logging in.",
+        email: user.email,
+      });
+    }
 
-    // Wrong Password
+    const stored = user.password || "";
+    const isBcrypt = /^\$2[aby]\$\d{2}\$/.test(stored);
+    const isMatch = isBcrypt
+      ? await bcrypt.compare(password, stored)
+      : stored === password;
+
+    logLoginDebug({
+      emailReceived: user.email,
+      userFound: true,
+      storedPasswordIsBcrypt: isBcrypt,
+      bcryptCompareResult: isMatch,
+    });
+
     if (!isMatch) {
-
-      return res.status(400).json({
+      return res.status(401).json({
         success: false,
-        message: "Invalid Password"
+        code: "PASSWORD_MISMATCH",
+        message: "Password does not match our records",
       });
-
     }
 
-    const token = signToken(user._id);
+    let token;
+    try {
+      token = signToken(user._id);
+    } catch (jwtErr) {
+      console.error("JWT generation failed:", jwtErr);
+      return res.status(500).json({
+        success: false,
+        code: "JWT_FAILURE",
+        message: "Login succeeded but session token could not be created. Check JWT_SECRET.",
+      });
+    }
+
+    logLoginDebug({
+      emailReceived: user.email,
+      userFound: true,
+      bcryptCompareResult: true,
+      jwtGenerated: true,
+    });
 
     // Send login alert async: login response should be fast
     sendMailSafe({

@@ -50,7 +50,7 @@ const AccountSidebar = ({
     : null;
 
   return (
-    <aside className="lg:w-72 flex-shrink-0 h-fit lg:sticky lg:top-[calc(var(--site-header-height,5.5rem)+1.5rem)] lg:self-start">
+    <aside className="w-full lg:flex lg:flex-col lg:w-72 lg:h-full lg:shrink-0 lg:overflow-hidden lg:border-r lg:border-border/40 lg:px-5 lg:py-8">
       <div className="bg-card border border-border/60 rounded-2xl p-5 mb-4 shadow-sm">
         <div className="flex items-center gap-4">
           <Avatar className="w-14 h-14 border-2 border-primary/20">

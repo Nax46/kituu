@@ -15,6 +15,8 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const nodemailer = require("nodemailer");
+const path = require("path");
+const fs = require("fs");
 
 dotenv.config();
 
@@ -34,6 +36,12 @@ app.use(
 );
 
 app.use(express.json());
+
+const uploadsDir = path.join(__dirname, "../uploads");
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+app.use("/uploads", express.static(uploadsDir));
 
 // Email Validation Regex
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -118,6 +126,7 @@ const paymentRoutes = require("./routes/payment");
 const userOrdersRoutes = require("./routes/userOrders");
 const ordersRoutes = require("./routes/orders");
 const addressRoutes = require("./routes/addresses");
+const locationRoutes = require("./routes/location");
 const notificationRoutes = require("./routes/notifications");
 const productRoutes = require("./routes/products");
 const adminRoutes = require("./routes/admin");
@@ -136,6 +145,9 @@ app.use("/orders", ordersRoutes);
 
 app.use("/api/address", addressRoutes);
 app.use("/address", addressRoutes);
+
+app.use("/api/location", locationRoutes);
+app.use("/location", locationRoutes);
 
 app.use("/api/notifications", notificationRoutes);
 app.use("/notifications", notificationRoutes);

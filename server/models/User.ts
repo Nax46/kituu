@@ -4,7 +4,10 @@ import { defineModel } from '../lib/defineModel';
 
 export interface IUser extends Document {
   name: string;
+  username?: string;
   mobileNumber?: string;
+  /** @deprecated Legacy backend field — migrated to mobileNumber on connect */
+  phone?: string;
   email?: string;
   password?: string;
   role: 'user' | 'admin';
@@ -35,12 +38,25 @@ const isBcryptHash = (value: string) => /^\$2[aby]\$\d{2}\$/.test(value);
 const UserSchema: Schema = new Schema(
   {
     name: { type: String, required: true },
+    username: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      unique: true,
+      sparse: true,
+      match: [/^[a-z0-9_]{3,20}$/, 'Username must be 3–20 characters (letters, numbers, underscore)'],
+    },
     mobileNumber: {
       type: String,
       trim: true,
       unique: true,
       sparse: true,
       match: [/^[6-9]\d{9}$/, 'Please provide a valid Indian mobile number'],
+    },
+    phone: {
+      type: String,
+      trim: true,
+      sparse: true,
     },
     email: {
       type: String,

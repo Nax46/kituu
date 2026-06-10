@@ -23,7 +23,13 @@ export async function ensureUserIndexes(): Promise<void> {
   await User.syncIndexes();
 
   try {
-    await collection.updateMany({ phone: { $exists: true } }, { $unset: { phone: '' } });
+    await collection.updateMany(
+      {
+        phone: { $exists: true, $nin: [null, ''] },
+        $or: [{ mobileNumber: { $exists: false } }, { mobileNumber: null }, { mobileNumber: '' }],
+      },
+      [{ $set: { mobileNumber: '$phone' } }],
+    );
   } catch {
     // legacy field may not exist
   }

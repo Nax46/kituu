@@ -10,6 +10,7 @@ const WishlistSelectModal = () => {
     closeSelectModal,
     pendingItem,
     collections,
+    activeCollectionId,
     addToCollections,
     getCollectionsForProduct,
   } = useWishlist();
@@ -24,14 +25,15 @@ const WishlistSelectModal = () => {
       const existing = getCollectionsForProduct(pendingItem.productId);
       if (existing.length > 0) {
         setSelectedIds(existing.map((c) => c._id));
+      } else if (activeCollectionId && collections.some((c) => c._id === activeCollectionId)) {
+        setSelectedIds([activeCollectionId]);
       } else {
-        const defaultCol = collections.find((c) => c.isDefault) || collections[0];
-        setSelectedIds(defaultCol ? [defaultCol._id] : []);
+        setSelectedIds([]);
       }
       setShowCreateNew(false);
       setNewListName("");
     }
-  }, [selectModalOpen, pendingItem, collections, getCollectionsForProduct]);
+  }, [selectModalOpen, pendingItem, collections, activeCollectionId, getCollectionsForProduct]);
 
   if (!selectModalOpen || !pendingItem) return null;
 

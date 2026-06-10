@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const User = require("../models/User");
 const { requireUser } = require("../middleware/attachUser");
@@ -13,6 +14,17 @@ const {
 const router = express.Router();
 
 const generateOrderNumber = () => `OC${Date.now()}${Math.floor(Math.random() * 900 + 100)}`;
+
+async function findUserOrder(idParam, userId) {
+  if (mongoose.Types.ObjectId.isValid(idParam)) {
+    const byId = await Order.findOne({ _id: idParam, userId });
+    if (byId) return byId;
+  }
+  return Order.findOne({
+    userId,
+    $or: [{ orderNumber: idParam }, { trackingId: idParam }, { orderId: idParam }],
+  });
+}
 
 const addDays = (days) => {
   const d = new Date();
@@ -62,7 +74,7 @@ router.get("/", requireUser, async (req, res) => {
 
 router.get("/:orderId", requireUser, async (req, res) => {
   try {
-    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id });
+    const order = await findUserOrder(req.params.orderId, req.user.id);
     if (!order) {
       return res.status(404).json({ success: false, message: "Order not found" });
     }
@@ -75,11 +87,11 @@ router.get("/:orderId", requireUser, async (req, res) => {
 
 router.get("/:orderId/track", requireUser, async (req, res) => {
   try {
-    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id }).lean();
+    const order = await findUserOrder(req.params.orderId, req.user.id);
     if (!order) {
       return res.status(404).json({ success: false, message: "Order not found" });
     }
-    const formatted = formatOrderResponse(order);
+    const formatted = formatOrderResponse(order.toObject ? order.toObject() : order);
     return res.json({
       success: true,
       data: {
@@ -100,7 +112,7 @@ router.get("/:orderId/track", requireUser, async (req, res) => {
 
 router.post("/:orderId/cancel", requireUser, async (req, res) => {
   try {
-    const order = await Order.findOne({ _id: req.params.orderId, userId: req.user.id });
+    const order = await findUserOrder(req.params.orderId, req.user.id);
     if (!order) {
       return res.status(404).json({ success: false, message: "Order not found" });
     }

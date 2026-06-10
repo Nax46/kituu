@@ -24,6 +24,11 @@ function toPublicProduct(p: Record<string, unknown>) {
     }),
   );
 
+  const stock = Number(p.stock) || 0;
+  const reservedStock = Number(p.reservedStock) || 0;
+  const availableStock = computeAvailableStock({ stock, reservedStock });
+  const active = p.isActive !== false;
+
   return {
     id: p.productId,
     _id: p._id,
@@ -41,17 +46,12 @@ function toPublicProduct(p: Record<string, unknown>) {
     rating: p.rating ?? 4.5,
     reviewCount: p.reviewCount ?? 0,
     badge,
-    stock: Number(p.stock) || 0,
-    reservedStock: Number(p.reservedStock) || 0,
-    availableStock: computeAvailableStock({
-      stock: Number(p.stock) || 0,
-      reservedStock: Number(p.reservedStock) || 0,
-    }),
-    inStock: computeInStock({
-      stock: Number(p.stock) || 0,
-      reservedStock: Number(p.reservedStock) || 0,
-      isActive: p.isActive !== false,
-    }),
+    stock,
+    reservedStock,
+    availableStock,
+    inStock: computeInStock({ stock, reservedStock, isActive: active }),
+    isSoldOut: !active || availableStock <= 0,
+    isActive: active,
     isFeatured: p.isFeatured,
     isTrending: p.isTrending,
     isBestSeller: p.isBestSeller,
@@ -74,8 +74,19 @@ router.get('/', async (req: Request, res: Response) => {
     if (req.query.bestSeller === 'true') filter.isBestSeller = true;
 
     const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
-    res.json({ success: true, data: products.map((p) => toPublicProduct(p as Record<string, unknown>)) });
+    const data = products
+      .map((p) => {
+        try {
+          return toPublicProduct(p as Record<string, unknown>);
+        } catch (mapErr) {
+          console.error('[products] serialize failed', (p as { _id?: unknown; slug?: string })._id, (p as { slug?: string }).slug, mapErr);
+          return null;
+        }
+      })
+      .filter(Boolean);
+    res.json({ success: true, data });
   } catch (error: any) {
+    console.error('[products] list error:', error);
     res.status(500).json({ success: false, message: error.message, data: [] });
   }
 });

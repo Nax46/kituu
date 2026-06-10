@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { authFetch, getApiUrl } from "@/lib/api";
+import { normalizeLoginId } from "@/lib/loginIdentifier";
 
 /** Production: uses Node API + MongoDB. Set VITE_USE_AUTH_BACKEND=false only for offline UI work. */
 const USE_AUTH_BACKEND = import.meta.env.VITE_USE_AUTH_BACKEND !== "false";
@@ -36,6 +37,11 @@ export interface ProfileUpdateData {
   profile?: Partial<UserProfile>;
 }
 
+export interface SendOtpResult {
+  email: string;
+  expiresInMinutes: number;
+}
+
 interface AuthContextType {
   user: User | null;
   token: string | null;
@@ -43,6 +49,13 @@ interface AuthContextType {
   isAuthenticated: boolean;
   login: (loginId: string, password: string, rememberMe?: boolean) => Promise<void>;
   signup: (name: string, mobileNumber: string | undefined, password: string, email?: string, username?: string) => Promise<void>;
+  sendOtp: (
+    name: string,
+    email: string,
+    password: string,
+    mobileNumber?: string,
+    username?: string,
+  ) => Promise<SendOtpResult>;
   verifyOtp: (email: string, otp: string) => Promise<void>;
   resendOtp: (email: string) => Promise<void>;
   logout: () => void;
@@ -202,10 +215,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
+      const normalizedLoginId = normalizeLoginId(loginId);
+      if (!normalizedLoginId) {
+        throw new Error("Enter a valid email, username, or 10-digit mobile number");
+      }
+
       const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ loginId: loginId.trim(), password }),
+        body: JSON.stringify({ loginId: normalizedLoginId, password: password.trim() }),
       });
 
       const text = await res.text();
@@ -225,7 +243,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           window.location.assign(`/verify-otp?email=${encodeURIComponent(result.email)}`);
           return;
         }
-        throw new Error(result.message || "Login failed");
+        const detail =
+          (typeof result.message === "string" && result.message) ||
+          (result.code === "USER_NOT_FOUND"
+            ? "No account found with this email, username, or mobile number"
+            : result.code === "PASSWORD_MISMATCH"
+              ? "Password does not match our records"
+              : "Login failed");
+        throw new Error(detail);
       }
 
       const { user: userData, token: authToken } = result.data;
@@ -316,9 +341,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (result.requiresVerification && result.data?.email) {
-        setIsAuthModalOpen(false);
         toast.success("Verification code sent to your email");
-        window.location.assign(`/verify-otp?email=${encodeURIComponent(result.data.email)}`);
         return;
       }
 
@@ -412,6 +435,59 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const sendOtp = async (
+    name: string,
+    email: string,
+    password: string,
+    mobileNumber?: string,
+    username?: string,
+  ): Promise<SendOtpResult> => {
+    setIsLoading(true);
+    try {
+      const payload: Record<string, string> = {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+      };
+      if (mobileNumber?.trim()) payload.mobileNumber = mobileNumber.trim();
+      if (username?.trim()) payload.username = username.trim().toLowerCase();
+
+      const res = await fetch(`${API_URL}/auth/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const text = await res.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch {
+        if (res.status === 404) {
+          throw new Error("Endpoint not found (404). Is the server running?");
+        }
+        const snippet = text.substring(0, 150).replace(/<[^>]+>/g, "").trim();
+        throw new Error(`Server Error (${res.status}): ${snippet || "Internal Server Error"}`);
+      }
+
+      if (!result.success) {
+        throw new Error(result.message || "Could not send verification code");
+      }
+
+      toast.success("Verification code sent to your email");
+      return {
+        email: result.data.email,
+        expiresInMinutes: result.data.expiresInMinutes ?? 10,
+      };
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Could not send verification code";
+      toast.error(message);
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const verifyOtp = async (email: string, otp: string) => {
     setIsLoading(true);
     try {
@@ -427,6 +503,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(normalizeUser(userData));
       setToken(authToken);
       localStorage.setItem("canvas_token", authToken);
+      setIsAuthModalOpen(false);
       toast.success("Email verified! Welcome to OnCanvas.");
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Verification failed";
@@ -467,6 +544,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAuthenticated: !!user,
         login,
         signup,
+        sendOtp,
         verifyOtp,
         resendOtp,
         logout,

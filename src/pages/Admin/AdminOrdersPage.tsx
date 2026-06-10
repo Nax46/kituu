@@ -3,14 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Loader2, Printer, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminOrders } from "@/lib/adminApi";
-import {
-  ADMIN_CARD,
-  ADMIN_HEADING,
-  ADMIN_INPUT,
-  ADMIN_LOADER,
-  formatAdminError,
-  ORDER_STATUSES,
-} from "@/lib/adminUi";
 import { downloadBulkShippingLabels, printBulkShippingLabels } from "@/lib/orderDocuments";
 import { ADMIN_CARD, ADMIN_HEADING, ADMIN_INPUT, formatAdminError, ORDER_STATUSES } from "@/lib/adminUi";
 
@@ -155,33 +147,6 @@ export default function AdminOrdersPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
-        </div>
-      ) : (
-        <div className="space-y-2">
-          {rows.map((order) => (
-            <Link
-              key={order._id}
-              to={`/admin/orders/${order.orderId || order._id}`}
-              className={`${ADMIN_CARD} block hover:border-[#8b1a1a]/30`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-semibold text-[#4A2511]">{order.orderId || order.orderNumber}</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {order.shippingAddress?.name || order.userId?.name || "Customer"} ·{" "}
-                    {order.shippingAddress?.city || "—"}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-[#8b1a1a] font-semibold">₹{order.totalAmount.toLocaleString("en-IN")}</p>
-                  <p className="text-xs text-muted-foreground capitalize mt-1">
-                    {order.status.replace(/_/g, " ")} · {order.paymentMethod}
-                  </p>
-                </div>
-              </div>
-            </Link>
-          ))}
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       ) : (

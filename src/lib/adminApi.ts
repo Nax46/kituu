@@ -74,7 +74,7 @@ export async function fetchAdminHealth(): Promise<{
 
 export async function adminLogin(email: string, password: string) {
   let res: Response;
-  const body = JSON.stringify({ email, password });
+  const body = JSON.stringify({ email: email.trim(), password: password.trim() });
   const headers = { "Content-Type": "application/json" };
   try {
     res = await fetch(`${getApiUrl()}/admin/login`, { method: "POST", headers, body });

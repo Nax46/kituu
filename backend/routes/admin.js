@@ -3,6 +3,8 @@ const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const User = require("../models/User");
+const Product = require("../models/Product");
+const adminProductsRoutes = require("./adminProducts");
 const { verifyAdmin, JWT_SECRET } = require("../middleware/verifyAdmin");
 const { pushStatusHistory, normalizeStatus } = require("../lib/orderUtils");
 
@@ -35,9 +37,20 @@ const handleAdminLogin = (req, res) => {
   }
 
   const email = String(req.body?.email || "").trim().toLowerCase();
-  const password = String(req.body?.password || "");
+  const password = String(req.body?.password || "").trim();
+  const configuredPassword = adminPassword.trim();
 
-  if (email !== adminEmail || password !== adminPassword) {
+  // Temporary debug — remove after verifying Render ADMIN_EMAIL / ADMIN_PASSWORD
+  console.log("[admin-login-debug]", {
+    emailReceived: email,
+    userFound: email === adminEmail,
+    passwordMatch: email === adminEmail && password === configuredPassword,
+    roleCheck: email === adminEmail && password === configuredPassword,
+    envConfigured: Boolean(adminEmail && configuredPassword),
+    note: "Admin login uses ADMIN_EMAIL/ADMIN_PASSWORD env vars, not MongoDB users",
+  });
+
+  if (email !== adminEmail || password !== configuredPassword) {
     return res.status(401).json({ success: false, message: "Invalid admin credentials" });
   }
 
@@ -115,7 +128,7 @@ router.get("/dashboard/stats", async (_req, res) => {
         deliveredOrders: orders.filter((o) => o.status === "delivered").length,
         cancelledOrders: orders.filter((o) => o.status === "cancelled").length,
         totalUsers: users,
-        totalProducts: 0,
+        totalProducts: await Product.countDocuments({ isActive: true }),
         customDesignRequests: 0,
       },
     });
@@ -277,24 +290,7 @@ router.get("/users/:id", async (req, res) => {
   }
 });
 
-/** Stubs — full product CMS needs server/ deployment or future port */
-router.get("/products", (_req, res) => res.json({ success: true, data: [] }));
-router.get("/products/:id", (_req, res) => res.status(404).json({ success: false, message: "Product not found" }));
-router.post("/products", (_req, res) =>
-  res.status(501).json({ success: false, message: "Product management coming soon" })
-);
-router.put("/products/:id", (_req, res) =>
-  res.status(501).json({ success: false, message: "Product management coming soon" })
-);
-router.patch("/products/:id/status", (_req, res) =>
-  res.status(501).json({ success: false, message: "Product management coming soon" })
-);
-router.delete("/products/:id", (_req, res) =>
-  res.status(501).json({ success: false, message: "Product management coming soon" })
-);
-router.post("/products/upload", (_req, res) =>
-  res.status(501).json({ success: false, message: "Image upload coming soon" })
-);
+router.use("/products", adminProductsRoutes);
 
 router.get("/custom-designs", (_req, res) => res.json({ success: true, data: [] }));
 router.patch("/custom-designs/:id/status", (_req, res) =>

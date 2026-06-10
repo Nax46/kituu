@@ -21,6 +21,7 @@ import settingsRouter from './routes/settings';
 import stockNotificationsRouter from './routes/stockNotifications';
 import locationRouter from './routes/location';
 import connectDB from './lib/db';
+import { logResendStartupDiagnostics } from './lib/resend';
 
 const envPath = path.resolve(__dirname, '.env');
 if (!dotenv.config({ path: envPath }).parsed) {
@@ -39,6 +40,7 @@ function logStartupDiagnostics() {
   console.log(`  MONGO_URI: ${hasMongo ? 'configured' : 'MISSING'}`);
   console.log(`  JWT_SECRET: ${hasJwt ? 'configured' : 'fallback dev secret'}`);
   console.log(`  ADMIN credentials: ${hasAdmin ? 'configured' : 'MISSING'}`);
+  logResendStartupDiagnostics();
   console.log('----------------------');
 }
 

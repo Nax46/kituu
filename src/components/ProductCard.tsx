@@ -1,9 +1,9 @@
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Eye } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { useQuickView } from "@/context/QuickViewContext";
 import { Product } from "@/lib/data";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import WishlistHeart from "@/components/WishlistHeart";
 import { onProductImageError } from "@/lib/productImage";
@@ -14,26 +14,18 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const { addItem: addToCart, setIsOpen: setCartOpen } = useCart();
-  const { isInWishlist, openSelectModal, removeFromAllCollections } = useWishlist();
-  const { isAuthenticated, setIsAuthModalOpen } = useAuth();
+  const { isInWishlist, toggleWishlist } = useWishlist();
+  const { openQuickView } = useQuickView();
   const isWished = isInWishlist(product.id.toString());
   const navigate = useNavigate();
 
   const handleWishlistClick = () => {
-    if (!isAuthenticated) {
-      setIsAuthModalOpen(true);
-      return;
-    }
-    if (isWished) {
-      removeFromAllCollections(product.id.toString());
-    } else {
-      openSelectModal({
-        productId: product.id.toString(),
-        name: product.name,
-        price: product.price,
-        image: product.image,
-      });
-    }
+    toggleWishlist({
+      productId: product.id.toString(),
+      name: product.name,
+      price: product.price,
+      image: product.image,
+    });
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -63,6 +55,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
       image: product.image,
     });
     setCartOpen(true);
+  };
+
+  const handleQuickView = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    openQuickView(String(product.id));
   };
 
   const handleNavigateToDetail = () => {
@@ -106,6 +103,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2">
+            <button
+              onClick={handleQuickView}
+              className="flex-1 py-2 bg-[#F9F7F5] text-[#4A2511] border border-[#8b1a1a]/15 text-[10px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#8b1a1a]/5 transition-all flex items-center justify-center gap-1.5 font-display"
+            >
+              <Eye className="w-3 h-3" />
+              View
+            </button>
             <button
               onClick={handleAddToCart}
               className="flex-1 py-2 bg-primary/10 text-primary border border-primary text-[10px] font-bold uppercase tracking-wider rounded-sm hover:bg-primary hover:text-primary-foreground transition-all flex items-center justify-center gap-1.5 font-display"

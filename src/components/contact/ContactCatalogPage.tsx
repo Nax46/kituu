@@ -135,7 +135,7 @@ const ContactCards = () => (
         </div>
         <h3 className="font-body font-semibold text-foreground text-sm">{card.title}</h3>
         {card.href ? (
-          <a href={card.href} className={`${card.title === "Phone" ? "font-sans italic font-normal whitespace-nowrap" : "font-display italic font-bold"} text-lg text-primary mt-1 block hover:underline`}>
+         <a href={card.href} className={`${card.title === "Phone" ? "font-sans italic font-normal whitespace-nowrap" : "font-display italic font-bold"} text-lg text-primary mt-1 block no-underline hover:no-underline`}>
   {card.line}
 </a>
         ) : (

@@ -42,7 +42,12 @@ const CartDrawer = () => {
   const orderTotal = total + deliveryCharge;
 
   const ensureAddressDeliverable = async (address: SavedAddress) => {
+    console.log("[checkout/payment] validating delivery before order", {
+      addressId: address._id,
+      pincode: address.pincode,
+    });
     const result = await validateDelivery(address.pincode);
+    console.log("[checkout/payment] delivery validation result", result);
     if (!result.valid) {
       throw new Error(result.message || "Currently we do not deliver to this location.");
     }
@@ -91,6 +96,10 @@ const CartDrawer = () => {
   };
 
   const handleAddressConfirmed = (address: SavedAddress) => {
+    console.log("[checkout] address confirmed, moving to payment", {
+      addressId: address._id,
+      pincode: address.pincode,
+    });
     setSelectedAddress(address);
     setCheckoutStep("payment");
   };

@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User';
 import { verifyToken, AuthRequest } from '../middleware/authMiddleware';
 import connectDB from '../lib/db';
+import { mapEmailErrorStatus } from '../lib/resend';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'canvas_aryan_art_secret_2024_secure';
@@ -43,6 +44,95 @@ function duplicateKeyMessage(error: { keyPattern?: Record<string, unknown> }): s
   return 'Account already exists with these details';
 }
 
+function validateSignupInput(
+  fields: ReturnType<typeof normalizeSignupFields>,
+  options: { requireEmail?: boolean } = {},
+) {
+  const { name, password, mobileNumber, email } = fields;
+
+  if (!name || !password) {
+    return { ok: false as const, status: 400, message: 'Name and password are required' };
+  }
+
+  if (options.requireEmail && !email) {
+    return { ok: false as const, status: 400, message: 'Email is required' };
+  }
+
+  if (!email && !mobileNumber) {
+    return {
+      ok: false as const,
+      status: 400,
+      message: 'Provide an email address or a 10-digit mobile number',
+    };
+  }
+
+  if (mobileNumber && !MOBILE_REGEX.test(mobileNumber)) {
+    return {
+      ok: false as const,
+      status: 400,
+      message: 'Please provide a valid 10-digit Indian mobile number',
+    };
+  }
+
+  if (email && !EMAIL_REGEX.test(email)) {
+    return { ok: false as const, status: 400, message: 'Please provide a valid email address' };
+  }
+
+  if (password.length < 8) {
+    return { ok: false as const, status: 400, message: 'Password must be at least 8 characters' };
+  }
+
+  return { ok: true as const, fields: { name, password, mobileNumber, email } };
+}
+
+// @route POST /api/auth/send-otp
+router.post('/send-otp', async (req: Request, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database connection unavailable. Please check your MONGO_URI in server/.env.',
+      });
+    }
+
+    const normalized = normalizeSignupFields(req.body);
+    const validation = validateSignupInput(normalized, { requireEmail: true });
+    if (!validation.ok) {
+      return res.status(validation.status).json({ success: false, message: validation.message });
+    }
+
+    const { name, password, mobileNumber, email } = validation.fields;
+
+    if (mobileNumber) {
+      const existingMobile = await User.findOne({ mobileNumber });
+      if (existingMobile) {
+        return res.status(409).json({ success: false, message: 'Mobile number already registered' });
+      }
+    }
+
+    const existingEmail = await User.findOne({ email });
+    if (existingEmail) {
+      return res.status(409).json({ success: false, message: 'Email already registered' });
+    }
+
+    const { createSignupOtp } = await import('../services/otpService');
+    const otpResult = await createSignupOtp({ name, email: email!, password, mobileNumber });
+
+    return res.status(201).json({
+      success: true,
+      requiresVerification: true,
+      data: { email: otpResult.email, expiresInMinutes: otpResult.expiresInMinutes },
+      message: 'Verification code sent to your email',
+    });
+  } catch (error: unknown) {
+    console.error('Send OTP Error:', error);
+    const message = error instanceof Error ? error.message : 'Could not send verification code';
+    const status = message.includes('already registered') ? 409 : mapEmailErrorStatus(message);
+    res.status(status).json({ success: false, message });
+  }
+});
+
 // @route POST /api/auth/signup
 router.post('/signup', async (req: Request, res: Response) => {
   try {
@@ -53,30 +143,13 @@ router.post('/signup', async (req: Request, res: Response) => {
         message: "Database connection unavailable. Please check your MONGO_URI in server/.env." 
       });
     }
-    const { name, password, mobileNumber, email } = normalizeSignupFields(req.body);
-
-    if (!name || !password) {
-      return res.status(400).json({ success: false, message: "Name and password are required" });
+    const normalized = normalizeSignupFields(req.body);
+    const validation = validateSignupInput(normalized);
+    if (!validation.ok) {
+      return res.status(validation.status).json({ success: false, message: validation.message });
     }
 
-    if (!email && !mobileNumber) {
-      return res.status(400).json({
-        success: false,
-        message: "Provide an email address or a 10-digit mobile number",
-      });
-    }
-
-    if (mobileNumber && !MOBILE_REGEX.test(mobileNumber)) {
-      return res.status(400).json({ success: false, message: "Please provide a valid 10-digit Indian mobile number" });
-    }
-
-    if (email && !EMAIL_REGEX.test(email)) {
-      return res.status(400).json({ success: false, message: "Please provide a valid email address" });
-    }
-
-    if (password.length < 8) {
-      return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
-    }
+    const { name, password, mobileNumber, email } = validation.fields;
 
     if (mobileNumber) {
       const existingMobile = await User.findOne({ mobileNumber });
@@ -138,10 +211,9 @@ router.post('/signup', async (req: Request, res: Response) => {
     if (error?.code === 11000) {
       return res.status(409).json({ success: false, message: duplicateKeyMessage(error) });
     }
-    res.status(500).json({ 
-      success: false, 
-      message: error.message || "Internal server error" 
-    });
+    const message = error.message || 'Internal server error';
+    const status = message.includes('already registered') ? 409 : mapEmailErrorStatus(message);
+    res.status(status).json({ success: false, message });
   }
 });
 
@@ -460,7 +532,8 @@ router.post('/resend-otp', async (req: Request, res: Response) => {
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Could not resend OTP';
-    res.status(400).json({ success: false, message });
+    const status = message.includes('No pending verification') ? 400 : mapEmailErrorStatus(message);
+    res.status(status).json({ success: false, message });
   }
 });
 

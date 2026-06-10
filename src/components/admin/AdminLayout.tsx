@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils";
 import { getAdminSession, logoutAdmin } from "@/lib/adminAuth";
 import {
   ADMIN_CONTENT,
+  ADMIN_CONTENT_INNER,
   ADMIN_EYEBROW,
   ADMIN_HEADER,
-  ADMIN_LAYOUT_CONTAINER,
   ADMIN_LAYOUT_ROW,
   ADMIN_NAV_ACTIVE,
   ADMIN_NAV_ICON_ACTIVE,
@@ -31,7 +31,9 @@ import {
   ADMIN_PROFILE_CARD,
   ADMIN_SHELL,
   ADMIN_SIDEBAR,
+  ADMIN_SIDEBAR_INNER,
 } from "@/lib/adminUi";
+import { useDashboardBodyScrollLock } from "@/hooks/useDashboardBodyScrollLock";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 import AdminDbBanner from "@/components/admin/AdminDbBanner";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -130,6 +132,7 @@ function AdminProfileCard() {
 export default function AdminLayout() {
   const navigate = useNavigate();
   const admin = getAdminSession();
+  useDashboardBodyScrollLock();
 
   const handleLogout = () => {
     logoutAdmin();
@@ -138,7 +141,7 @@ export default function AdminLayout() {
 
   return (
     <div className={ADMIN_SHELL}>
-      <header className={`${ADMIN_HEADER} lg:hidden`}>
+      <header className={`${ADMIN_HEADER} sticky top-0 lg:static lg:hidden`}>
         <Sheet>
           <SheetTrigger asChild>
             <button
@@ -162,22 +165,24 @@ export default function AdminLayout() {
         <AdminNotifications />
       </header>
 
-      <div className={ADMIN_LAYOUT_CONTAINER}>
-        <div className="mb-8 hidden lg:block">
-          <p className={ADMIN_EYEBROW}>Administration</p>
-          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
-            Control Panel
-          </h1>
-        </div>
-
-        <div className={ADMIN_LAYOUT_ROW}>
-          <aside className={ADMIN_SIDEBAR}>
+      <div className={ADMIN_LAYOUT_ROW}>
+        <aside className={ADMIN_SIDEBAR}>
+          <div className={ADMIN_SIDEBAR_INNER}>
             <AdminProfileCard />
             <SidebarNav onLogout={handleLogout} />
-          </aside>
+          </div>
+        </aside>
 
-          <div className={ADMIN_CONTENT}>
-            <div className={`${ADMIN_HEADER} hidden lg:flex mb-6 rounded-2xl border border-border/60 shadow-sm`}>
+        <div className={ADMIN_CONTENT}>
+          <div className={ADMIN_CONTENT_INNER}>
+            <div className="mb-8 hidden lg:block">
+              <p className={ADMIN_EYEBROW}>Administration</p>
+              <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
+                Control Panel
+              </h1>
+            </div>
+
+            <div className={`${ADMIN_HEADER} hidden lg:flex mb-6 rounded-2xl border border-border/60 shadow-sm shrink-0`}>
               <p className="font-body text-sm text-muted-foreground">
                 Signed in as{" "}
                 <span className="font-medium text-foreground">{admin?.email}</span>

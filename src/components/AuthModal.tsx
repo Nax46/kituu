@@ -18,6 +18,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
+import OtpVerificationStep from "@/components/OtpVerificationStep";
 
 type PasswordStrength = "empty" | "weak" | "medium" | "strong";
 
@@ -48,12 +49,35 @@ const ICON_LEFT =
 const NOISE_DATA_URI =
   "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
 
+type AuthStep = "form" | "otp";
+
 const AuthModal = () => {
-  const { isAuthModalOpen, setIsAuthModalOpen, login, signup, authModalTab } = useAuth();
+  const {
+    isAuthModalOpen,
+    setIsAuthModalOpen,
+    login,
+    signup,
+    sendOtp,
+    verifyOtp,
+    resendOtp,
+    authModalTab,
+    isLoading: authLoading,
+  } = useAuth();
   const [authTab, setAuthTab] = useState<"login" | "signup">("login");
+  const [authStep, setAuthStep] = useState<AuthStep>("form");
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [otpExpiresInMinutes, setOtpExpiresInMinutes] = useState(10);
+  const [isVerifying, setIsVerifying] = useState(false);
 
   React.useEffect(() => {
-    if (isAuthModalOpen) setAuthTab(authModalTab);
+    if (isAuthModalOpen) {
+      setAuthTab(authModalTab);
+    } else {
+      setAuthStep("form");
+      setPendingEmail("");
+      setOtpExpiresInMinutes(10);
+      setIsVerifying(false);
+    }
   }, [isAuthModalOpen, authModalTab]);
 
   useBodyScrollLock(isAuthModalOpen);
@@ -176,11 +200,24 @@ const AuthModal = () => {
 
     setIsLoading(true);
     try {
+      if (email) {
+        const result = await sendOtp(
+          signupData.name.trim(),
+          email,
+          signupData.password,
+          mobile || undefined,
+        );
+        setPendingEmail(result.email);
+        setOtpExpiresInMinutes(result.expiresInMinutes);
+        setAuthStep("otp");
+        return;
+      }
+
       await signup(
         signupData.name.trim(),
         mobile || undefined,
         signupData.password,
-        email || undefined,
+        undefined,
         signupData.username.trim(),
       );
     } catch (err: unknown) {
@@ -222,7 +259,10 @@ const AuthModal = () => {
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
         className={cn(
-          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none bg-white p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
+          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
+          authStep === "otp"
+            ? "bg-[#120808] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+            : "bg-white shadow-[0_24px_80px_rgba(26,14,8,0.28)]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         )}
       >
@@ -240,9 +280,37 @@ const AuthModal = () => {
         <div className="pointer-events-none absolute -left-20 top-1/3 z-0 h-56 w-56 animate-pulse rounded-full bg-[#8b1a1a]/18 blur-3xl [animation-duration:5s]" />
         <div className="pointer-events-none absolute bottom-0 right-1/4 z-0 h-40 w-40 animate-pulse rounded-full bg-[#D2691E]/15 blur-2xl [animation-duration:3.5s]" />
 
-        <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#8b1a1a] via-[#D2691E] to-[#8b1a1a] sm:h-1.5" />
+        {authStep !== "otp" && (
+          <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#8b1a1a] via-[#D2691E] to-[#8b1a1a] sm:h-1.5" />
+        )}
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+          {authStep === "otp" ? (
+            <div className="flex min-h-0 flex-1 flex-col px-4 py-5 sm:px-7 sm:py-6">
+              <OtpVerificationStep
+                email={pendingEmail}
+                expiresInMinutes={otpExpiresInMinutes}
+                isVerifying={isVerifying || authLoading}
+                onBack={() => {
+                  setAuthStep("form");
+                  setPendingEmail("");
+                }}
+                onVerify={async (otp) => {
+                  setIsVerifying(true);
+                  try {
+                    await verifyOtp(pendingEmail, otp);
+                  } finally {
+                    setIsVerifying(false);
+                  }
+                }}
+                onResend={async () => {
+                  await resendOtp(pendingEmail);
+                  setOtpExpiresInMinutes(10);
+                }}
+              />
+            </div>
+          ) : (
+            <>
           <div className="shrink-0 px-4 pt-5 sm:px-7 sm:pt-6">
             <div className="mb-5 flex flex-col items-center sm:mb-6">
             <div className="mb-2 transition-transform duration-300 hover:scale-[1.02] sm:mb-3">
@@ -708,6 +776,8 @@ const AuthModal = () => {
             Precision · Craftsmanship · Innovation
           </p>
           </div>
+            </>
+          )}
         </div>
       </DialogContent>
     </Dialog>

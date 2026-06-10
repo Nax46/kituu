@@ -1,13 +1,20 @@
 import crypto from 'crypto';
-import EmailOtp from '../models/EmailOtp';
+import bcrypt from 'bcryptjs';
+import VerificationOtp from '../models/VerificationOtp';
 import User from '../models/User';
 import { sendOtpEmail } from '../lib/resend';
 
 const OTP_EXPIRY_MINUTES = 10;
 const MAX_ATTEMPTS = 5;
+const BCRYPT_ROUNDS = 12;
 
 function generateOtp(): string {
   return String(crypto.randomInt(100000, 999999));
+}
+
+async function hashPassword(password: string): Promise<string> {
+  const salt = await bcrypt.genSalt(BCRYPT_ROUNDS);
+  return bcrypt.hash(password, salt);
 }
 
 export async function createSignupOtp(params: {
@@ -31,38 +38,63 @@ export async function createSignupOtp(params: {
 
   const otp = generateOtp();
   const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
+  const passwordHash = await hashPassword(params.password);
 
-  await EmailOtp.deleteMany({ email, verified: false });
+  console.log(`[OTP] Generated 6-digit code for ${email} (expires at ${expiresAt.toISOString()})`);
 
-  await EmailOtp.create({
+  await VerificationOtp.deleteMany({ email });
+
+  await VerificationOtp.create({
     email,
     otp,
     expiresAt,
-    verified: false,
     name: params.name.trim(),
-    password: params.password,
+    passwordHash,
     mobileNumber: params.mobileNumber,
     attempts: 0,
   });
 
-  await sendOtpEmail(email, otp, OTP_EXPIRY_MINUTES, params.name);
+  try {
+    await sendOtpEmail(email, otp, OTP_EXPIRY_MINUTES, params.name);
+  } catch (error) {
+    await VerificationOtp.deleteMany({ email });
+    console.error(`[OTP] Email send failed for ${email} — pending OTP record deleted`);
+    throw error;
+  }
+
   return { email, expiresAt, expiresInMinutes: OTP_EXPIRY_MINUTES };
 }
 
 export async function resendSignupOtp(emailRaw: string) {
   const email = emailRaw.trim().toLowerCase();
-  const row = await EmailOtp.findOne({ email, verified: false }).select('+password');
+  const row = await VerificationOtp.findOne({ email }).select('+passwordHash');
   if (!row) {
     throw new Error('No pending verification found for this email');
   }
 
+  const previousOtp = row.otp;
+  const previousExpiresAt = row.expiresAt;
+  const previousAttempts = row.attempts;
+
   const otp = generateOtp();
+  console.log(`[OTP] Resend — generated new 6-digit code for ${email}`);
+
   row.otp = otp;
   row.expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
   row.attempts = 0;
   await row.save();
 
-  await sendOtpEmail(email, otp, OTP_EXPIRY_MINUTES, row.name || 'there');
+  try {
+    await sendOtpEmail(email, otp, OTP_EXPIRY_MINUTES, row.name || 'there');
+  } catch (error) {
+    row.otp = previousOtp;
+    row.expiresAt = previousExpiresAt;
+    row.attempts = previousAttempts;
+    await row.save();
+    console.error(`[OTP] Resend email failed for ${email} — OTP record reverted to previous state`);
+    throw error;
+  }
+
   return { email, expiresInMinutes: OTP_EXPIRY_MINUTES };
 }
 
@@ -73,12 +105,13 @@ export async function verifySignupOtp(emailRaw: string, otpInput: string) {
     throw new Error('Enter the 6-digit OTP');
   }
 
-  const row = await EmailOtp.findOne({ email, verified: false }).select('+password');
+  const row = await VerificationOtp.findOne({ email }).select('+passwordHash');
   if (!row) {
     throw new Error('No pending verification found. Please register again.');
   }
 
   if (row.expiresAt.getTime() < Date.now()) {
+    await VerificationOtp.deleteOne({ _id: row._id });
     throw new Error('OTP has expired. Please request a new code.');
   }
 
@@ -94,15 +127,19 @@ export async function verifySignupOtp(emailRaw: string, otpInput: string) {
 
   const duplicate = await User.findOne({ email });
   if (duplicate) {
-    row.verified = true;
-    await row.save();
+    await VerificationOtp.deleteOne({ _id: row._id });
     throw new Error('Email already registered. Please log in.');
+  }
+
+  if (!row.passwordHash) {
+    await VerificationOtp.deleteOne({ _id: row._id });
+    throw new Error('Registration data expired. Please register again.');
   }
 
   const user = new User({
     name: row.name || 'OnCanvas Customer',
     email,
-    password: row.password,
+    password: row.passwordHash,
     ...(row.mobileNumber ? { mobileNumber: row.mobileNumber } : {}),
     emailVerified: true,
     verifiedAt: new Date(),
@@ -110,8 +147,7 @@ export async function verifySignupOtp(emailRaw: string, otpInput: string) {
   });
   await user.save();
 
-  row.verified = true;
-  await row.save();
+  await VerificationOtp.deleteOne({ _id: row._id });
 
   return user;
 }

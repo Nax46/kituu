@@ -60,6 +60,7 @@ export function usePincodeDelivery() {
 
   const ensureDeliverable = useCallback(async (pincode: string): Promise<boolean> => {
     const pin = pincode.replace(/\D/g, "").slice(0, 6);
+    console.log("[checkout/address] ensureDeliverable", { pincode: pin, deliveryStatus });
     if (pin.length !== 6) {
       setDeliveryStatus("unavailable");
       setDeliveryMessage("✕ Invalid pincode");
@@ -72,6 +73,7 @@ export function usePincodeDelivery() {
     setPincodeLoading(true);
     try {
       const result = await validateDelivery(pin);
+      console.log("[checkout/address] ensureDeliverable result", result);
       if (!result.valid) {
         setDeliveryStatus("unavailable");
         setDeliveryMessage(result.message || "✕ Delivery Not Available");
@@ -86,9 +88,11 @@ export function usePincodeDelivery() {
 
   const validatePincodeForCheckout = useCallback(async (pincode: string): Promise<boolean> => {
     const pin = pincode.replace(/\D/g, "").slice(0, 6);
+    console.log("[checkout/address] validatePincodeForCheckout", { pincode: pin });
     if (pin.length !== 6) return false;
 
     const result = await validateDelivery(pin);
+    console.log("[checkout/address] validatePincodeForCheckout result", result);
     if (!result.valid) {
       setDeliveryStatus("unavailable");
       setDeliveryMessage(

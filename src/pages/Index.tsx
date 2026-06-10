@@ -10,6 +10,7 @@ import BestSellers from "@/components/home/BestSellers";
 import PersonalizedBanner from "@/components/home/PersonalizedBanner";
 import Testimonials from "@/components/home/Testimonials";
 import Newsletter from "@/components/home/Newsletter";
+import CustomOrderForm from "@/components/CustomOrderForm";
 import HomeFooter from "@/components/home/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
@@ -29,7 +30,7 @@ const Index = () => {
           content="handcrafted wooden art Bundi, custom painting Bundi Rajasthan, wooden temple design India, personalized gifts online India, Aryans Art Bundi, canvas art India, home decor Bundi"
         />
         <link rel="canonical" href="https://www.oncanvas.in" />
-        
+
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="OnCanvas by Aryans Art | Handcrafted Wooden Art from Bundi, Rajasthan" />
@@ -55,6 +56,7 @@ const Index = () => {
       <PersonalizedBanner />
       <Testimonials />
       <Newsletter />
+      <CustomOrderForm />
       <HomeFooter />
       <CartDrawer />
       <WishlistDrawer />

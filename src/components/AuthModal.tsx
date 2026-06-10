@@ -57,7 +57,6 @@ const AuthModal = () => {
     isAuthModalOpen,
     setIsAuthModalOpen,
     login,
-    signup,
     sendOtp,
     verifyOtp,
     resendOtp,
@@ -192,27 +191,16 @@ const AuthModal = () => {
 
     setIsLoading(true);
     try {
-      if (email) {
-        const result = await sendOtp(
-          signupData.name.trim(),
-          email,
-          signupData.password,
-          mobile || undefined,
-          signupData.username.trim().toLowerCase(),
-        );
-        setPendingEmail(result.email);
-        setOtpExpiresInMinutes(result.expiresInMinutes);
-        setAuthStep("otp");
-        return;
-      }
-
-      await signup(
+      const result = await sendOtp(
         signupData.name.trim(),
-        mobile || undefined,
+        email,
         signupData.password,
-        undefined,
-        signupData.username.trim(),
+        mobile || undefined,
+        signupData.username.trim().toLowerCase(),
       );
+      setPendingEmail(result.email);
+      setOtpExpiresInMinutes(result.expiresInMinutes);
+      setAuthStep("otp");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Signup failed";
       if (msg === "Failed to fetch") {

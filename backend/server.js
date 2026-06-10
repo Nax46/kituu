@@ -126,6 +126,7 @@ const paymentRoutes = require("./routes/payment");
 const userOrdersRoutes = require("./routes/userOrders");
 const ordersRoutes = require("./routes/orders");
 const addressRoutes = require("./routes/addresses");
+const locationRoutes = require("./routes/location");
 const notificationRoutes = require("./routes/notifications");
 const productRoutes = require("./routes/products");
 const adminRoutes = require("./routes/admin");
@@ -145,6 +146,9 @@ app.use("/orders", ordersRoutes);
 
 app.use("/api/address", addressRoutes);
 app.use("/address", addressRoutes);
+
+app.use("/api/location", locationRoutes);
+app.use("/location", locationRoutes);
 
 app.use("/api/notifications", notificationRoutes);
 app.use("/notifications", notificationRoutes);

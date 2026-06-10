@@ -22,7 +22,7 @@ const Navbar = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    searchOpen && setSearchOpen(false);
+    setSearchOpen(false);
   }, [location.pathname, location.search]);
 
   /* Shadow only on scroll, background never changes */
@@ -70,7 +70,6 @@ const Navbar = () => {
       >
         <div className="page-container overflow-visible">
           <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0 overflow-visible">
-            {/* Logo and HTML Text Section */}
             <button
               type="button"
               onClick={() => navigate("/")}

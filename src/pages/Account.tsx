@@ -39,6 +39,7 @@ import AccountSidebar, {
 } from "@/components/account/AccountSidebar";
 import WishlistCard from "@/components/wishlist/WishlistCard";
 import { usePincodeDelivery } from "@/hooks/usePincodeDelivery";
+import { useDashboardBodyScrollLock } from "@/hooks/useDashboardBodyScrollLock";
 import { cn } from "@/lib/utils";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -130,6 +131,7 @@ const AccountPage = () => {
         : "profile";
 
   const { data: orders = [], isLoading: ordersLoading } = useMyOrders();
+  useDashboardBodyScrollLock(!authLoading && !!user);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -256,20 +258,15 @@ const AccountPage = () => {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-background">
+    <div className="min-h-[100dvh] bg-background max-lg:overflow-x-hidden lg:flex lg:h-screen lg:flex-col lg:overflow-hidden">
       <FixedSiteHeader />
       <HeaderSpacer />
       <AuthModal />
       <CartDrawer />
       <WishlistDrawer />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <div className="mb-8">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-body mb-2">My Account</p>
-          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">Account Settings</h1>
-        </div>
-
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+      <div className="lg:flex lg:flex-1 lg:min-h-0 lg:overflow-hidden w-full">
+        <div className="flex flex-col lg:flex-row lg:flex-1 lg:min-h-0 lg:overflow-hidden w-full max-lg:px-4 max-lg:py-10 lg:max-w-none lg:px-0 lg:py-0">
           <AccountSidebar
             user={user}
             activeTab={activeTab}
@@ -278,7 +275,13 @@ const AccountPage = () => {
             onLogout={logout}
           />
 
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 max-lg:mt-8 lg:h-full lg:overflow-y-auto lg:overflow-x-hidden lg:px-6 lg:py-8 lg:pr-9">
+            <div className="mb-8 lg:max-w-4xl">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-body mb-2">My Account</p>
+              <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">Account Settings</h1>
+            </div>
+
+            <div className="lg:max-w-4xl">
             <ErrorBoundary fallbackTitle="This section couldn't load">
             {activeTab === "profile" && (
               <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -517,10 +520,13 @@ const AccountPage = () => {
               </div>
             )}
             </ErrorBoundary>
+            </div>
           </div>
         </div>
-      </main>
-      <Footer />
+      </div>
+      <div className="lg:hidden">
+        <Footer />
+      </div>
     </div>
   );
 };

@@ -7,6 +7,7 @@ const emailOtpSchema = new mongoose.Schema(
     expiresAt: { type: Date, required: true, index: true },
     verified: { type: Boolean, default: false },
     name: { type: String, trim: true },
+    username: { type: String, trim: true, lowercase: true },
     passwordHash: { type: String, select: false },
     phone: { type: String, trim: true },
     attempts: { type: Number, default: 0, min: 0 },

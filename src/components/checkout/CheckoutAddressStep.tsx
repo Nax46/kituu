@@ -164,6 +164,10 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
 
   const handleContinue = async () => {
     const addr = addresses.find((a) => a._id === selectedId);
+    console.log("[checkout/address] Continue to Payment clicked", {
+      selectedId,
+      address: addr ? { id: addr._id, pincode: addr.pincode, city: addr.city } : null,
+    });
     if (!addr) {
       toast.error("Please select a delivery address");
       return;
@@ -172,10 +176,12 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
     setContinuing(true);
     try {
       const deliverable = await validatePincodeForCheckout(addr.pincode);
+      console.log("[checkout/address] delivery validation complete", { deliverable, pincode: addr.pincode });
       if (!deliverable) {
         toast.error("Currently we do not deliver to this location.");
         return;
       }
+      console.log("[checkout/address] advancing to payment step");
       onAddressConfirmed(addr);
     } finally {
       setContinuing(false);
@@ -210,7 +216,14 @@ export default function CheckoutAddressStep({ onAddressConfirmed, onBack }: Chec
                 <button
                   key={addr._id}
                   type="button"
-                  onClick={() => setSelectedId(addr._id)}
+                  onClick={() => {
+                    console.log("[checkout/address] address selected", {
+                      id: addr._id,
+                      pincode: addr.pincode,
+                      label: addr.label,
+                    });
+                    setSelectedId(addr._id);
+                  }}
                   className={cn(
                     "w-full text-left p-4 rounded-xl border-2 transition-all",
                     selected

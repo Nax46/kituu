@@ -1,35 +1,58 @@
-const express = require('express');
+const express = require("express");
+const {
+  lookupPincode,
+  searchLocations,
+  validateAddressForDelivery,
+} = require("../services/indiaAddressService");
+
 const router = express.Router();
 
-router.get('/pincode/:pin', async (req, res) => {
+router.get("/pincode/:pincode", async (req, res) => {
   try {
-    const pin = req.params.pin;
-    const response = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
-    const data = await response.json();
-    let block = data?.[0];
-    if (!data || !block || block.Status !== 'Success') {
-      return res.json({ success: true, data: { pincode: pin, state: '', district: '', city: '', deliveryAvailable: true, offices: [] } });
+    const lookup = await lookupPincode(req.params.pincode);
+    if (!lookup) {
+      return res.status(404).json({ success: false, message: "Invalid pincode" });
     }
-    const office = block.PostOffice[0];
-    res.json({ success: true, data: { pincode: pin, state: office.State, district: office.District, city: office.Block || office.Region, deliveryAvailable: true, offices: [] } });
-  } catch(e) {
-    res.json({ success: true, data: { pincode: req.params.pin, state: '', district: '', city: '', deliveryAvailable: true, offices: [] } });
+    return res.json({ success: true, data: lookup });
+  } catch (error) {
+    console.error("[location] pincode lookup error:", error);
+    const message = error instanceof Error ? error.message : "Lookup failed";
+    return res.status(500).json({ success: false, message });
   }
 });
 
-router.post('/validate-delivery', async (req, res) => {
+router.get("/search", async (req, res) => {
   try {
-    const pincode = req.body.pincode;
-    const response = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
-    const data = await response.json();
-    let block = data?.[0];
-    if (!data || !block || block.Status !== 'Success') {
-      return res.json({ success: true, data: { pincode, state: '', district: '', city: '', deliveryAvailable: true, offices: [] }, message: 'Delivery available' });
+    const q = String(req.query.q || "");
+    const results = await searchLocations(q);
+    return res.json({ success: true, data: results });
+  } catch (error) {
+    console.error("[location] search error:", error);
+    const message = error instanceof Error ? error.message : "Search failed";
+    return res.status(500).json({ success: false, message });
+  }
+});
+
+router.post("/validate-delivery", async (req, res) => {
+  try {
+    const pincode = String(req.body.pincode || "");
+    const result = await validateAddressForDelivery({ pincode });
+    if (!result.valid) {
+      return res.status(400).json({
+        success: false,
+        message: result.message,
+        data: result.lookup,
+      });
     }
-    const office = block.PostOffice[0];
-    res.json({ success: true, data: { pincode, state: office.State, district: office.District, city: office.Block || office.Region, deliveryAvailable: true, offices: [] }, message: 'Delivery available' });
-  } catch(e) {
-    res.json({ success: true, data: { pincode: req.body.pincode, state: '', district: '', city: '', deliveryAvailable: true, offices: [] }, message: 'Delivery available' });
+    return res.json({
+      success: true,
+      data: result.lookup,
+      message: "Delivery available",
+    });
+  } catch (error) {
+    console.error("[location] validate-delivery error:", error);
+    const message = error instanceof Error ? error.message : "Validation failed";
+    return res.status(500).json({ success: false, message });
   }
 });
 

@@ -37,9 +37,20 @@ const handleAdminLogin = (req, res) => {
   }
 
   const email = String(req.body?.email || "").trim().toLowerCase();
-  const password = String(req.body?.password || "");
+  const password = String(req.body?.password || "").trim();
+  const configuredPassword = adminPassword.trim();
 
-  if (email !== adminEmail || password !== adminPassword) {
+  // Temporary debug — remove after verifying Render ADMIN_EMAIL / ADMIN_PASSWORD
+  console.log("[admin-login-debug]", {
+    emailReceived: email,
+    userFound: email === adminEmail,
+    passwordMatch: email === adminEmail && password === configuredPassword,
+    roleCheck: email === adminEmail && password === configuredPassword,
+    envConfigured: Boolean(adminEmail && configuredPassword),
+    note: "Admin login uses ADMIN_EMAIL/ADMIN_PASSWORD env vars, not MongoDB users",
+  });
+
+  if (email !== adminEmail || password !== configuredPassword) {
     return res.status(401).json({ success: false, message: "Invalid admin credentials" });
   }
 

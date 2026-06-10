@@ -1,58 +1,17 @@
 import { Helmet } from "react-helmet";
 import { useEffect, useState } from "react";
+// Yahan hum apne 18 articles wali file ko import kar rahe hain
+import { BLOG_ARTICLES } from "@/lib/blogData"; 
 
 export default function Blog() {
-  const blogs = [
-    {
-      title: "Best Handcrafted Wooden Decor Ideas",
-      slug: "best-handcrafted-wooden-decor-india",
-      desc: "Elegant handcrafted décor for Indian homes.",
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
-      category: "Wood"
-    },
-    {
-      title: "Why CNC Wooden Wall Art Is Trending",
-      slug: "cnc-wooden-wall-art-india",
-      desc: "Luxury precision crafted interiors.",
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
-      category: "CNC"
-    },
-    {
-      title: "Latest Wooden Temple Designs",
-      slug: "latest-wooden-temple-designs-india",
-      desc: "Modern mandir inspiration.",
-      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f",
-      category: "Temple"
-    },
-    {
-      title: "How to Maintain Wooden Decor",
-      slug: "maintain-wooden-decor-india",
-      desc: "Expert long-life maintenance tips.",
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
-      category: "Wood"
-    },
-    {
-      title: "Buy Premium Wooden Wall Decor",
-      slug: "buy-premium-wooden-wall-decor-india",
-      desc: "Luxury handcrafted collections.",
-      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f",
-      category: "CNC"
-    },
-    {
-      title: "Luxury Wooden Interior Trends",
-      slug: "luxury-wooden-interior-design-india",
-      desc: "Premium Indian home trends.",
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
-      category: "Temple"
-    }
-  ];
-
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [visibleItems, setVisibleItems] = useState([]);
+
+  // Dynamic Categories: Ye automatically tere 18 articles se unique categories nikal lega
+  const categories = ["All", ...new Set(BLOG_ARTICLES.map((b) => b.category))];
 
   // filter logic
-  const filteredBlogs = blogs.filter((b) => {
+  const filteredBlogs = BLOG_ARTICLES.filter((b) => {
     const matchCategory = category === "All" || b.category === category;
     const matchSearch =
       b.title.toLowerCase().includes(search.toLowerCase());
@@ -93,37 +52,43 @@ export default function Blog() {
         <h1
           style={{
             fontSize: "42px",
-            marginBottom: "25px",
+            marginBottom: "15px",
             color: "#7E1E1E",
-            textAlign: "center"
+            textAlign: "center",
+            fontWeight: "bold"
           }}
         >
-          Wooden Decor Blogs
+          OnCanvas Journal
         </h1>
+        <p style={{ textAlign: "center", color: "#6f5a54", fontSize: "18px", marginBottom: "40px" }}>
+          Explore our latest insights on handcrafted wooden decor, interior trends, and lifestyle.
+        </p>
 
         {/* SEARCH + FILTER */}
         <div
           style={{
             display: "flex",
-            gap: "15px",
+            gap: "12px",
             justifyContent: "center",
             flexWrap: "wrap",
-            marginBottom: "40px"
+            marginBottom: "50px"
           }}
         >
           <input
-            placeholder="Search blogs..."
+            placeholder="Search articles..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{
-              padding: "12px 16px",
+              padding: "10px 16px",
               borderRadius: "10px",
               border: "1px solid #d9c7c1",
-              width: "250px"
+              width: "250px",
+              outline: "none",
+              color: "#4A2511"
             }}
           />
 
-          {["All", "Wood", "CNC", "Temple"].map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
@@ -132,9 +97,10 @@ export default function Blog() {
                 borderRadius: "10px",
                 border: "none",
                 cursor: "pointer",
-                background:
-                  category === cat ? "#7E1E1E" : "#f2e6e2",
-                color: category === cat ? "#fff" : "#7E1E1E"
+                background: category === cat ? "#7E1E1E" : "#f2e6e2",
+                color: category === cat ? "#fff" : "#7E1E1E",
+                fontWeight: "500",
+                transition: "0.3s"
               }}
             >
               {cat}
@@ -154,13 +120,28 @@ export default function Blog() {
                 <img src={blog.image} alt={blog.title} />
               </div>
 
-              <div style={{ padding: "20px" }}>
-                <h2>{blog.title}</h2>
-                <p>{blog.desc}</p>
+              <div style={{ padding: "20px", display: "flex", flexDirection: "column", flexGrow: 1 }}>
+                <span style={{ fontSize: "11px", color: "#8b1a1a", textTransform: "uppercase", fontWeight: "bold", letterSpacing: "1px", marginBottom: "8px" }}>
+                  {blog.category}
+                </span>
+                
+                <h2 className="line-clamp-2" style={{ marginBottom: "10px" }}>{blog.title}</h2>
+                <p className="line-clamp-2" style={{ flexGrow: 1 }}>{blog.excerpt}</p>
+                
+                <div style={{ marginTop: "20px", paddingTop: "15px", borderTop: "1px solid #f2e6e2", fontSize: "12px", color: "#888", display: "flex", justifyContent: "space-between" }}>
+                  <span>{blog.date}</span>
+                  <span>{blog.readTime}</span>
+                </div>
               </div>
             </a>
           ))}
         </div>
+
+        {filteredBlogs.length === 0 && (
+          <p style={{ textAlign: "center", color: "#7E1E1E", marginTop: "50px", fontSize: "18px" }}>
+            No articles found matching your search.
+          </p>
+        )}
       </div>
 
       {/* CSS */}
@@ -168,18 +149,21 @@ export default function Blog() {
         .blog-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 30px;
+          gap: 35px;
         }
 
         .blog-card {
           background: #fff;
-          border-radius: 18px;
+          border-radius: 16px;
           overflow: hidden;
           text-decoration: none;
-          box-shadow: 0 8px 25px rgba(126,30,30,0.12);
+          box-shadow: 0 10px 30px rgba(126,30,30,0.05);
           transform: translateY(30px);
           opacity: 0;
-          transition: 0.5s ease;
+          transition: transform 0.4s ease, opacity 0.5s ease, box-shadow 0.3s ease;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
         }
 
         .blog-card.show {
@@ -188,36 +172,52 @@ export default function Blog() {
         }
 
         .blog-card:hover {
-          transform: translateY(-10px);
+          transform: translateY(-8px);
+          box-shadow: 0 15px 35px rgba(126,30,30,0.12);
         }
 
         .img-box {
           overflow: hidden;
+          height: 220px;
         }
 
         .blog-card img {
           width: 100%;
-          height: 250px;
+          height: 100%;
           object-fit: cover;
-          transition: 0.5s;
+          transition: transform 0.6s ease;
         }
 
-        .blog-card img:hover {
-          transform: scale(1.1);
+        .blog-card:hover img {
+          transform: scale(1.08);
         }
 
         .blog-card h2 {
+          color: #4A2511;
+          font-size: 20px;
+          line-height: 1.35;
+          transition: color 0.3s ease;
+        }
+
+        .blog-card:hover h2 {
           color: #7E1E1E;
-          font-size: 18px;
         }
 
         .blog-card p {
           color: #6f5a54;
-          margin-top: 8px;
+          font-size: 14px;
+          line-height: 1.6;
+        }
+
+        .line-clamp-2 {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;  
+          overflow: hidden;
         }
 
         /* RESPONSIVE */
-        @media (max-width: 900px) {
+        @media (max-width: 992px) {
           .blog-grid {
             grid-template-columns: repeat(2, 1fr);
           }

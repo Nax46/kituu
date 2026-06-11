@@ -38,6 +38,9 @@ const BlogArticlePage = () => {
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
   const shareText = encodeURIComponent(`Check out this article: ${article.title}`);
 
+  // --- Image Fallback Logic: CoverImage first, then Image ---
+  const heroImageToDisplay = article.coverImage ? article.coverImage : article.image;
+
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-10 sm:-mt-14 lg:-mt-16">
       <div className="px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
@@ -52,9 +55,10 @@ const BlogArticlePage = () => {
 
       <article>
         <div className="relative h-[40vh] min-h-[280px] flex items-end overflow-hidden">
+          {/* UPDATED: Using heroImageToDisplay */}
           <img
-            src={article.image}
-            alt=""
+            src={heroImageToDisplay}
+            alt={article.title}
             className="absolute inset-0 w-full h-full object-cover brightness-[0.45]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#2a1810]/95 via-[#2a1810]/40 to-transparent" />
@@ -169,6 +173,7 @@ const BlogArticlePage = () => {
           {relatedBlogs.map((blog) => (
             <Link key={blog.slug} to={`/blog/${blog.slug}`} onClick={() => window.scrollTo(0, 0)} className="group bg-white rounded-2xl overflow-hidden border border-[#8b1a1a]/10 shadow-sm hover:shadow-md transition-all">
               <div className="aspect-[16/9] overflow-hidden">
+                {/* Related blogs hamesha choti thumbnail hi dikhayenge bahar */}
                 <img src={blog.image} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="p-5">

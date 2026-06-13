@@ -7,6 +7,7 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
   ADMIN_LABEL,
   formatAdminError,
 } from "@/lib/adminUi";
@@ -83,7 +84,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
       </div>
     );
   }
@@ -133,7 +134,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60`}
+          className={`${ADMIN_BTN_PRIMARY} disabled:opacity-60 flex items-center justify-center gap-2`}
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           Save settings

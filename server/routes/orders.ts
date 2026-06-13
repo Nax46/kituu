@@ -34,12 +34,13 @@ async function findUserOrderForUser(idParam: string, userId: string) {
 
 // POST /api/orders/create
 router.post('/create', ...protect, async (req, res) => {
+  const userId = resolveUserId(req);
   try {
     const db = await connectDB();
     if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
 
     const order = await createCustomerOrder({
-      userId: resolveUserId(req),
+      userId,
       items: req.body.items,
       paymentMethod: req.body.paymentMethod,
       razorpayOrderId: req.body.razorpayOrderId,
@@ -48,17 +49,29 @@ router.post('/create', ...protect, async (req, res) => {
     });
 
     res.status(201).json({ success: true, data: order, message: 'Order placed successfully' });
-  } catch (error: any) {
-    console.error('Create order error:', error);
-    const status =
-      error.message?.includes('address') ||
-      error.message?.includes('deliver') ||
-      error.message?.includes('Cart') ||
-      error.message?.includes('Invalid') ||
-      error.message?.includes('pincode')
-        ? 400
-        : 500;
-    res.status(status).json({ success: false, message: error.message || 'Internal server error' });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Internal server error';
+    const errName = error instanceof Error ? error.name : 'Error';
+    console.error('[orders/create] failed', {
+      userId,
+      paymentMethod: req.body?.paymentMethod,
+      itemCount: Array.isArray(req.body?.items) ? req.body.items.length : 0,
+      productIds: Array.isArray(req.body?.items)
+        ? req.body.items.map((i: { productId?: number }) => i?.productId)
+        : [],
+      pincode: req.body?.shippingAddress?.pincode,
+      error: message,
+      stack: error instanceof Error ? error.stack : undefined,
+    });
+
+    const isClientError =
+      /address|deliver|cart|invalid|pincode|stock|available|payment method|empty/i.test(message);
+
+    res.status(isClientError ? 400 : 500).json({
+      success: false,
+      message,
+      code: errName === 'ValidationError' ? 'VALIDATION_ERROR' : undefined,
+    });
   }
 });
 

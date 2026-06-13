@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import FixedSiteHeader from "@/components/layout/FixedSiteHeader";
 import HeaderSpacer from "@/components/layout/HeaderSpacer";
-import Footer from "@/components/Footer";
+import Footer from "@/components/home/Footer";
 import AuthModal from "@/components/AuthModal";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
@@ -42,6 +42,7 @@ import { usePincodeDelivery } from "@/hooks/usePincodeDelivery";
 import { useDashboardBodyScrollLock } from "@/hooks/useDashboardBodyScrollLock";
 import { cn } from "@/lib/utils";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import EmailChangeOtpModal from "@/components/account/EmailChangeOtpModal";
 
 const Field = ({
   icon: Icon,
@@ -109,7 +110,17 @@ const PasswordField = ({
 const AccountPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user, isAuthenticated, isLoading: authLoading, logout, updateProfile, changePassword } = useAuth();
+  const {
+    user,
+    isAuthenticated,
+    isLoading: authLoading,
+    logout,
+    updateProfile,
+    requestEmailChange,
+    verifyEmailChange,
+    resendEmailChangeOtp,
+    changePassword,
+  } = useAuth();
   const { items: wishlistItems, totalItemCount } = useWishlist();
   const {
     pincodeLoading,
@@ -141,6 +152,11 @@ const AccountPage = () => {
   const [pincode, setPincode] = useState("");
   const [landmark, setLandmark] = useState("");
   const [profileSaving, setProfileSaving] = useState(false);
+  const [emailChangeOpen, setEmailChangeOpen] = useState(false);
+  const [pendingNewEmail, setPendingNewEmail] = useState("");
+  const [emailChangeVerifying, setEmailChangeVerifying] = useState(false);
+  const [emailChangeError, setEmailChangeError] = useState("");
+  const [originalEmail, setOriginalEmail] = useState("");
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -159,7 +175,9 @@ const AccountPage = () => {
   useEffect(() => {
     if (user) {
       setName(user.name || "");
-      setEmail(user.email || "");
+      const userEmail = user.email || "";
+      setEmail(userEmail);
+      setOriginalEmail(userEmail);
       setAddress(user.profile?.address || "");
       setCity(user.profile?.city || "");
       setState(user.profile?.state || "");
@@ -181,8 +199,23 @@ const AccountPage = () => {
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setProfileSaving(true);
+    setEmailChangeError("");
     try {
-      await updateProfile({ name: name.trim(), email: email.trim() });
+      const trimmedEmail = email.trim().toLowerCase();
+      const currentEmail = originalEmail.trim().toLowerCase();
+
+      if (trimmedEmail && trimmedEmail !== currentEmail) {
+        const result = await requestEmailChange(trimmedEmail);
+        setPendingNewEmail(result.newEmail);
+        setEmailChangeOpen(true);
+        setEmail(currentEmail);
+        return;
+      }
+
+      await updateProfile({ name: name.trim() });
+      setOriginalEmail(currentEmail);
+    } catch (err) {
+      if (err instanceof Error) setEmailChangeError(err.message);
     } finally {
       setProfileSaving(false);
     }
@@ -264,6 +297,41 @@ const AccountPage = () => {
       <AuthModal />
       <CartDrawer />
       <WishlistDrawer />
+      <EmailChangeOtpModal
+        open={emailChangeOpen}
+        currentEmail={originalEmail}
+        newEmail={pendingNewEmail}
+        isVerifying={emailChangeVerifying}
+        error={emailChangeError || undefined}
+        onClose={() => {
+          setEmailChangeOpen(false);
+          setPendingNewEmail("");
+          setEmailChangeError("");
+        }}
+        onVerify={async (otp) => {
+          setEmailChangeVerifying(true);
+          setEmailChangeError("");
+          try {
+            await verifyEmailChange(otp);
+            setEmail(pendingNewEmail);
+            setOriginalEmail(pendingNewEmail);
+          } catch (err) {
+            const message = err instanceof Error ? err.message : "Verification failed";
+            setEmailChangeError(message);
+            throw err;
+          } finally {
+            setEmailChangeVerifying(false);
+          }
+        }}
+        onResend={async () => {
+          setEmailChangeError("");
+          try {
+            await resendEmailChangeOtp();
+          } catch (err) {
+            setEmailChangeError(err instanceof Error ? err.message : "Could not resend code");
+          }
+        }}
+      />
 
       <div className="lg:flex lg:flex-1 lg:min-h-0 lg:overflow-hidden w-full">
         <div className="flex flex-col lg:flex-row lg:flex-1 lg:min-h-0 lg:overflow-hidden w-full max-lg:px-4 max-lg:py-10 lg:max-w-none lg:px-0 lg:py-0">
@@ -303,6 +371,9 @@ const AccountPage = () => {
                         placeholder="you@example.com"
                         className="font-body"
                       />
+                      <p className="text-[10px] text-muted-foreground mt-1">
+                        Changing your email sends a verification code to your current address.
+                      </p>
                     </Field>
                   </div>
                   <SaveButton loading={profileSaving} label="Save Changes" />

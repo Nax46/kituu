@@ -48,11 +48,28 @@ export async function lookupPincode(pincode: string): Promise<PincodeLookupResul
   }
 
   const json = await fetchPincodeApi(pin);
-  if (!json) return null;
 
-  const block = json?.[0];
-  if (!block || block.Status !== 'Success' || !block.PostOffice?.length) {
-    return null;
+  let block = json?.[0];
+  if (!json || !block || block.Status !== 'Success' || !block.PostOffice?.length) {
+    // API failed or returned error - gracefully fallback instead of blocking
+    const settings = await getOrCreateSettings();
+    const blocked = new Set(
+      (settings as { blockedPincodes?: string[] }).blockedPincodes?.map((p) =>
+        String(p).replace(/\D/g, '').slice(0, 6),
+      ) || [],
+    );
+    if (blocked.has(pin)) return null;
+
+    const fallbackResult: PincodeLookupResult = {
+      pincode: pin,
+      state: '',
+      district: '',
+      city: '',
+      deliveryAvailable: true,
+      offices: [],
+    };
+    memoryCache.set(pin, { data: fallbackResult, at: Date.now() });
+    return fallbackResult;
   }
 
   const first = block.PostOffice[0];
@@ -124,10 +141,10 @@ export async function validateAddressForDelivery(params: {
     return { valid: false, message: 'Invalid pincode. Please enter a valid 6-digit Indian pincode.' };
   }
 
-  if (params.state?.trim()) {
+  if (params.state?.trim() && lookup.state?.trim()) {
     const entered = params.state.trim().toLowerCase();
     const resolved = lookup.state.trim().toLowerCase();
-    if (entered !== resolved) {
+    if (resolved !== 'unknown' && entered !== resolved) {
       return {
         valid: false,
         message: 'State does not match the pincode. Please verify your address.',

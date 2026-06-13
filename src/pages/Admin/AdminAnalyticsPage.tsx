@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import { Loader2, RefreshCw } from "lucide-react";
 import { fetchAdminAnalytics } from "@/lib/adminApi";
-import { ADMIN_CARD, ADMIN_HEADING, ADMIN_SUBHEADING, formatAdminError } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_PRIMARY,
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_LOADER,
+  ADMIN_SUBHEADING,
+  ADMIN_LABEL,
+  formatAdminError,
+} from "@/lib/adminUi";
 
 export default function AdminAnalyticsPage() {
   const [data, setData] = useState<Record<string, unknown> | null>(null);
@@ -29,7 +37,7 @@ export default function AdminAnalyticsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
       </div>
     );
   }
@@ -38,8 +46,8 @@ export default function AdminAnalyticsPage() {
     return (
       <div className="space-y-4">
         <h1 className={ADMIN_HEADING}>Analytics</h1>
-        <p className="text-destructive text-sm">{error || "Could not load analytics"}</p>
-        <button type="button" onClick={() => void load()} className="text-sm text-primary inline-flex items-center gap-1">
+        <p className="text-destructive text-sm font-body">{error || "Could not load analytics"}</p>
+        <button type="button" onClick={() => void load()} className={`text-sm ${ADMIN_BTN_PRIMARY} inline-flex items-center gap-1`}>
           <RefreshCw className="w-4 h-4" /> Retry
         </button>
       </div>
@@ -58,7 +66,7 @@ export default function AdminAnalyticsPage() {
           <h1 className={ADMIN_HEADING}>Analytics</h1>
           <p className={ADMIN_SUBHEADING}>Revenue, orders, and product performance from MongoDB</p>
         </div>
-        <button type="button" onClick={() => void load()} className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+        <button type="button" onClick={() => void load()} className="text-sm text-primary hover:underline inline-flex items-center gap-1 font-body">
           <RefreshCw className="w-3.5 h-3.5" /> Refresh
         </button>
       </div>

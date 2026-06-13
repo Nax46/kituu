@@ -13,8 +13,9 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
-  ADMIN_LABEL,
+  ADMIN_LOADER,
   ADMIN_SUBHEADING,
+  ADMIN_LABEL,
   resolveMediaUrl,
 } from "@/lib/adminUi";
 import { useCatalog } from "@/context/CatalogContext";
@@ -168,7 +169,7 @@ export default function AdminProductFormPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
       </div>
     );
   }

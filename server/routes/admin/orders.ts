@@ -36,7 +36,7 @@ router.get('/', async (req: AuthRequest, res: Response) => {
 
     const status = req.query.status as string | undefined;
     const q = String(req.query.q || '').trim();
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = { deletedAt: null };
     if (status && status !== 'all') filter.status = status;
     if (q) {
       filter.$or = [
@@ -150,6 +150,37 @@ router.patch('/:id/refund', async (req: AuthRequest, res: Response) => {
     await order.save();
 
     res.json({ success: true, data: order, message: 'Refund status updated' });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+const DELETABLE_STATUSES = new Set(['delivered', 'cancelled', 'refunded']);
+
+router.delete('/:id', async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const order = await findOrderByParam(req.params.id);
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    if (order.deletedAt) {
+      return res.status(400).json({ success: false, message: 'Order is already deleted' });
+    }
+
+    if (!DELETABLE_STATUSES.has(order.status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Only delivered, cancelled, or refunded orders can be deleted',
+      });
+    }
+
+    order.deletedAt = new Date();
+    order.deletedBy = String(req.user?.email || req.user?.id || 'admin');
+    await order.save();
+
+    res.json({ success: true, message: 'Order deleted successfully' });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
   }

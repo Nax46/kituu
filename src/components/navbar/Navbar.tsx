@@ -22,7 +22,7 @@ const Navbar = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setSearchOpen(false);
+    searchOpen && setSearchOpen(false);
   }, [location.pathname, location.search]);
 
   /* Shadow only on scroll, background never changes */
@@ -57,6 +57,14 @@ const Navbar = () => {
     setMobileMenuOpen((isOpen) => !isOpen);
   };
 
+  const goHome = () => {
+    if (location.pathname === "/") {
+      window.scrollTo(0, 0);
+    } else {
+      navigate("/");
+    }
+  };
+
   return (
     <>
       <header
@@ -69,11 +77,12 @@ const Navbar = () => {
         )}
       >
         <div className="page-container overflow-visible">
-          <div className="flex items-center justify-between gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0 overflow-visible">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 xl:gap-8 h-14 sm:h-[4.25rem] min-w-0 overflow-visible">
+            {/* Logo and HTML Text Section */}
             <button
               type="button"
-              onClick={() => navigate("/")}
-              className="flex items-center gap-2 sm:gap-4 shrink min-w-0 group text-left pl-1 sm:pl-2"
+              onClick={goHome}
+              className="flex items-center gap-2 sm:gap-4 shrink min-w-0 group text-left pl-1 sm:pl-2 justify-self-start"
               aria-label="OnCanvas home"
             >
               {/* Scaled Up Logo with Increased Downward Shift for Crafting Text Alignment */}
@@ -102,9 +111,11 @@ const Navbar = () => {
               </div>
             </button>
 
-            <DesktopMenu />
+            <div className="justify-self-center min-w-0">
+              <DesktopMenu />
+            </div>
 
-            <div className="flex items-center gap-0 sm:gap-0.5 shrink-0">
+            <div className="flex items-center gap-0 sm:gap-0.5 shrink-0 justify-self-end">
               <button
                 type="button"
                 onClick={openSearch}

@@ -3,8 +3,15 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Loader2, Printer, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminOrders } from "@/lib/adminApi";
+import {
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_LOADER,
+  formatAdminError,
+  ORDER_STATUSES,
+} from "@/lib/adminUi";
 import { downloadBulkShippingLabels, printBulkShippingLabels } from "@/lib/orderDocuments";
-import { ADMIN_CARD, ADMIN_HEADING, ADMIN_INPUT, formatAdminError, ORDER_STATUSES } from "@/lib/adminUi";
 
 interface OrderRow {
   _id: string;
@@ -147,7 +154,7 @@ export default function AdminOrdersPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : (
         <div className="space-y-2">
@@ -176,8 +183,8 @@ export default function AdminOrdersPage() {
                 <Link to={`/admin/orders/${ref}`} className="flex-1 min-w-0 block hover:opacity-90">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-foreground">{ref}</p>
-                      <p className="text-xs text-muted-foreground mt-1">
+                      <span className="order-code">{ref}</span>
+                      <p className="text-xs text-muted-foreground mt-1.5">
                         {order.shippingAddress?.name || order.userId?.name || "Customer"} ·{" "}
                         {order.shippingAddress?.city || "—"}
                       </p>

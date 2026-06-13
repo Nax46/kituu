@@ -61,6 +61,9 @@ interface AuthContextType {
   logout: () => void;
   refreshUser: () => Promise<void>;
   updateProfile: (data: ProfileUpdateData) => Promise<void>;
+  requestEmailChange: (newEmail: string) => Promise<{ email: string; newEmail: string; expiresInMinutes: number }>;
+  verifyEmailChange: (otp: string) => Promise<void>;
+  resendEmailChangeOtp: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
@@ -342,6 +345,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (result.requiresVerification && result.data?.email) {
         toast.success("Verification code sent to your email");
+        window.location.assign(`/verify-otp?email=${encodeURIComponent(result.data.email)}`);
         return;
       }
 
@@ -389,6 +393,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       toast.error(message);
       throw error;
     }
+  };
+
+  const requestEmailChange = async (newEmail: string) => {
+    const trimmed = newEmail.trim().toLowerCase();
+    if (!trimmed) throw new Error("Enter a valid email address");
+
+    if (!USE_AUTH_BACKEND) {
+      throw new Error("Email change requires the API server");
+    }
+
+    const result = await authFetch("/auth/request-email-change", {
+      method: "POST",
+      body: JSON.stringify({ newEmail: trimmed }),
+    });
+    const data = result.data as { email: string; newEmail: string; expiresInMinutes: number };
+    toast.success("Verification code sent to your current email");
+    return data;
+  };
+
+  const verifyEmailChange = async (otp: string) => {
+    const result = await authFetch("/auth/verify-email-change", {
+      method: "POST",
+      body: JSON.stringify({ otp }),
+    });
+    setUser(normalizeUser(result.data as Record<string, unknown>));
+    toast.success("Email updated successfully");
+  };
+
+  const resendEmailChangeOtp = async () => {
+    await authFetch("/auth/resend-email-change-otp", { method: "POST" });
+    toast.success("A new verification code has been sent");
   };
 
   const changePassword = async (currentPassword: string, newPassword: string) => {
@@ -550,6 +585,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         logout,
         refreshUser,
         updateProfile,
+        requestEmailChange,
+        verifyEmailChange,
+        resendEmailChangeOtp,
         changePassword,
         isAuthModalOpen,
         setIsAuthModalOpen,

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminCustomDesigns, updateAdminCustomDesign } from "@/lib/adminApi";
 import {
@@ -7,12 +7,14 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
   ADMIN_LABEL,
   CUSTOM_DESIGN_STATUSES,
   formatAdminError,
   resolveMediaUrl,
 } from "@/lib/adminUi";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import CustomDesignImageGallery from "@/components/admin/CustomDesignImageGallery";
 
 interface StatusHistoryEntry {
   status: string;
@@ -37,6 +39,7 @@ interface DesignRow {
   adminNotes: string;
   statusHistory?: StatusHistoryEntry[];
   quotationData?: { amount?: number; summary?: string; validUntil?: string };
+  userId?: string;
   createdAt: string;
 }
 
@@ -45,6 +48,7 @@ export default function AdminCustomDesignsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selected, setSelected] = useState<DesignRow | null>(null);
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState("");
@@ -110,15 +114,47 @@ export default function AdminCustomDesignsPage() {
         ? [row.referenceImageUrl]
         : [];
 
+  const filteredRows = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter((row) => {
+      const haystack = [
+        row.name,
+        row.email,
+        row.phone,
+        row.category,
+        row.budget,
+        row.description,
+        row.deliveryCity,
+        row.status,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [rows, searchQuery]);
+
   return (
     <div className="space-y-4">
-      <h1 className={ADMIN_HEADING}>Custom order requests</h1>
+      <h1 className={ADMIN_HEADING}>Custom design requests</h1>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <select
-        value={statusFilter}
-        onChange={(e) => setStatusFilter(e.target.value)}
-        className={ADMIN_INPUT}
-      >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by name, email, phone, category..."
+            className={`${ADMIN_INPUT} pl-9`}
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className={ADMIN_INPUT}
+        >
         <option value="all">All statuses</option>
         {CUSTOM_DESIGN_STATUSES.map((s) => (
           <option key={s.value} value={s.value}>
@@ -126,25 +162,52 @@ export default function AdminCustomDesignsPage() {
           </option>
         ))}
       </select>
+      </div>
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
-          {rows.map((row) => (
+          {filteredRows.length === 0 ? (
+            <p className="text-sm text-muted-foreground md:col-span-2">
+              {searchQuery ? "No requests match your search." : "No custom design requests yet."}
+            </p>
+          ) : null}
+          {filteredRows.map((row) => (
             <button
               key={row._id}
               type="button"
               onClick={() => open(row)}
-              className={`${ADMIN_CARD} text-left hover:border-primary/30`}
+              className={`${ADMIN_CARD} text-left hover:border-primary/30 overflow-hidden`}
             >
-              <p className="font-semibold text-foreground">{row.name}</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                {row.category || "Custom"} · {row.budget || "Budget TBD"}
-              </p>
-              <p className="text-xs capitalize text-primary mt-2">{row.status.replace(/_/g, " ")}</p>
+              <div className="flex gap-3">
+                {images(row)[0] ? (
+                  <img
+                    src={resolveMediaUrl(images(row)[0])}
+                    alt=""
+                    className="h-16 w-16 shrink-0 rounded-lg border border-border object-cover bg-muted"
+                  />
+                ) : (
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-[10px] text-muted-foreground">
+                    No image
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-foreground truncate">{row.name}</p>
+                  <p className="text-xs text-muted-foreground mt-1 truncate">
+                    {row.email || "—"} · {row.phone}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {row.category || "Custom"} · {row.budget || "Budget TBD"}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Submitted {new Date(row.createdAt).toLocaleString("en-IN")}
+                  </p>
+                  <p className="text-xs capitalize text-primary mt-2">{row.status.replace(/_/g, " ")}</p>
+                </div>
+              </div>
             </button>
           ))}
         </div>
@@ -156,6 +219,10 @@ export default function AdminCustomDesignsPage() {
             <>
               <DialogHeader>
                 <DialogTitle>{selected.name}</DialogTitle>
+                <p className="text-xs text-muted-foreground">
+                  Submitted {new Date(selected.createdAt).toLocaleString("en-IN")}
+                  {selected.userId ? ` · User ID: ${selected.userId}` : ""}
+                </p>
               </DialogHeader>
 
               <div className="grid sm:grid-cols-2 gap-3 text-sm">
@@ -186,20 +253,12 @@ export default function AdminCustomDesignsPage() {
                 </p>
               </div>
 
-              <p className="text-sm text-muted-foreground mt-3">{selected.description}</p>
+              <div className="mt-3">
+                <p className={ADMIN_LABEL}>Message / product details</p>
+                <p className="text-sm text-muted-foreground mt-1 whitespace-pre-wrap">{selected.description}</p>
+              </div>
 
-              {images(selected).length > 0 ? (
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {images(selected).map((url) => (
-                    <img
-                      key={url}
-                      src={resolveMediaUrl(url)}
-                      alt="Reference"
-                      className="rounded-lg max-h-32 object-contain bg-muted"
-                    />
-                  ))}
-                </div>
-              ) : null}
+              <CustomDesignImageGallery urls={images(selected)} className="mt-4" />
 
               {selected.statusHistory?.length ? (
                 <div className="mt-4 border-t border-border pt-4">

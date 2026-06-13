@@ -15,6 +15,7 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
   ADMIN_SUBHEADING,
   resolveMediaUrl,
 } from "@/lib/adminUi";
@@ -140,7 +141,7 @@ export default function AdminProductsPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-border/60 bg-card px-6 py-12 text-center">
@@ -158,7 +159,7 @@ export default function AdminProductsPage() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((row) => {
-            const available = row.availableStock;
+            const available = row.availableStock ?? row.stock;
             return (
               <div key={row._id} className={ADMIN_CARD}>
                 <img

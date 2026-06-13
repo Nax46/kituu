@@ -1,7 +1,12 @@
-import express from 'express';
-import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+const envPath = path.resolve(__dirname, '.env');
+if (!dotenv.config({ path: envPath }).parsed) {
+  dotenv.config();
+}
+
+import express from 'express';
+import cors from 'cors';
 import fs from 'fs';
 import productsRouter from './routes/products';
 import cartRouter from './routes/cart';
@@ -22,11 +27,6 @@ import stockNotificationsRouter from './routes/stockNotifications';
 import locationRouter from './routes/location';
 import connectDB from './lib/db';
 import { logResendStartupDiagnostics } from './lib/resend';
-
-const envPath = path.resolve(__dirname, '.env');
-if (!dotenv.config({ path: envPath }).parsed) {
-  dotenv.config();
-}
 
 const PORT = Number(process.env.PORT) || 5000;
 

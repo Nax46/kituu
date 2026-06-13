@@ -287,9 +287,9 @@ export default function AdminUserDetailPage() {
                   <td className={ADMIN_TABLE_CELL}>
                     <Link
                       to={`/admin/orders/${o._id || o.orderId}`}
-                      className="text-primary hover:underline"
+                      className="hover:opacity-80"
                     >
-                      {String(o.orderId)}
+                      <span className="order-code">{String(o.orderId)}</span>
                     </Link>
                   </td>
                   <td className={`${ADMIN_TABLE_CELL} capitalize`}>{String(o.status)}</td>

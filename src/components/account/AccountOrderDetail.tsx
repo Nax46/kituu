@@ -93,7 +93,7 @@ export default function AccountOrderDetail({ orderId, view, onBack }: AccountOrd
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-body">Order ID</p>
-            <p className="font-display text-xl font-medium text-foreground break-all">{orderRef}</p>
+            <span className="order-code mt-1">{orderRef}</span>
           </div>
           <div className="flex flex-col items-end gap-1">
             <OrderStatusBadge status={order.status} />

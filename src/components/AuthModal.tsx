@@ -240,10 +240,7 @@ const AuthModal = () => {
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
         className={cn(
-          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none p-0 font-body shadow-[0_24px_80px_rgba(26,14,8,0.28)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
-          authStep === "otp"
-            ? "bg-[#120808] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
-            : "bg-white shadow-[0_24px_80px_rgba(26,14,8,0.28)]",
+          "!z-[10100] flex max-h-[min(92dvh,880px)] w-[min(100%,calc(100vw-1.25rem))] max-w-[min(420px,calc(100vw-1.25rem))] flex-col gap-0 overflow-hidden border-none p-0 font-body bg-background shadow-[0_24px_80px_rgba(26,14,8,0.28)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:max-w-[440px] md:max-w-[460px] lg:max-w-[472px] sm:rounded-[20px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         )}
       >
@@ -261,9 +258,7 @@ const AuthModal = () => {
         <div className="pointer-events-none absolute -left-20 top-1/3 z-0 h-56 w-56 animate-pulse rounded-full bg-[#8b1a1a]/18 blur-3xl [animation-duration:5s]" />
         <div className="pointer-events-none absolute bottom-0 right-1/4 z-0 h-40 w-40 animate-pulse rounded-full bg-[#D2691E]/15 blur-2xl [animation-duration:3.5s]" />
 
-        {authStep !== "otp" && (
-          <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#8b1a1a] via-[#D2691E] to-[#8b1a1a] sm:h-1.5" />
-        )}
+        <div className="relative z-10 h-1 w-full shrink-0 bg-gradient-to-r from-[#8b1a1a] via-[#D2691E] to-[#8b1a1a] sm:h-1.5" />
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           {authStep === "otp" ? (

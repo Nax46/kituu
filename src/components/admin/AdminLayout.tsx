@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   Boxes,
@@ -18,9 +19,9 @@ import { cn } from "@/lib/utils";
 import { getAdminSession, logoutAdmin } from "@/lib/adminAuth";
 import {
   ADMIN_CONTENT,
-  ADMIN_CONTENT_INNER,
   ADMIN_EYEBROW,
   ADMIN_HEADER,
+  ADMIN_LAYOUT_CONTAINER,
   ADMIN_LAYOUT_ROW,
   ADMIN_NAV_ACTIVE,
   ADMIN_NAV_ICON_ACTIVE,
@@ -29,11 +30,9 @@ import {
   ADMIN_NAV_ITEM,
   ADMIN_NAV_WRAP,
   ADMIN_PROFILE_CARD,
-  ADMIN_SHELL,
   ADMIN_SIDEBAR,
-  ADMIN_SIDEBAR_INNER,
+  ADMIN_SHELL_BG,
 } from "@/lib/adminUi";
-import { useDashboardBodyScrollLock } from "@/hooks/useDashboardBodyScrollLock";
 import AdminNotifications from "@/components/admin/AdminNotifications";
 import AdminDbBanner from "@/components/admin/AdminDbBanner";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -132,17 +131,20 @@ function AdminProfileCard() {
 export default function AdminLayout() {
   const navigate = useNavigate();
   const admin = getAdminSession();
-  useDashboardBodyScrollLock();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     logoutAdmin();
     navigate("/admin-login", { replace: true });
   };
 
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
-    <div className={ADMIN_SHELL}>
-      <header className={`${ADMIN_HEADER} sticky top-0 lg:static lg:hidden`}>
-        <Sheet>
+    <div className={ADMIN_SHELL_BG}>
+      {/* Mobile header */}
+      <header className={`${ADMIN_HEADER} lg:hidden`}>
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
             <button
               type="button"
@@ -154,7 +156,7 @@ export default function AdminLayout() {
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px] bg-background p-4 overflow-y-auto">
             <AdminProfileCard />
-            <SidebarNav onLogout={handleLogout} />
+            <SidebarNav onNavigate={closeMobileMenu} onLogout={handleLogout} />
           </SheetContent>
         </Sheet>
         <img
@@ -165,24 +167,38 @@ export default function AdminLayout() {
         <AdminNotifications />
       </header>
 
-      <div className={ADMIN_LAYOUT_ROW}>
-        <aside className={ADMIN_SIDEBAR}>
-          <div className={ADMIN_SIDEBAR_INNER}>
-            <AdminProfileCard />
-            <SidebarNav onLogout={handleLogout} />
-          </div>
-        </aside>
+      <div className={ADMIN_LAYOUT_CONTAINER}>
+        <div className="mb-8 hidden lg:block">
+          <p className={ADMIN_EYEBROW}>Administration</p>
+          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
+            Control Panel
+          </h1>
+        </div>
 
-        <div className={ADMIN_CONTENT}>
-          <div className={ADMIN_CONTENT_INNER}>
-            <div className="mb-8 hidden lg:block">
-              <p className={ADMIN_EYEBROW}>Administration</p>
-              <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
-                Control Panel
-              </h1>
+        <div className={ADMIN_LAYOUT_ROW}>
+          {/* Desktop sidebar */}
+          <aside className={cn("hidden lg:flex flex-col", ADMIN_SIDEBAR)}>
+            <div className="p-6 border-b border-[#8b1a1a]/10 w-full">
+              <Link to="/admin/dashboard" className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#8b1a1a]/10 border border-[#8b1a1a]/15 flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-[#8b1a1a]" />
+                </div>
+                <div>
+                  <p className="font-display text-lg text-[#4A2511]">OnCanvas Admin</p>
+                  <p className="text-xs font-body text-muted-foreground">Control panel</p>
+                </div>
+              </Link>
             </div>
+            <div className="p-4 flex-1 w-full">
+              <AdminProfileCard />
+              <SidebarNav onLogout={handleLogout} />
+            </div>
+          </aside>
 
-            <div className={`${ADMIN_HEADER} hidden lg:flex mb-6 rounded-2xl border border-border/60 shadow-sm shrink-0`}>
+          {/* Main content */}
+          <div className={ADMIN_CONTENT}>
+            {/* Desktop top bar */}
+            <div className={`${ADMIN_HEADER} hidden lg:flex mb-6 rounded-2xl border border-border/60 shadow-sm`}>
               <p className="font-body text-sm text-muted-foreground">
                 Signed in as{" "}
                 <span className="font-medium text-foreground">{admin?.email}</span>
@@ -200,10 +216,12 @@ export default function AdminLayout() {
               </div>
             </div>
 
-            <AdminDbBanner />
-            <ErrorBoundary fallbackTitle="This section couldn't load">
-              <Outlet />
-            </ErrorBoundary>
+            <main className="p-4 sm:p-6 bg-[#fffaf8] min-h-[calc(100vh-4rem)]">
+              <AdminDbBanner />
+              <ErrorBoundary fallbackTitle="This section couldn't load">
+                <Outlet />
+              </ErrorBoundary>
+            </main>
           </div>
         </div>
       </div>

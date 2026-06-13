@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
 import { UploadCloud } from "lucide-react";
-import { getApiUrl } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import CustomDesignSuccessDialog from "@/components/custom-design/CustomDesignSuccessDialog";
+import { submitCustomDesign } from "@/lib/customDesignApi";
 
 const CATEGORIES = [
   "Temple / Mandir",
@@ -17,6 +18,7 @@ const CustomOrderForm = () => {
   const { toast } = useToast();
   const { user, token, openAuthModal, isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: user?.name || "",
     phone: user?.mobileNumber || "",
@@ -60,38 +62,19 @@ const CustomOrderForm = () => {
 
     setLoading(true);
     try {
-      const response = await fetch(`${getApiUrl()}/custom-orders`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email,
-          category: formData.category,
-          budget: formData.budget,
-          description: formData.description,
-          deliveryCity: formData.deliveryCity,
-          expectedDeliveryDate: formData.expectedDeliveryDate || undefined,
-          referenceImages: formData.referenceImages,
-        }),
+      await submitCustomDesign(token, {
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        category: formData.category,
+        budget: formData.budget,
+        description: formData.description,
+        deliveryCity: formData.deliveryCity,
+        expectedDeliveryDate: formData.expectedDeliveryDate || undefined,
+        referenceImages: formData.referenceImages,
       });
 
-      const json = await response.json();
-      if (!response.ok) {
-        if (json.code === "EMAIL_NOT_VERIFIED") {
-          window.location.assign(`/verify-otp?email=${encodeURIComponent(json.email || formData.email)}`);
-          return;
-        }
-        throw new Error(json.message || "Submission failed");
-      }
-
-      toast({
-        title: "Success!",
-        description: "Your custom order request has been submitted. We will contact you soon.",
-      });
+      setSuccessOpen(true);
       setFormData({
         name: user?.name || "",
         phone: user?.mobileNumber || "",
@@ -115,7 +98,9 @@ const CustomOrderForm = () => {
   };
 
   return (
-    <section id="custom-order" className="py-16 sm:py-24 px-4 bg-sand/10">
+    <>
+      <CustomDesignSuccessDialog open={successOpen} onOpenChange={setSuccessOpen} />
+      <section id="custom-order" className="py-16 sm:py-24 px-4 bg-sand/10">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-3xl sm:text-4xl font-display font-light text-foreground mb-4">
@@ -253,6 +238,7 @@ const CustomOrderForm = () => {
         </form>
       </div>
     </section>
+    </>
   );
 };
 

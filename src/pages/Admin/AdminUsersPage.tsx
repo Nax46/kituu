@@ -3,7 +3,14 @@ import { Link } from "react-router-dom";
 import { Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { fetchAdminUsers, setAdminUserActive } from "@/lib/adminApi";
-import { ADMIN_BTN_GHOST, ADMIN_CARD, ADMIN_HEADING, ADMIN_INPUT, formatAdminError } from "@/lib/adminUi";
+import {
+  ADMIN_BTN_GHOST,
+  ADMIN_CARD,
+  ADMIN_HEADING,
+  ADMIN_INPUT,
+  ADMIN_LOADER,
+  formatAdminError,
+} from "@/lib/adminUi";
 
 interface UserRow {
   _id: string;
@@ -20,6 +27,7 @@ export default function AdminUsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
+
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -65,7 +73,7 @@ export default function AdminUsersPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
         </div>
       ) : (
         <div className="space-y-2">
@@ -82,22 +90,22 @@ export default function AdminUsersPage() {
                 </p>
               </Link>
               <div className="flex gap-2">
-                <span className={`text-xs px-2 py-1 rounded ${user.isActive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-destructive"}`}>
-                  {user.isActive ? "Active" : "Disabled"}
+                <span className={`text-xs px-2 py-1 rounded ${user.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-destructive"}`}>
+                  {user.isActive !== false ? "Active" : "Disabled"}
                 </span>
                 <button
                   type="button"
                   onClick={() => toggle(user)}
                   className={`${ADMIN_BTN_GHOST} text-xs py-1.5`}
                 >
-                  {user.isActive ? "Disable" : "Enable"}
+                  {user.isActive !== false ? "Disable" : "Enable"}
                 </button>
               </div>
             </div>
           ))}
+          {rows.length === 0 ? <p className="text-sm text-muted-foreground">No customers found.</p> : null}
         </div>
       )}
-
     </div>
   );
 }

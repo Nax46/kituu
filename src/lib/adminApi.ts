@@ -263,6 +263,10 @@ export async function cancelAdminOrder(id: string, cancellationReason: string) {
   return res.data;
 }
 
+export async function deleteAdminOrder(id: string) {
+  await adminFetch(`/admin/orders/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 // Users
 export async function fetchAdminUsers(q?: string) {
   const res = await adminFetch<{ success: boolean; data: unknown[] }>(

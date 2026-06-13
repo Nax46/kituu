@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FileText, Loader2, Package, Printer } from "lucide-react";
+import { FileText, Loader2, Package, Printer, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { cancelAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
+import { cancelAdminOrder, deleteAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
 import {
   downloadAdminInvoice,
   downloadAdminShippingLabel,
@@ -19,6 +20,7 @@ import {
   ADMIN_CARD,
   ADMIN_HEADING,
   ADMIN_INPUT,
+  ADMIN_LOADER,
   ADMIN_TEXT_LABEL,
   ORDER_STATUSES,
   resolveMediaUrl,
@@ -44,12 +46,17 @@ const TIMELINE_STEPS = [
 
 const NON_CANCEL_ADMIN = new Set(["packed", "shipped", "out_for_delivery", "delivered", "cancelled", "refunded"]);
 
+const DELETABLE_STATUSES = new Set(["delivered", "cancelled", "refunded"]);
+
 export default function AdminOrderDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [order, setOrder] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [cancelReason, setCancelReason] = useState(CANCELLATION_REASONS[0]);
   const [cancelCustom, setCancelCustom] = useState("");
   const [cancelling, setCancelling] = useState(false);
@@ -104,24 +111,6 @@ export default function AdminOrderDetailPage() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  if (!order) return <p className="text-destructive">Order not found</p>;
-
-  const shipping = (order.shippingAddress || {}) as Record<string, string>;
-  const items = (order.items || []) as Array<Record<string, unknown>>;
-  const timeline = (order.timeline || []) as Array<{ status: string; atISO: string; note?: string }>;
-  const user = order.userId as Record<string, string> | undefined;
-  const orderStatus = String(order.status);
-  const canCancel = !NON_CANCEL_ADMIN.has(orderStatus);
-  const orderRef = String(order.orderId || id);
-
   const runDocAction = async (key: string, fn: () => Promise<void>) => {
     setDocBusy(key);
     try {
@@ -133,20 +122,60 @@ export default function AdminOrderDetailPage() {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="flex justify-center py-20">
+        <Loader2 className={`w-8 h-8 animate-spin ${ADMIN_LOADER}`} />
+      </div>
+    );
+  }
+
+  if (!order) return <p className="text-destructive">Order not found</p>;
+
+  const shipping = (order.shippingAddress || {}) as Record<string, string>;
+  const items = (order.items || []) as Array<Record<string, unknown>>;
+  const timeline = (order.timeline || order.statusHistory || []) as Array<{
+    status: string;
+    atISO?: string;
+    at?: string;
+    note?: string;
+    label?: string;
+  }>;
+  const user = order.userId as Record<string, string> | undefined;
+  const orderStatus = String(order.status);
+  const canCancel = !NON_CANCEL_ADMIN.has(orderStatus);
+  const canDelete = DELETABLE_STATUSES.has(orderStatus);
+  const orderRef = String(order.orderId || id);
   const reachedIndex = TIMELINE_STEPS.findIndex((s) => s.key === orderStatus);
 
   return (
     <div className="space-y-4 max-w-4xl">
-      <Link to="/admin/orders" className="text-sm text-primary hover:underline">
+      <Link to="/admin/orders" className="text-sm text-primary hover:underline font-body">
         ← Back to orders
       </Link>
+
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={`${ADMIN_HEADING} italic`}>Order {String(order.orderId || id)}</h1>
-        {canCancel ? (
-          <button type="button" onClick={() => setCancelOpen(true)} className={ADMIN_BTN_OUTLINE}>
-            Cancel order
-          </button>
-        ) : null}
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-body">Order ID</p>
+          <h1 className={ADMIN_HEADING}>{String(order.orderNumber || order.orderId || id)}</h1>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {canCancel ? (
+            <button type="button" onClick={() => setCancelOpen(true)} className={ADMIN_BTN_OUTLINE}>
+              Cancel order
+            </button>
+          ) : null}
+          {canDelete ? (
+            <button
+              type="button"
+              onClick={() => setDeleteOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-destructive/40 px-4 py-2 text-sm font-body text-destructive hover:bg-destructive/5"
+            >
+              <Trash2 className="w-4 h-4" />
+              Delete order
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {orderStatus === "cancelled" ? (
@@ -169,7 +198,7 @@ export default function AdminOrderDetailPage() {
           <p className={`${ADMIN_TEXT_LABEL} uppercase tracking-wider`}>Customer</p>
           <p className="text-foreground mt-1">{shipping.name || user?.name}</p>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
-          <p className="text-sm text-muted-foreground">{shipping.mobile}</p>
+          <p className="text-sm text-muted-foreground">{shipping.mobile || shipping.phone}</p>
         </div>
         <div>
           <p className={`${ADMIN_TEXT_LABEL} uppercase tracking-wider`}>Payment</p>
@@ -242,7 +271,7 @@ export default function AdminOrderDetailPage() {
                   </p>
                   {event ? (
                     <p className="text-xs text-muted-foreground font-body">
-                      {new Date(event.atISO).toLocaleString("en-IN")}
+                      {new Date(event.atISO || event.at || "").toLocaleString("en-IN")}
                       {event.note ? ` — ${event.note}` : ""}
                     </p>
                   ) : null}
@@ -258,7 +287,7 @@ export default function AdminOrderDetailPage() {
               <p key={i} className="text-sm text-muted-foreground font-body">
                 <span className="text-foreground capitalize">{ev.status.replace(/_/g, " ")}</span>
                 {" · "}
-                {new Date(ev.atISO).toLocaleString("en-IN")}
+                {new Date(ev.atISO || ev.at || "").toLocaleString("en-IN")}
                 {ev.note ? ` — ${ev.note}` : ""}
               </p>
             ))}
@@ -276,41 +305,19 @@ export default function AdminOrderDetailPage() {
           </p>
         ) : null}
         <div className="flex flex-wrap gap-2 mb-6">
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("inv-view", () => viewAdminInvoice(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("inv-view", () => viewAdminInvoice(orderRef))} className={ADMIN_BTN_OUTLINE}>
             View Invoice
           </button>
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("inv-dl", () => downloadAdminInvoice(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("inv-dl", () => downloadAdminInvoice(orderRef))} className={ADMIN_BTN_OUTLINE}>
             Download Invoice
           </button>
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("inv-print", () => printAdminInvoice(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
-            <Printer className="w-3.5 h-3.5 inline mr-1" />
-            Print Invoice
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("inv-print", () => printAdminInvoice(orderRef))} className={ADMIN_BTN_OUTLINE}>
+            <Printer className="w-3.5 h-3.5 inline mr-1" />Print Invoice
           </button>
           <button
             type="button"
             disabled={!!docBusy}
-            onClick={() =>
-              runDocAction("inv-gen", async () => {
-                await generateAdminInvoice(orderRef, true);
-                toast.success("Invoice generated");
-                await load();
-              })
-            }
+            onClick={() => runDocAction("inv-gen", async () => { await generateAdminInvoice(orderRef, true); toast.success("Invoice generated"); await load(); })}
             className={ADMIN_BTN_PRIMARY}
           >
             {docBusy === "inv-gen" ? "Generating…" : "Generate Invoice"}
@@ -326,41 +333,19 @@ export default function AdminOrderDetailPage() {
           </p>
         ) : null}
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("lbl-view", () => viewAdminShippingLabel(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("lbl-view", () => viewAdminShippingLabel(orderRef))} className={ADMIN_BTN_OUTLINE}>
             View Label
           </button>
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("lbl-dl", () => downloadAdminShippingLabel(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("lbl-dl", () => downloadAdminShippingLabel(orderRef))} className={ADMIN_BTN_OUTLINE}>
             Download Label
           </button>
-          <button
-            type="button"
-            disabled={!!docBusy}
-            onClick={() => runDocAction("lbl-print", () => printAdminShippingLabel(orderRef))}
-            className={ADMIN_BTN_OUTLINE}
-          >
-            <Printer className="w-3.5 h-3.5 inline mr-1" />
-            Print Label
+          <button type="button" disabled={!!docBusy} onClick={() => runDocAction("lbl-print", () => printAdminShippingLabel(orderRef))} className={ADMIN_BTN_OUTLINE}>
+            <Printer className="w-3.5 h-3.5 inline mr-1" />Print Label
           </button>
           <button
             type="button"
             disabled={!!docBusy}
-            onClick={() =>
-              runDocAction("lbl-gen", async () => {
-                await generateAdminShippingLabel(orderRef, true);
-                toast.success("Shipping label generated");
-                await load();
-              })
-            }
+            onClick={() => runDocAction("lbl-gen", async () => { await generateAdminShippingLabel(orderRef, true); toast.success("Shipping label generated"); await load(); })}
             className={ADMIN_BTN_PRIMARY}
           >
             {docBusy === "lbl-gen" ? "Generating…" : "Generate Label"}
@@ -371,15 +356,9 @@ export default function AdminOrderDetailPage() {
       <div className={ADMIN_CARD}>
         <p className="font-semibold text-foreground mb-3">Update status</p>
         <div className="flex flex-wrap gap-2">
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className={ADMIN_INPUT}
-          >
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className={ADMIN_INPUT}>
             {ORDER_STATUSES.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
+              <option key={s.value} value={s.value}>{s.label}</option>
             ))}
           </select>
           <button type="button" onClick={saveStatus} className={ADMIN_BTN_PRIMARY}>
@@ -387,6 +366,43 @@ export default function AdminOrderDetailPage() {
           </button>
         </div>
       </div>
+
+      <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <DialogContent className="bg-card border-border text-foreground">
+          <DialogHeader>
+            <DialogTitle>Delete order</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground font-body">
+            Are you sure you want to delete this order? This action cannot be undone. The order will
+            be removed from the admin listing.
+          </p>
+          <DialogFooter>
+            <button type="button" onClick={() => setDeleteOpen(false)} className={ADMIN_BTN_OUTLINE}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={async () => {
+                if (!id) return;
+                setDeleting(true);
+                try {
+                  await deleteAdminOrder(id);
+                  toast.success("Order deleted");
+                  navigate("/admin/orders");
+                } catch (e) {
+                  toast.error(e instanceof Error ? e.message : "Delete failed");
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-destructive px-4 py-2 text-sm font-body text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50"
+            >
+              {deleting ? "Deleting…" : "Delete order"}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <DialogContent className="bg-card border-border text-foreground">
@@ -400,9 +416,7 @@ export default function AdminOrderDetailPage() {
               className={ADMIN_INPUT}
             >
               {CANCELLATION_REASONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
+                <option key={r} value={r}>{r}</option>
               ))}
             </select>
             {cancelReason === "Other" ? (
@@ -416,15 +430,8 @@ export default function AdminOrderDetailPage() {
             ) : null}
           </div>
           <DialogFooter>
-            <button type="button" onClick={() => setCancelOpen(false)} className={ADMIN_BTN_OUTLINE}>
-              Back
-            </button>
-            <button
-              type="button"
-              disabled={cancelling}
-              onClick={submitCancel}
-              className={ADMIN_BTN_PRIMARY}
-            >
+            <button type="button" onClick={() => setCancelOpen(false)} className={ADMIN_BTN_OUTLINE}>Back</button>
+            <button type="button" disabled={cancelling} onClick={submitCancel} className={ADMIN_BTN_PRIMARY}>
               {cancelling ? "Cancelling…" : "Confirm cancel"}
             </button>
           </DialogFooter>

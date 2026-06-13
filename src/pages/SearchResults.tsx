@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ChevronRight, Search } from "lucide-react";
 import FixedSiteHeader from "@/components/layout/FixedSiteHeader";
 import HeaderSpacer from "@/components/layout/HeaderSpacer";
-import Footer from "@/components/Footer";
+import Footer from "@/components/home/Footer";
 import MarqueeStrip from "@/components/MarqueeStrip";
 import TrustStrip from "@/components/TrustStrip";
 import CartDrawer from "@/components/CartDrawer";

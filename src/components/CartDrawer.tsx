@@ -14,6 +14,7 @@ import CheckoutAddressStep from "@/components/checkout/CheckoutAddressStep";
 import { savedAddressToShipping } from "@/lib/addressHelpers";
 import type { SavedAddress } from "@/lib/addressesApi";
 import { validateDelivery } from "@/lib/locationApi";
+import { resolveProductApiId } from "@/lib/catalog";
 
 const loadScript = (src: string) =>
   new Promise((resolve) => {
@@ -65,7 +66,7 @@ const CartDrawer = () => {
     await ensureAddressDeliverable(selectedAddress);
 
     const orderItems = items.map((item) => ({
-      productId: Number.parseInt(String(item.id), 10) || 0,
+      productId: Number.parseInt(resolveProductApiId(item.id), 10) || 0,
       name: item.name,
       price: item.price,
       quantity: item.qty,
@@ -160,7 +161,7 @@ const CartDrawer = () => {
       }
 
       const options = {
-        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SoOzIT7DxQgRlb",
+        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: orderData.order?.amount ?? orderData.amount,
         currency: orderData.order?.currency || orderData.currency || "INR",
         name: "OnCanvas",

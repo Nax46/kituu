@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, MessageCircle, Twitter, Youtube } from "lucide-react";
+import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 
 const companyLinks = [
   { label: "About", href: "/about" },
@@ -47,7 +47,7 @@ const HomeFooter = () => (
             Premium handcrafted wooden art and decor. CNC precision meets traditional artistry from Bundi,
             Rajasthan, delivered across India.
           </p>
-          <a
+          {/* <a
             href="https://wa.me/919413087970"
             target="_blank"
             rel="noopener noreferrer"
@@ -55,7 +55,7 @@ const HomeFooter = () => (
           >
             <MessageCircle className="w-4 h-4" />
             Chat on WhatsApp
-          </a>
+          </a> */}
         </div>
 
         <div>

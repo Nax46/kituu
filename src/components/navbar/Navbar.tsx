@@ -87,9 +87,10 @@ const Navbar = () => {
             >
               {/* Scaled Up Logo with Increased Downward Shift for Crafting Text Alignment */}
               <img
-                src="/ON CANVAS FULL Logo - Copy.png"
+                src="/new_logo-removebg-preview.png"
                 alt="OnCanvas Logo"
-                className="h-12 sm:h-16 w-auto object-contain shrink-0 mix-blend-multiply scale-[2.5] sm:scale-[3.2] origin-center mr-1 sm:mr-3 translate-y-[10px] sm:translate-y-[16px]"
+                className="h-12 sm:h-16 w-auto object-contain shrink-0"
+
               />
               
               {/* Premium HTML Text */}

@@ -97,6 +97,12 @@ export async function createCustomerOrder(params: {
     throw new Error('Please add a valid 6-digit delivery pincode');
   }
 
+  const mobileDigits = String(address.mobile || '').replace(/\D/g, '').slice(-10);
+  if (mobileDigits.length !== 10) {
+    throw new Error('Please add a valid 10-digit mobile number to your delivery address');
+  }
+  address.mobile = mobileDigits;
+
   const { validateAddressForDelivery } = await import('./indiaAddressService');
   const deliveryCheck = await validateAddressForDelivery({
     pincode: pin,
@@ -108,8 +114,11 @@ export async function createCustomerOrder(params: {
   }
 
   const { reserveAndDecrementStock } = await import('./inventoryService');
+  const { seedProductsIfEmpty } = await import('./productSeedService');
+  await seedProductsIfEmpty();
+
   await reserveAndDecrementStock(
-    items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
+    items.map((item) => ({ productId: item.productId, quantity: item.quantity, name: item.name })),
   );
 
   const { subtotal, deliveryCharge, totalAmount } = await calculateOrderTotals(items);
@@ -137,18 +146,25 @@ export async function createCustomerOrder(params: {
     paymentStatus: paymentMethod === 'cod' ? 'pending' : isPaid ? 'paid' : 'pending',
     razorpayOrderId,
     razorpayPaymentId,
-    shippingAddress: address,
+    shippingAddress: {
+      ...address,
+      name: address.name?.trim() || 'Customer',
+    },
     timeline: initialTimeline(status, 'Order placed successfully'),
     estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
   });
 
-  await createUserNotification({
-    userId,
-    title: 'Order placed',
-    message: `Your order ${orderId} has been placed successfully.`,
-    type: 'order',
-    href: `/account?tab=orders&orderId=${orderId}`,
-  });
+  try {
+    await createUserNotification({
+      userId,
+      title: 'Order placed',
+      message: `Your order ${orderId} has been placed successfully.`,
+      type: 'order',
+      href: `/account?tab=orders&orderId=${orderId}`,
+    });
+  } catch (notifErr) {
+    console.error('[orders/create] user notification failed (order saved):', notifErr);
+  }
 
   try {
     const { generateShippingLabelForOrder } = await import('./orderDocumentService');

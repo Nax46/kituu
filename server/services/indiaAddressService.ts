@@ -141,7 +141,7 @@ export async function validateAddressForDelivery(params: {
     return { valid: false, message: 'Invalid pincode. Please enter a valid 6-digit Indian pincode.' };
   }
 
-  if (params.state?.trim()) {
+  if (params.state?.trim() && lookup.state?.trim()) {
     const entered = params.state.trim().toLowerCase();
     const resolved = lookup.state.trim().toLowerCase();
     if (resolved !== 'unknown' && entered !== resolved) {

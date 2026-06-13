@@ -24,7 +24,13 @@ const ImageUploadZone = ({ images, onChange, maxFiles = 5 }: ImageUploadZoneProp
       const remaining = maxFiles - images.length;
       if (remaining <= 0) return;
 
-      const toAdd = list.slice(0, remaining).map((file) => ({
+      const valid: File[] = [];
+      for (const file of list.slice(0, remaining)) {
+        if (file.size > 5 * 1024 * 1024) continue;
+        valid.push(file);
+      }
+
+      const toAdd = valid.map((file) => ({
         id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         file,
         preview: URL.createObjectURL(file),

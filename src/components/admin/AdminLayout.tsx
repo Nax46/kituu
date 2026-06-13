@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   BarChart3,
@@ -130,17 +131,20 @@ function AdminProfileCard() {
 export default function AdminLayout() {
   const navigate = useNavigate();
   const admin = getAdminSession();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     logoutAdmin();
     navigate("/admin-login", { replace: true });
   };
 
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <div className={ADMIN_SHELL_BG}>
       {/* Mobile header */}
       <header className={`${ADMIN_HEADER} lg:hidden`}>
-        <Sheet>
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
             <button
               type="button"
@@ -152,7 +156,7 @@ export default function AdminLayout() {
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px] bg-background p-4 overflow-y-auto">
             <AdminProfileCard />
-            <SidebarNav onLogout={handleLogout} />
+            <SidebarNav onNavigate={closeMobileMenu} onLogout={handleLogout} />
           </SheetContent>
         </Sheet>
         <img

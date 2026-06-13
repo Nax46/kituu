@@ -44,6 +44,30 @@ const FAQ_ITEMS = [
     q: "Can I visit your workshop?",
     a: "Studio visits are welcome by appointment. Contact us on WhatsApp to schedule a tour.",
   },
+  {
+    q: "Do you offer Cash on Delivery?",
+    a: "Yes, COD is available on select orders across India. COD orders above ₹10,000 may require a partial advance payment.",
+  },
+  {
+    q: "Can I request a fully custom design?",
+    a: "Absolutely. We specialize in custom CNC and laser-cut pieces. Share your idea, dimensions, and reference images and our team will craft it for you.",
+  },
+  {
+    q: "What is your return and refund policy?",
+    a: "We accept returns within 7 days of delivery for damaged or defective items. Custom-made products are non-returnable unless there is a manufacturing defect.",
+  },
+  {
+    q: "How do I track my order?",
+    a: "Once your order is shipped, you will receive a tracking link via WhatsApp and email. You can also track it from your account dashboard.",
+  },
+  {
+    q: "Do you offer bulk or wholesale orders?",
+    a: "Yes, we offer special pricing for bulk orders, interior designers, and corporate gifting. Contact us directly for a custom quote.",
+  },
+  {
+    q: "Are your products safe for home use?",
+    a: "Yes. All our products use non-toxic finishes and food-safe coatings where applicable. Every piece is quality-checked before dispatch.",
+  },
 ];
 
 const HERO_COPY: Record<string, { title: string; description: string }> = {
@@ -135,7 +159,7 @@ const ContactCards = () => (
         </div>
         <h3 className="font-body font-semibold text-foreground text-sm">{card.title}</h3>
         {card.href ? (
-         <a href={card.href} className={`${card.title === "Phone" ? "font-sans italic font-normal whitespace-nowrap" : "font-display italic font-bold"} text-lg text-primary mt-1 block no-underline hover:no-underline`}>
+         <a href={card.href} className={`${card.title === "Phone" ? "font-body font-bold whitespace-nowrap text-primary text-xl" : "font-display italic font-bold text-primary"} text-lg mt-1 block no-underline hover:no-underline`}>
   {card.line}
 </a>
         ) : (
@@ -263,7 +287,7 @@ const ContactForm = ({
 
 const FaqSection = ({ compact }: { compact?: boolean }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const items = compact ? FAQ_ITEMS.slice(0, 2) : FAQ_ITEMS;
+  const items = compact ? FAQ_ITEMS.slice(0, 10) : FAQ_ITEMS;
 
   return (
     <section className="py-8 sm:py-10">
@@ -423,7 +447,7 @@ const ContactCatalogPage = ({ path }: ContactCatalogPageProps) => {
       )}
 
       {(isSupport || isIndex) && <SupportSection />}
-      {!isFaq && !isFeedback && <FaqSection compact />}
+      {!isFaq && <FaqSection compact />}
     </div>
   );
 };

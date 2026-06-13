@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FileText, Loader2, Package, Printer } from "lucide-react";
+import { FileText, Loader2, Package, Printer, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { cancelAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
+import { cancelAdminOrder, deleteAdminOrder, fetchAdminOrder, updateAdminOrderStatus } from "@/lib/adminApi";
 import {
   downloadAdminInvoice,
   downloadAdminShippingLabel,
@@ -45,12 +46,17 @@ const TIMELINE_STEPS = [
 
 const NON_CANCEL_ADMIN = new Set(["packed", "shipped", "out_for_delivery", "delivered", "cancelled", "refunded"]);
 
+const DELETABLE_STATUSES = new Set(["delivered", "cancelled", "refunded"]);
+
 export default function AdminOrderDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [order, setOrder] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [cancelReason, setCancelReason] = useState(CANCELLATION_REASONS[0]);
   const [cancelCustom, setCancelCustom] = useState("");
   const [cancelling, setCancelling] = useState(false);
@@ -138,6 +144,7 @@ export default function AdminOrderDetailPage() {
   const user = order.userId as Record<string, string> | undefined;
   const orderStatus = String(order.status);
   const canCancel = !NON_CANCEL_ADMIN.has(orderStatus);
+  const canDelete = DELETABLE_STATUSES.has(orderStatus);
   const orderRef = String(order.orderId || id);
   const reachedIndex = TIMELINE_STEPS.findIndex((s) => s.key === orderStatus);
 
@@ -152,11 +159,23 @@ export default function AdminOrderDetailPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-body">Order ID</p>
           <h1 className={ADMIN_HEADING}>{String(order.orderNumber || order.orderId || id)}</h1>
         </div>
-        {canCancel ? (
-          <button type="button" onClick={() => setCancelOpen(true)} className={ADMIN_BTN_OUTLINE}>
-            Cancel order
-          </button>
-        ) : null}
+        <div className="flex flex-wrap gap-2">
+          {canCancel ? (
+            <button type="button" onClick={() => setCancelOpen(true)} className={ADMIN_BTN_OUTLINE}>
+              Cancel order
+            </button>
+          ) : null}
+          {canDelete ? (
+            <button
+              type="button"
+              onClick={() => setDeleteOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-destructive/40 px-4 py-2 text-sm font-body text-destructive hover:bg-destructive/5"
+            >
+              <Trash2 className="w-4 h-4" />
+              Delete order
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {orderStatus === "cancelled" ? (
@@ -347,6 +366,43 @@ export default function AdminOrderDetailPage() {
           </button>
         </div>
       </div>
+
+      <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <DialogContent className="bg-card border-border text-foreground">
+          <DialogHeader>
+            <DialogTitle>Delete order</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground font-body">
+            Are you sure you want to delete this order? This action cannot be undone. The order will
+            be removed from the admin listing.
+          </p>
+          <DialogFooter>
+            <button type="button" onClick={() => setDeleteOpen(false)} className={ADMIN_BTN_OUTLINE}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={async () => {
+                if (!id) return;
+                setDeleting(true);
+                try {
+                  await deleteAdminOrder(id);
+                  toast.success("Order deleted");
+                  navigate("/admin/orders");
+                } catch (e) {
+                  toast.error(e instanceof Error ? e.message : "Delete failed");
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-destructive px-4 py-2 text-sm font-body text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50"
+            >
+              {deleting ? "Deleting…" : "Delete order"}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <DialogContent className="bg-card border-border text-foreground">

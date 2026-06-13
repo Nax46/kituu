@@ -70,10 +70,16 @@ export async function adjustProductStock(
 }
 
 export async function reserveAndDecrementStock(
-  items: Array<{ productId: number; quantity: number }>,
+  items: Array<{ productId: number; quantity: number; name?: string }>,
 ) {
   for (const item of items) {
-    const product = await Product.findOne({ productId: item.productId, isActive: true });
+    let product = await Product.findOne({ productId: item.productId, isActive: true });
+    if (!product && item.name?.trim()) {
+      product = await Product.findOne({
+        name: item.name.trim(),
+        isActive: true,
+      });
+    }
     if (!product) {
       throw new Error(`Product #${item.productId} is no longer available`);
     }

@@ -68,6 +68,8 @@ export interface IUserOrder extends Document {
   packageDimensions?: string;
   documentsGeneratedAt?: Date;
   generatedAt?: Date;
+  deletedAt?: Date | null;
+  deletedBy?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -160,6 +162,8 @@ const UserOrderSchema = new Schema(
     packageDimensions: { type: String, default: '' },
     documentsGeneratedAt: { type: Date },
     generatedAt: { type: Date },
+    deletedAt: { type: Date, default: null, index: true },
+    deletedBy: { type: String, default: '' },
   },
   { timestamps: true }
 );

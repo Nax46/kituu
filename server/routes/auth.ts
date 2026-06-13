@@ -454,16 +454,14 @@ router.patch('/profile', verifyToken, async (req: AuthRequest, res: Response) =>
     if (name?.trim()) user.name = name.trim();
     if (email !== undefined) {
       const trimmedEmail = email?.trim().toLowerCase() || '';
-      if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-        return res.status(400).json({ success: false, message: 'Invalid email address' });
+      const currentEmail = (user.email || '').trim().toLowerCase();
+      if (trimmedEmail && trimmedEmail !== currentEmail) {
+        return res.status(400).json({
+          success: false,
+          code: 'EMAIL_CHANGE_REQUIRES_OTP',
+          message: 'Email changes require verification. Use the email change flow with OTP.',
+        });
       }
-      if (trimmedEmail) {
-        const emailTaken = await User.findOne({ email: trimmedEmail, _id: { $ne: user._id } });
-        if (emailTaken) {
-          return res.status(409).json({ success: false, message: 'Email already in use' });
-        }
-      }
-      user.email = trimmedEmail;
     }
 
     if (profile) {
@@ -595,6 +593,102 @@ router.post('/verify-otp', async (req: Request, res: Response) => {
     const message = error instanceof Error ? error.message : 'Verification failed';
     const status = message.includes('expired') || message.includes('Incorrect') ? 400 : 500;
     res.status(status).json({ success: false, message });
+  }
+});
+
+router.post('/request-email-change', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Invalid token. Please log in again.' });
+    }
+
+    const user = await User.findById(userId);
+    if (!user || !user.email) {
+      return res.status(400).json({ success: false, message: 'No email on file for this account' });
+    }
+
+    const newEmail = String(req.body.newEmail || '').trim();
+    if (!newEmail) {
+      return res.status(400).json({ success: false, message: 'New email is required' });
+    }
+
+    const { createEmailChangeOtp } = await import('../services/otpService');
+    const result = await createEmailChangeOtp(userId, user.email, newEmail);
+
+    res.json({
+      success: true,
+      data: {
+        email: result.email,
+        newEmail: result.newEmail,
+        expiresInMinutes: result.expiresInMinutes,
+      },
+      message: 'Verification code sent to your current email',
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Could not start email change';
+    const status = message.includes('already in use') ? 409 : 400;
+    res.status(status).json({ success: false, message });
+  }
+});
+
+router.post('/verify-email-change', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Invalid token. Please log in again.' });
+    }
+
+    const otp = String(req.body.otp || '');
+    if (!otp) {
+      return res.status(400).json({ success: false, message: 'OTP is required' });
+    }
+
+    const { verifyEmailChangeOtp } = await import('../services/otpService');
+    const user = await verifyEmailChangeOtp(userId, otp);
+
+    res.json({
+      success: true,
+      data: formatUserResponse(user),
+      message: 'Email updated successfully',
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Verification failed';
+    const status =
+      message.includes('expired') || message.includes('Incorrect') || message.includes('pending')
+        ? 400
+        : 500;
+    res.status(status).json({ success: false, message });
+  }
+});
+
+router.post('/resend-email-change-otp', verifyToken, async (req: AuthRequest, res: Response) => {
+  try {
+    const db = await connectDB();
+    if (!db) return res.status(503).json({ success: false, message: 'Database unavailable' });
+
+    const userId = resolveUserId(req);
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Invalid token. Please log in again.' });
+    }
+
+    const { resendEmailChangeOtp } = await import('../services/otpService');
+    const result = await resendEmailChangeOtp(userId);
+
+    res.json({
+      success: true,
+      data: result,
+      message: 'A new verification code has been sent to your current email',
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Could not resend OTP';
+    res.status(400).json({ success: false, message });
   }
 });
 

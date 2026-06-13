@@ -10,6 +10,7 @@ import { WishlistProvider } from "@/context/WishlistContext";
 import { QuickViewProvider } from "@/context/QuickViewContext";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { CatalogProvider } from "@/context/CatalogContext";
+import { ThemeProvider } from "@/context/ThemeProvider";
 import WishlistSelectModal from "@/components/WishlistSelectModal";
 import QuickViewModal from "@/components/product/QuickViewModal";
 import ScrollToTop from "./components/ScrollToTop";
@@ -17,6 +18,7 @@ import AppRoutes from "./routes/AppRoutes";
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <ThemeProvider>
     <TooltipProvider>
       <AuthProvider>
         <CartProvider>
@@ -49,6 +51,7 @@ const App = () => (
         </CartProvider>
       </AuthProvider>
     </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
